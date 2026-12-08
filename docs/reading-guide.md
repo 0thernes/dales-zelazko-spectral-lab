@@ -12,3 +12,7 @@
 | Quasinilpotence | An element has spectral radius zero. It can have nonzero powers in every degree. |
 
 The manuscript supplies the graded tower and its completion. The follow-up paper first uses survival and exclusion of finite words to bound or compute spectral and algebraic quantities. Its representation-theoretic argument evaluates a tensor built from the generators in the lamplighter coefficient algebra. The finite program checks boundary cases at computationally accessible sizes. The unrestricted degree argument belongs in the paper.
+
+## Archived navigation
+
+The research-index link in the frozen `prior/llms.txt` refers to the earlier checkout's README. Use the current [research index](../README.md) or the archived [manuscript audit](../prior/audit/referee.md) in this package.

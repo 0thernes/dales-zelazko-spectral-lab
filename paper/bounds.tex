@@ -1,0 +1,86 @@
+\section{Optimal codimension bounds}
+\label{sec:sharp}
+
+The side on which the character ideal acts determines the strongest
+dimension estimate. Write \(s=\dim_\C(A/K_\chi)\) for a finite fiber
+selected by Theorem~\ref{thm:character-fiber}.
+
+\begin{corollary}\label{cor:central}
+If \(K_\chi\) is two-sided, there is a maximal left ideal \(M\)
+containing \(K_\chi\) that fails finite generation and satisfies
+\[
+     (\dim_\C A/M)^2\le
+     \dim_\C\big((A/K_\chi)/\rad(A/K_\chi)\big)\le s .
+\]
+In particular, if \(B\) is central and \(A\) has \(r\) right
+\(B\)-module generators, some such \(M\) has codimension at most
+\(\lfloor\sqrt r\rfloor\).
+\end{corollary}
+
+\begin{proof}
+The selected \(K_\chi\) is not finitely generated.
+For a two-sided ideal of finite codimension, Dales and
+Żelazko's Lemma~2.9 in \cite{dz} gives a maximal left ideal
+\(M\supseteq K_\chi\) which is not finitely generated.
+The finite-dimensional simple left module \(S=A/M\) is a module
+over \(F=A/K_\chi\). Its annihilator in \(F\) contains the Jacobson
+radical. The image of \(F\) acts irreducibly on \(S\), so over
+\(\C\) it equals \(\operatorname{End}_{\C}(S)\) by
+\href{https://joelshapiro.org/Pubvit/Downloads/BurnsideThm/burnside.html}{Burnside's matrix theorem}.
+Comparison of dimensions proves the inequality.
+For central \(B\), the ideal \(A\ker\chi\) is two-sided for every
+character. The images of the \(r\) generators span its fiber over \(\C\).
+\end{proof}
+
+\begin{proposition}\label{prop:sharp}
+The linear bound for commutative \(B\) and the square-root bound
+for central \(B\) are both optimal. For each \(d\ge1\), one algebra
+has minimum codimension \(d\) among its maximal left ideals failing
+finite generation. It needs exactly \(d\) right module generators
+over its diagonal subalgebra and exactly \(d^2\) over its center.
+\end{proposition}
+
+Blecher and Kania proved the existence assertion for every
+infinite-dimensional \(C^*\)-algebra in their
+\href{https://arxiv.org/abs/1402.4411}{Corollary~2.3}.
+The example below computes the least codimension and both generator counts.
+
+\begin{proof}
+Take \(A=C([0,1],M_d(\C))\) with the supremum operator norm.
+Use the full diagonal algebra of matrix functions for \(B\).
+If \(P\) is the constant cyclic shift matrix, the spaces
+\(P^j B\) for \(0\le j<d\) cover the \(d\) disjoint cyclic
+diagonals and have direct sum \(A\). The map \(a\mapsto a(0)e_1\)
+is onto \(\C^d\) and right multiplication by a diagonal function
+acts under this map as its first diagonal entry at zero. Thus every
+right generating set has at least \(d\) members. Over the scalar
+matrix functions the constant matrix units form a basis, and
+evaluation at zero gives the lower bound \(d^2\).
+
+Let \(M=\{a:a(0)e_1=0\}\). Its quotient is the simple evaluation
+module \(\C^d\). If \(H_1,\ldots,H_m\) generated \(M\), write
+\(g(t)=\sum_j\|H_j(t)e_1\|\) and \(f(t)=\sqrt{g(t)}+t\).
+Then \(fE_{11}\in M\). A representation \(fE_{11}=\sum_j A_jH_j\)
+would give \(f(t)\le Cg(t)\) on the interval, with
+\(C=1+\sum_j\|A_j\|_\infty\). For every \(t>0\) sufficiently
+close to zero, \(g(t)<1/C^2\). If \(g(t)=0\), the inequality fails
+because \(f(t)\ge t\). If \(g(t)>0\), then
+\(\sqrt{g(t)}>Cg(t)\), again a contradiction.
+Finally restriction of any nonzero unital \(A\)-module to the
+constant matrix algebra splits the module into \(d\) mutually
+isomorphic summands \(E_{ii}S\) via the matrix units.
+Each summand is nonzero, so every simple quotient has dimension
+at least \(d\). The displayed \(M\) attains this lower bound.
+\end{proof}
+
+In the same example the diagonal character fiber at the first entry
+at zero has dimension \(d\): multiplying on the right by the other
+diagonal projections supplies all other columns, and functions
+vanishing at zero in the first column can be factored by a scalar
+function vanishing there (use the square root of the column norm and
+extend the quotient column continuously by zero).
+For the central character at zero, the kernel of matrix evaluation
+is generated as a \emph{sum of products} with central functions
+vanishing there, by the same factorization using the matrix norm.
+The fiber is \(M_d(\C)\). Thus both estimates are attained on the
+same family even at the level of the selected fiber dimension.

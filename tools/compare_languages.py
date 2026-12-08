@@ -26,24 +26,34 @@ def expected_rows():
 
 
 def collect(output, columns):
+    if columns not in (3, 4):
+        raise ValueError("expected a three- or four-column census")
+    expected = expected_rows()
     rows = {}
-    for line in output.splitlines():
-        if not re.fullmatch(r"\d+(?: \d+){" + str(columns - 1) + "}", line):
-            continue
-        values = list(map(int, line.split()))
+    for number, line in enumerate(output.splitlines(), start=1):
+        fields = line.split()
+        if len(fields) != columns or any(not re.fullmatch(r"[0-9]+", s) for s in fields):
+            raise ValueError(f"malformed census row {number}: {line!r}")
+        values = list(map(int, fields))
         key = tuple(values[:2])
+        if key not in expected:
+            raise ValueError(f"unexpected census parameters {key}")
         if key in rows:
             raise ValueError(f"duplicate output row {key}")
         if columns == 4 and values[2] != 6 * 12 ** (key[0] - 1):
             raise ValueError(f"group order mismatch for {key}")
         rows[key] = values[-1]
-    if rows != expected_rows():
+    if rows != expected:
         raise ValueError(f"unexpected dimension table: {rows}")
     return rows
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--sanitize", action="store_true",
+        help="compile the C++ enumerator with address and undefined-behavior sanitizers",
+    )
     parser.add_argument(
         "--eshkol",
         action="store_true",
@@ -56,7 +66,8 @@ def main():
             [
                 "g++",
                 "-std=c++17",
-                "-O2",
+                *(["-O1", "-g", "-fno-omit-frame-pointer", "-fsanitize=address,undefined",
+                   "-fno-sanitize-recover=all"] if args.sanitize else ["-O2"]),
                 "-Wall",
                 "-Wextra",
                 "-Werror",
@@ -67,7 +78,7 @@ def main():
             check=True,
         )
         result = subprocess.run(
-            [str(binary)], check=True, text=True, capture_output=True
+            [str(binary)], check=True, text=True, stdout=subprocess.PIPE
         )
         rows = collect(result.stdout, 4)
         print(result.stdout, end="")
@@ -79,7 +90,7 @@ def main():
                 check=True,
             )
             result = subprocess.run(
-                [str(native)], check=True, text=True, capture_output=True
+                [str(native)], check=True, text=True, stdout=subprocess.PIPE
             )
         if collect(result.stdout, 3) != rows:
             raise ValueError("the two enumerations disagree")

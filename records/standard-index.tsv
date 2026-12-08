@@ -4,14 +4,14 @@ A02	Badge ribbon	public repos	Open	Public sharing authorized. Add badges only fo
 A03	Quickstart that works from a clean clone	always	Verified	Clean public checkout of 2746243ab1 reproduced all snapshot and exact finite checks.
 A04	Usage examples	always	Open	REPLICATION.md gives usage and a negative integrity test is recorded in HARDENING.md. Full example census pending.
 A05	Demo media	projects with visible output (UI, CLI, visualization)	Open	The PDF is readable output. A tested CLI demonstration is open.
-A06	LICENSE	always	Verified	LICENSE, LICENSES and NOTICE scope original code, documentation, archived inputs and third-party credit. Public sharing authorized.
-A07	CHANGELOG	always	Verified	CHANGELOG and VERSION identify this public working paper as 0.1.0.
+A06	LICENSE	always	Recorded	LICENSE and NOTICE distinguish original code and paper terms. Full texts are in LICENSES. The root licensing map is a documented layout exception to A06.
+A07	CHANGELOG	always	Recorded	CHANGELOG has an Unreleased section and its latest dated release heading matches VERSION. Verify the public release tag separately.
 A08	Semantic version, tags and a single version source	always	Recorded	VERSION and CITATION.cff agree on 0.1.0. The public version tag identifies the distributed revision.
 A09	Automated tests that pass	always	Verified	Three exact JSON reports reproduced in a clean public clone. Fourteen C++ group counts also matched.
 A10	Informational CI	always	Recorded	Read-only informational workflow on push. The 26.04 setup failure and runner correction are recorded in the release review.
 A11	Releases	anything users download or depend on	Recorded	The public release page provides the paper and source for the 0.1.0 working paper.
 A12	.gitignore	always	Verified	Clean public checkout remained clean after the documented Python and C++ checks.
-A13	.gitattributes and .editorconfig	always	Verified	Fresh checkout reproduced every archived hash, including CRLF source files. Archival Git rules have an inert transport name.
+A13	.gitattributes and .editorconfig	always	Verified	Git EOL inspection found LF text and two intentionally preserved all-CRLF archive files, with no mixed-EOL text. Both control files are present.
 A14	CONTRIBUTING guide	public repos	Open	Public sharing authorized. CONTRIBUTING guidance and its reader-facing check need evidence.
 A15	CODE_OF_CONDUCT	public repos with any outside interaction	Open	Outside interaction expected in the public repository. Conduct guidance and publication check pending.
 A16	SECURITY.md	public repos	Open	Public sharing authorized. Establish and verify a private reporting route with the owner.
@@ -59,16 +59,16 @@ B12	Reference implementation as test oracle	optimized, native, concurrent or com
 B13	Mutation testing	code whose tests you want to trust	Open	Earlier lab audit records six targeted mutations. Assessment of the combined package is pending.
 B14	Metamorphic testing	code with no easy oracle: simulations, ML, search, numerics, compilers	Open	Antisymmetry, phase and tensor-coordinate symmetries are tested on bounded fixtures. Follow-up coverage review open.
 B15	Fuzzing	parsers, decoders, native code, network or file input, anything taking untrusted input	Open	Manifest path and format fuzzing pending.
-B16	Sanitizers and runtime checkers	only native or unsafe code (C, C++, asm, unsafe Rust, extensions, FFI)	N/A	Primary new tools are pure Python. The inherited Rust program uses safe Rust. No unsafe code or FFI in that verifier.
+B16	Sanitizers and runtime checkers	only native or unsafe code (C, C++, asm, unsafe Rust, extensions, FFI)	Recorded	Ran the C++ permutation census under GCC 13.3.0 ASan and UBSan on Ubuntu 24.04. All 14 rows matched. Archived Rust is safe Rust; Eshkol compiler output has a separate execution path.
 B17	Static analysis and linters, report-only	always	Open	R08 records Ruff of task.py. Project-wide lint evidence pending.
 B18	Strict type checking	typed or gradually typed languages	Open	Static typing of the entire Python codebase pending.
 B19	Concurrency and race testing	only concurrent, parallel or async code	N/A	No concurrent logic in the project verifiers.
 B20	Numeric and floating-point stability	only numeric, scientific, financial, ML or simulation code	Open	Exact rational and integer arithmetic used for fixture results. Cross-platform comparison pending.
 B21	Failure injection	services, I/O-heavy code, or anything with external dependencies	Open	R04 injects three failures in the source snapshot. Lean and toolchain failure modes are distinct.
-B22	Formal specification and proof	core logic where a bug would be catastrophic or the claim is mathematical	Open	Earlier independent formal evidence for the main conjecture and scalar bound is scoped separately. Follow-up results have paper proofs.
+B22	Formal specification and proof	core logic where a bug would be catastrophic or the claim is mathematical	Open	Kernel replays cover the original literal disproof and three algebraic transfer declarations. Analytic and spectral deductions retain paper proofs.
 B23	Design model checking	distributed, concurrent, protocol, or state-machine designs	N/A	No distributed system or concurrency protocol is delivered.
 B24	Verified implementation language	small critical components where you can write the code in a verification-aware language	Open	Scalar estimate has an inherited Lean proof. The analytic bridge from the geometry to the scalar recurrence is a paper proof.
-B25	Bounded model checking of real code	only native or systems code (Rust, C, C++)	Open	Inherited Rust runs on bounded exact fixtures. Bounded model checking of the native code itself is open.
+B25	Bounded model checking of real code	only native or systems code (Rust, C, C++)	Open	Native C++ and archived Rust have bounded exact checks. Neither program has a bounded model-checking certificate.
 B26	Honest benchmarks	only when making any speed, memory or efficiency claim	N/A	No speed, memory or efficiency claim.
 B27	Performance tracking over time, report-only	performance-sensitive projects	N/A	No performance trend claim.
 B28	Controls and multiple seeds	only experimental, stochastic, simulation, ML or A/B claims	N/A	Theorems and exact enumerations carry no empirical treatment effect.

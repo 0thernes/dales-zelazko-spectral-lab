@@ -8,6 +8,10 @@ This 0thernes research package studies finite-dimensional tests for an infinite-
 
 **The first relations.** For first-stage packet width B, the binary words through length 4B−2 are linearly independent. At the first relation degree 4B−1, the relation space has dimension 4·5^(B−1) and consists of tensors symmetric within each site residue class. For B=3, a finite-stage model has rank 1,948 in dimension 2,048. All 1,948 signed basis witnesses can be reconstructed from their packet labels and exterior bits. [Paper proof](paper/radius.tex) · [Integer witnesses](records/first-rank.json)
 
+The codimension bound improves from $r$ to $\lfloor\sqrt r\rfloor$ when the coefficient algebra is central. Both bounds are best possible. The same algebra of continuous matrix-valued functions attains them by taking the diagonal functions or scalar functions as coefficients. The algebraic finite-codimension implication in the positive theorem has also been checked by the Lean kernel over an arbitrary field. [Sharp bounds and examples](paper/bounds.tex) · [Formal theorem](lean/FiniteCodimension.lean) · [Kernel replay](records/finite-codimension-lean.log)
+
+**Ordinary matrices detect the disk.** The same tensor maps to nilpotent Euclidean matrices whose resolvent norms grow faster than every fixed power of their matrix dimension at each nonzero point inside the disk. Their Hilbert direct sum has the entire disk as Fredholm essential spectrum. Through degree 4,094, an exact reduction to a shift chain lets the verifier certify a squared resolvent norm between $2^{4096}-28661$ and $2^{4096}-4097$ at one. [Euclidean representations](paper/representations.tex) · [Limit and free-prefix calculation](paper/matrix-limit.tex) · [Executable certificate](tools/free_resolvent.py)
+
 ## Contents
 
 | Read or run | Purpose |

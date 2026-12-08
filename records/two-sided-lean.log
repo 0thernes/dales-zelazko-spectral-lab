@@ -1,0 +1,10 @@
+start 2026-12-08T22:47:08Z
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0df444a360eaa60ab8c11dca51a86af692955474
+caa87c380bc5c8b8c0b5a77b2c1c954953461888c4da57585cf5e127587735af  TwoSidedTransfer.lean
+'ExteriorTower.exists_maximal_ge_not_fg_of_finite_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorTower.exists_maximal_ge_not_fg_of_finite_codimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying TwoSidedTransfer
+kernel replay finished 2026-12-08T22:47:13Z

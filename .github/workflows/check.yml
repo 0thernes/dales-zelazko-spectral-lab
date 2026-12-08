@@ -4,7 +4,11 @@ permissions:
   contents: read
 jobs:
   evidence:
-    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -13,8 +17,9 @@ jobs:
         with:
           python-version: "3.12.10"
       - run: python task.py check
-      - name: Compare C++ group enumeration with the character formula
-        run: python tools/compare_languages.py
+      - name: Compare address- and UB-checked C++ group enumeration to the formula
+        if: runner.os == 'Linux'
+        run: python tools/compare_languages.py --sanitize
       - name: Verify the release inventory against this checkout
         run: |
           python task.py inventory

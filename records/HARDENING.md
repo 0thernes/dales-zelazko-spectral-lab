@@ -7,6 +7,7 @@
 3. [Findings](#findings)
 4. [File, line and checksum index](file-index.tsv)
 5. [Coverage of the owner’s standard](standard-index.tsv)
+6. [Numbered whole-package reviews and fixes](reviews/README.md)
 
 ## Scope and counting
 

@@ -195,6 +195,49 @@ Finally any \(r\) right \(B\)-module generators span each \(A/K_\chi\)
 over \(\mathbb C\), since \(ab\equiv\chi(b)a\bmod K_\chi\).
 \end{proof}
 
+\begin{proposition}[Norm of the induced adjoint]\label{prop:net-norm}
+For an infinite-dimensional Banach space \(X\), form \(Y_X\) as above,
+using all finite-dimensional subspaces of \(X\) ordered by inclusion.
+For bounded \(T:X\to X\), let \(\widetilde T[(f_D)]=[(T^*f_D)]\)
+on \(Y_X\). With \(B_X\) the closed unit ball,
+\[
+ \|\widetilde T\|=h(TB_X)
+ =\inf_{\dim D<\infty}\ \sup_{x\in B_X}\operatorname{dist}(Tx,D).
+\]
+Here \(h(E)\) is the infimum of radii of finite covers of \(E\) by
+open balls centered in \(X\). In particular \(\widetilde T=0\) exactly
+when \(T\) is compact.
+\end{proposition}
+\begin{proof}
+Write \(q\) for the last infimum. Spanning the centers of any finite
+ball cover gives \(q\le h(TB_X)\). For \(\varepsilon>q\), choose \(D\)
+and \(r<\varepsilon\) with \(\sup_{x\in B_X}\operatorname{dist}(Tx,D)<r\).
+Each \(Tx\) is within \(r\) of a point of \(D\) of norm at most
+\(\|T\|+r\). That bounded ball in \(D\) has a finite
+\((\varepsilon-r)\)-net, so \(h(TB_X)\le\varepsilon\).
+
+If the balls of radius \(\varepsilon\) around \(z_1,\ldots,z_m\)
+cover \(TB_X\), then \(\|T^* f\|\le\max_j |f(z_j)|+\varepsilon\|f\|\).
+For a bounded weak-star-null net the maximum tends to zero. Taking
+limit superiors gives \(\|\widetilde T\|\le h(TB_X)\).
+Conversely, for \(0<t<q\) and every finite-dimensional \(D\), choose
+\(x_D\in B_X\) with \(\operatorname{dist}(Tx_D,D)>t\). Hahn--Banach
+on \(X/D\) gives a unit \(f_D\in D^\perp\) with \(|f_D(Tx_D)|>t\).
+This net represents a unit vector in \(Y_X\), since it eventually
+vanishes on each fixed \(x\in X\). Its image has norm at least \(t\).
+This proves the reverse inequality, including the trivial case \(q=0\).
+\end{proof}
+
+The equality between the ball-cover and finite-dimensional formulas
+is classical (Gonz\'alez and Martin\'on,
+\href{https://documat.unirioja.es/descarga/articulo/118280.pdf}{Theorem~1}).
+\href{https://arxiv.org/abs/1301.0054}{Boedihardjo and Johnson, \S2}
+use a related dual ultrapower on this directed set;
+\href{https://doi.org/10.1090/proc/16056}{Chen}
+studies its norm in relation to the Hausdorff measure of noncompactness.
+The formula above uses ordinary net convergence and requires no
+compact approximation property.
+
 \paragraph{Two consequences.}
 Taking \(B=A\) gives a non-finitely-generated maximal two-sided
 ideal of codimension one whenever every \(R_{bc-cb}\) on \(A\)

@@ -6,6 +6,7 @@ import json
 import re
 import subprocess
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -42,30 +43,60 @@ def verify_snapshot():
 
 def write_inventory():
     target = ROOT / "records" / "file-index.tsv"
-    excluded_dirs = {".git", ".lake", ".ruff_cache", "__pycache__", ".venv"}
-    excluded_paths = {target, ROOT / "MANIFEST.sha256"}
+    if not (ROOT / ".git").exists():
+        raise ValueError(
+            "inventory regeneration requires a Git checkout; use records/file-index.tsv in source archives"
+        )
+    listing = subprocess.run(
+        ["git", "-C", str(ROOT), "ls-files", "--cached", "--deduplicate", "-z"],
+        capture_output=True,
+        check=True,
+    )
+    names = sorted(name for name in listing.stdout.decode("utf-8").split("\0") if name)
     rows = ["path\tbytes\ttext_lines\tsha256"]
-    for path in sorted(
-        ROOT.rglob("*"), key=lambda item: item.relative_to(ROOT).as_posix()
-    ):
-        relative = path.relative_to(ROOT)
-        if (
-            excluded_dirs.intersection(relative.parts)
-            or path in excluded_paths
-            or (relative.parts[0] == "paper" and path.suffix == ".log")
-            or not path.is_file()
-        ):
+    for name in names:
+        if name in {"records/file-index.tsv", "MANIFEST.sha256"}:
             continue
+        if any(char in name for char in "\r\n\t"):
+            raise ValueError(f"tracked filename cannot be represented in TSV: {name!r}")
+        path = ROOT / name
+        if path.is_symlink():
+            raise ValueError(f"inventory requires a regular tracked file: {name}")
+        if not path.is_file():
+            raise ValueError(f"missing or nonregular tracked file: {name}")
         data = path.read_bytes()
         try:
             lines = str(len(data.decode("utf-8-sig").splitlines()))
         except UnicodeDecodeError:
             lines = "binary"
-        rows.append(
-            f"{relative.as_posix()}\t{len(data)}\t{lines}\t{hashlib.sha256(data).hexdigest()}"
-        )
+        rows.append(f"{name}\t{len(data)}\t{lines}\t{hashlib.sha256(data).hexdigest()}")
     target.write_bytes(("\n".join(rows) + "\n").encode("utf-8"))
     print(f"Indexed {len(rows) - 1} files in records/file-index.tsv.")
+
+
+def load_exact_receipt(document):
+    """Keep integer, decimal and Boolean values distinct; require unambiguous JSON."""
+
+    def unique_object(pairs):
+        values = {}
+        for key, value in pairs:
+            if key in values:
+                raise ValueError(f"duplicate receipt key: {key!r}")
+            values[key] = value
+        return values
+
+    def reject_constant(value):
+        raise ValueError(f"nonfinite receipt value: {value}")
+
+    # Tuples cannot occur as native JSON arrays. Tagging numeric types
+    # avoids Python equality between True, 1 and Decimal("1.0").
+    return json.loads(
+        document,
+        object_pairs_hook=unique_object,
+        parse_int=lambda value: ("integer", int(value)),
+        parse_float=lambda value: ("decimal", Decimal(value)),
+        parse_constant=reject_constant,
+    )
 
 
 def main():
@@ -76,20 +107,36 @@ def main():
     args = parser.parse_args()
     if args.command == "check":
         verify_snapshot()
-        for script, receipt in (("check.py", "finite-checks.json"),
-                                ("relations.py", "relations.json"),
-                                ("first_rank.py", "first-rank.json")):
+        subprocess.run(
+            [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests"],
+            cwd=ROOT,
+            check=True,
+        )
+        for script, receipt in (
+            ("check.py", "finite-checks.json"),
+            ("relations.py", "relations.json"),
+            ("first_rank.py", "first-rank.json"),
+        ):
             run = subprocess.run(
                 [sys.executable, "-B", str(ROOT / "tools" / script)],
-                cwd=ROOT, text=True, capture_output=True, check=True,
+                cwd=ROOT,
+                text=True,
+                capture_output=True,
+                check=True,
             )
-            expected = json.loads((ROOT / "records" / receipt).read_text(encoding="utf-8"))
-            if json.loads(run.stdout) != expected:
+            expected = load_exact_receipt(
+                (ROOT / "records" / receipt).read_text(encoding="utf-8")
+            )
+            if load_exact_receipt(run.stdout) != expected:
                 raise ValueError(f"{script} output differs from {receipt}")
             print(f"{script} reproduced {receipt}")
         return 0
     if args.command == "inventory":
-        write_inventory()
+        try:
+            write_inventory()
+        except (ValueError, OSError, subprocess.CalledProcessError) as error:
+            print(error, file=sys.stderr)
+            return 1
         return 0
     if args.command == "context":
         inputs = [ROOT / "AGENTS.md", REFERENCE / "docs" / "build-standard.md"]

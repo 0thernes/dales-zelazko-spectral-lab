@@ -1,0 +1,95 @@
+\subsection{Spectrum on one Hilbert space}
+
+Write \(N_n=T_n\) for the matrices of Theorem~\ref{thm:hilbert-matrices}, and let
+\(R=\sqrt2\,\rho\). Their norms are uniformly bounded by \(\|T\|_\pi\).
+Write \(N=\bigoplus_{n\ge1}N_n\) on the Hilbert direct sum.
+
+\begin{corollary}
+The Fredholm essential spectrum of \(N\) is the closed disk
+\(\{|\lambda|\le R\}\). Zero is an eigenvalue of infinite multiplicity.
+At every other point of the disk, \(\lambda I-N\) is injective
+with dense, nonclosed range. The closed Euclidean pseudospectra of
+the individual \(N_n\) at tolerances \(\varepsilon_n=e^{-g(n)/2}\)
+converge to the disk in Hausdorff distance.
+\end{corollary}
+
+\begin{proof}
+For \(\lambda\ne0\), each finite block is invertible after subtracting
+it from \(\lambda I\). Thus the full operator is injective, and its
+range contains every finitely supported vector. For \(0<|\lambda|\le R\),
+let \(\omega_n\) denote the norm-one phase-zero vacuum in the \(n\)-th
+block. Normalize \((\lambda I-N_n)^{-1}\omega_n\) to obtain a unit
+vector supported in that block. Its residual under \(\lambda I-N\)
+is at most \(|\lambda|e^{-g(n)}(|\lambda|/R)^n\), which tends to
+zero even on the circle for the submitted weight. An injective
+bounded operator with closed range is bounded below, so the range
+cannot be closed here. At zero, choose a nonzero kernel vector in
+each block. Outside the disk the block inverses are bounded by
+the norm of the same ambient resolvent of \(T\), and their direct sum
+is a bounded inverse. This proves the claims about the essential
+spectrum, using failure of Fredholmness as its definition.
+
+For a finite matrix, define the closed \(\varepsilon\)-pseudospectrum
+by \(s_{\min}(\lambda I-N_n)\le\varepsilon\), with \(s_{\min}\) the
+least singular value. The residual bound is at most \(R e^{-g(n)}\)
+on the entire disk. Hence the disk lies in the stated pseudospectrum
+for every sufficiently large \(n\). Fix \(\delta>0\). On any compact
+annulus outside radius \(R+\delta\), including its inner circle,
+the ambient resolvent norm has a finite maximum by continuity and
+bounds all block inverse norms. For \(|\lambda|>\|T\|_\pi+2\)
+the Neumann series gives a bound of one. Thus the block
+pseudospectra eventually lie inside the disk of radius \(R+\delta\),
+which proves Hausdorff convergence since \(\varepsilon_n\to0\).
+\end{proof}
+
+\subsection{A finite test through degree 4094}
+
+The long free prefix permits a Euclidean computation at matrix sizes
+too large to store. Use the same truncation, now with all Hilbert
+weights equal to one. This still represents the weighted algebra
+contractively since \(g(k)\ge0\). For \(1\le n\le4094\) the bound
+\(m_1\ge128\) gives \(n\le4B_1-2\), so \(H_k=V^{\otimes k}\) up to
+degree \(n\). Any cyclic sign word can be used. On each grade below
+the top the two letter shifts have orthogonal ranges and the two
+coefficient matrices are unitary. Hence the grade map is \(\sqrt2\)
+times an isometry. The total matrix acts in dimension
+\[
+       D_n=n(2^{n+1}-1).
+\]
+Successively split each grade into the preceding isometry's range
+and its orthogonal complement. This decomposes the matrix into
+orthogonal chains with constant shift weight \(\sqrt2\); at least
+one chain has length \(n+1\). A shorter chain is the restriction of
+the longest to an invariant tail, and the same is true of its
+resolvent. Thus the exact resolvent norm equals that of the single
+longest chain. The sign word affects the embeddings of these chains
+but has no effect on this norm.
+
+At \(\lambda=1\), set \(S=I-\sqrt2 J\), with \(J\) the forward shift
+on a chain of length \(n+1\). Write \(L=\|S^{-1}\|_2^2\), where
+\(\|\cdot\|_2\) denotes Euclidean operator norm. Then
+\[
+ F-6n \ \le L\le F,\qquad
+ F=\operatorname{tr}((S^*S)^{-1})=2^{n+2}-n-3 .
+\]
+Indeed the inverse has \(j\)-th subdiagonal \((\sqrt2)^j\), giving
+the trace by summing squares of its entries. Delete the last row
+and column of \(S^*S\); the principal matrix has diagonal 3 and
+off-diagonal entries \(-\sqrt2\). Its quadratic form is bounded below
+by \(3-2\sqrt2\) times the squared norm. Eigenvalue interlacing
+therefore bounds the contribution of the \(n\) smaller eigenvalues
+of \((S^*S)^{-1}\) by \(n/(3-2\sqrt2)<6n\).
+
+At degree \(4094\) the squared resolvent norm lies between
+\(2^{4096}-28661\) and \(2^{4096}-4097\).
+The actual Euclidean matrix has dimension \(4094(2^{4095}-1)\);
+the computation above needs no approximation of a tensor projection.
+Thus a matrix with only zero eigenvalues has resolvent norm at one
+within a relative error below \(2^{-4080}\) of \(2^{2048}\).
+The program \path{tools/free_resolvent.py} also gives rational
+intervals at any positive rational squared radius. Pseudospectral
+growth of Jordan blocks is classical; see the
+\href{https://msp.org/involve/2016/9-3/involve-v9-n3-p13-s.pdf}{finite-matrix examples of Gong et al.}.
+This finite free-prefix
+calculation uses the unweighted truncation; the boundary of the
+limiting disk above is detected using the submitted weight.

@@ -13,3 +13,87 @@ For continuous $\theta$, density and finite-dimensionality imply that $\theta(\m
 \end{proof}
 
 There is also a single ambient algebra in which to interpret the observed inverse norms. The maps $\pi\otimes1$ give an injective contraction from $\mathcal C$ into the bounded product of the unital algebras $M_{\dim \pi}(\C)\widehat\otimes_\pi A_g$. Injectivity follows by composing with the finite truncations in the proof above. In this product, invertibility is equivalent to the existence of coordinate inverses with uniformly bounded norms. The spectrum of the image of $T$ is again the closed disk of Theorem~\ref{thm:disk}. This concerns the bounded product; evaluating the spectrum separately in its individual coordinates gives only $\{0\}$.
+
+\subsection{Euclidean matrices that detect the disk}
+\begin{theorem}\label{thm:hilbert-matrices}
+There are contractive unital representations
+\(\theta_n:\mathcal C\to M_{D_n}(\mathbb C)\),
+\(D_n=n\sum_{k=0}^{n}d_k\), for \(n\ge1\), with the ordinary Euclidean
+operator norm on matrices. Put \(T_n=\theta_n(T)\).
+Its nilpotence index is exactly \(n+1\), and \(\log D_n=o(n)\).
+For the same sequence of matrices and every \(\lambda\ne0\),
+\[
+ \|(\lambda I-T_n)^{-1}\|_{\rm op}
+       \ \ge\ |\lambda|^{-1}e^{g(n)}(R/|\lambda|)^n .
+\]
+For fixed \(0<|\lambda|<R\), the ratio of this norm to \(D_n^p\)
+tends to infinity for every fixed \(p>0\). On \(|\lambda|=R\) the
+inverse norms tend to infinity. For \(|\lambda|>R\) they are uniformly
+bounded in \(n\).
+\end{theorem}
+\begin{proof}
+Give \(\mathcal F_{\le n}=\bigoplus_{k=0}^{n}H_k\) the Hilbert norm
+\(\|\xi\|_{\mathcal F}^2=\sum_{k=0}^{n}e^{2g(k)}\|\xi_k\|_2^2\).
+For \(a_\ell\in H_\ell\), let \(L_n(a_\ell)\) act on \(H_k\) by
+\(\xi_k\mapsto P_{\ell+k}(a_\ell\otimes\xi_k)\) for \(\ell+k\le n\),
+and by zero otherwise. The two-sided homogeneous ideal gives
+associativity of the projected multiplication. Discarded degrees
+never return to the truncation. Consequently these maps implement
+left multiplication in the truncated graded algebra.
+For fixed \(\ell\), different input degrees have orthogonal output
+degrees. Contractivity of projection and
+\(g(k+\ell)\le g(k)+g(\ell)\) imply
+\[
+ \|L_n(a_\ell)\xi\|_{\mathcal F}^2
+ \le e^{2g(\ell)}\|a_\ell\|_2^2
+              \sum_{k=0}^{n} e^{2g(k)}\|\xi_k\|_2^2 .
+\]
+For \(a\in A_g\), summing the operator-norm bounds over \(\ell\le n\)
+gives \(\|L_n(a)\|\le\|a\|_g\); also \(L_n(1)=I\).
+
+Choose the maximizing cyclic representation \(\pi_n\) of
+Theorem~\ref{thm:disk} and act on the Hilbert tensor product
+\(\mathbb C^n\otimes_2\mathcal F_{\le n}\) by
+\(\theta_n(b\otimes a)=\pi_n(b)\otimes L_n(a)\).
+The operator norm on a simple tensor is the product of the factor
+operator norms. Taking sums and then the infimum over projective
+decompositions gives a contractive homomorphism on \(\mathcal C\).
+Rescaling an orthonormal basis of \(H_k\) by \(e^{-g(k)}\) gives an
+orthonormal basis in the weighted space, hence the matrix norm
+in the statement is Euclidean.
+
+Let \(\eta_0\) be the phase-zero basis vector and let the vacuum
+\(\Omega=1\in H_0\) have norm one. With the signs \(s\) chosen above,
+\(\pi_n(U)\eta_r=\eta_{r-1}\) with indices modulo \(n\).
+For a length-\(n\) word, \(v_w=\chi_w U^n\), so
+\(\pi_n(v_w)\eta_0=\chi_w(s)\eta_0\). On the second factor left
+multiplication in word order gives \(L_n(x_w)\Omega=P_n e_w\).
+It follows that
+\[
+ T_n^n(\eta_0\otimes\Omega)=\eta_0\otimes F_n(s),
+ \qquad
+ \|T_n^n(\eta_0\otimes\Omega)\|=e^{g(n)}M_n .
+\]
+This is positive because \(M_n=2^{n/2}b_n\ge R^n\). Each application
+of \(T_n\) raises the second degree by one, so \(T_n^{n+1}=0\).
+The degree-\(n\) component of the finite inverse polynomial applied
+to this unit vector is \(\lambda^{-n-1}T_n^n(\eta_0\otimes\Omega)\).
+Orthogonality of degrees proves the lower estimate.
+
+For each \(\epsilon>0\), the rank limit \(d_k^{1/k}\to1\) gives
+\(d_k\le C_\epsilon e^{\epsilon k}\) for all \(k\), including the
+initial terms. Hence \(D_n\le C_\epsilon n(n+1)e^{\epsilon n}\)
+and \(\log D_n=o(n)\). Inside the punctured disk,
+\(n\log(R/|\lambda|)-p\log D_n\to\infty\). On the boundary use
+\(g(n)\to\infty\) for the manuscript weight. Outside the disk apply
+\(\theta_n\) to \((\lambda1-T)^{-1}\) and use contractivity.
+\end{proof}
+
+The classical truncated unilateral shift already illustrates large
+resolvents of nilpotent matrices. Here each matrix is the image of
+one specified element under a contractive representation of the same
+Banach algebra, and the threshold \(R\) is its exact spectral radius.
+The coefficient-only periodic evaluations in Theorem~\ref{thm:disk}
+take values in \(M_n(\mathbb C)\widehat\otimes_\pi A_g\). The extra
+truncated left action gives ordinary finite complex matrices and the
+stated bounds in their standard operator norm.
