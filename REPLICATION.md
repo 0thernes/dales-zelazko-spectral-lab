@@ -2,7 +2,7 @@
 
 ## Exact finite checks
 
-Use Python 3.12.10 from the project root. The standard-library runner verifies all 30 files in the archived source snapshot and compares three freshly computed reports with their saved JSON.
+Use Python 3.12.10 and Git from the project root. The regression suite creates isolated temporary Git repositories to check the file inventory. The standard-library runner verifies all 30 files in the archived source snapshot and compares three freshly computed reports with their saved JSON.
 
 ~~~sh
 python -B task.py check
@@ -16,11 +16,12 @@ python tools/first_rank.py --witnesses > first-rank-witnesses.json
 
 ## Euclidean matrix witnesses
 
-The first command constructs small exterior quotient matrices and solves their vacuum resolvent equations with rational arithmetic. The second uses the free-prefix and interlacing proofs to bound the squared Euclidean resolvent norm of a matrix of dimension 4094(2^4095−1). It computes the exact rational endpoints without allocating that matrix. Other positive rational squared radii and degrees 1 through 4094 are supported.
+The first command constructs small exterior quotient matrices and solves their vacuum resolvent equations with rational arithmetic. The second uses the free-prefix and interlacing proofs to bound the squared Euclidean resolvent norm of a matrix of dimension 4094(2^4095−1). It computes the exact rational endpoints without allocating that matrix. Other positive rational squared radii and degrees 1 through 4094 are supported. The third command uses directed decimal rounding to resolve the full-degree interval at one to width one.
 
 ~~~sh
 python -B tools/hilbert_witness.py
 python -B tools/free_resolvent.py --degree 4094 --radius-squared 1
+python -B tools/verify_4094.py
 ~~~
 
 ## Independent language implementations

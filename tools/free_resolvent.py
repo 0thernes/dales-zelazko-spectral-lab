@@ -9,8 +9,12 @@ LAST_UNCONDITIONALLY_FREE_DEGREE = 4 * 8 * 128 - 2
 
 def resolvent_bounds(degree, radius_squared):
     """Return exact lower and upper bounds on squared operator norm."""
+    if isinstance(degree, bool) or not isinstance(degree, int):
+        raise TypeError("degree must be an integer")
     if not 1 <= degree <= LAST_UNCONDITIONALLY_FREE_DEGREE:
         raise ValueError("degree must be in the proven range 1..4094")
+    if isinstance(radius_squared, bool):
+        raise TypeError("squared radius must be a positive number")
     t = Fraction(radius_squared)
     if t <= 0:
         raise ValueError("squared radius must be positive (zero is an eigenvalue)")

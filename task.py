@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -47,6 +48,28 @@ def write_inventory():
         raise ValueError(
             "inventory regeneration requires a Git checkout; use records/file-index.tsv in source archives"
         )
+    # A Git hook can export selectors for a different repository. The
+    # inventory may use a deliberate alternate index, but the repository,
+    # worktree and common directory must still match this project.
+    selectors = {"GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_IMPLICIT_WORK_TREE"}
+    if selectors.intersection(os.environ):
+        command = [
+            "git",
+            "-C",
+            str(ROOT),
+            "rev-parse",
+            "--path-format=absolute",
+            "--show-toplevel",
+            "--absolute-git-dir",
+            "--git-common-dir",
+        ]
+        clean = {k: v for k, v in os.environ.items() if k.upper() not in selectors}
+        expected = subprocess.check_output(command, env=clean, text=True)
+        active = subprocess.check_output(command, text=True)
+        if [Path(p).resolve() for p in active.splitlines()] != [
+            Path(p).resolve() for p in expected.splitlines()
+        ]:
+            raise ValueError("Git environment points outside the inventory checkout")
     listing = subprocess.run(
         ["git", "-C", str(ROOT), "ls-files", "--cached", "--deduplicate", "-z"],
         capture_output=True,

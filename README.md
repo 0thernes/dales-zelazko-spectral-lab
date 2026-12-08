@@ -2,7 +2,7 @@
 
 This 0thernes research package studies finite-dimensional tests for an infinite-dimensional complex Banach algebra. Its starting point is the exterior-tower counterexample submitted by faddat, OpenAI Astra, Gemini 4 Neon and the Hydrogen collaborators. The follow-up proves results about that tower, its graded word spaces, and a related class of algebras for which the positive Dales–Żelazko implication holds. [Working paper](paper/main.pdf) · [Original submission](https://github.com/lefttosolve2/open-math-agents/pull/227766)
 
-**A disk with nilpotent matrix images.** For the binary lamplighter coefficient algebra, a tensor T has spectrum a closed disk of radius √2 ρ > 1. Every unital complex algebra homomorphism into d × d matrices sends T to a matrix whose dth power vanishes. Continuous finite-dimensional representations separate the entire completed tensor algebra. The paper exhibits periodic matrices with inverse norms that grow exponentially with matrix size at each fixed point of the punctured open disk. For the submitted weight the inverse norms also diverge on the circle and are uniformly bounded outside the closed disk. [Spectrum](paper/lamplighter.tex) · [Representations](paper/representations.tex)
+**A disk with nilpotent matrix images.** For the binary lamplighter coefficient algebra, a tensor T has spectrum a closed disk of radius √2 ρ > 1. Every unital complex algebra homomorphism into d × d matrices sends T to a matrix whose dth power vanishes. Continuous finite-dimensional representations separate the entire completed tensor algebra. The paper exhibits periodic coefficient representations whose tensor-valued inverse norms grow at least exponentially with the period at each fixed point of the punctured open disk. For the submitted weight the inverse norms also diverge on the circle and are uniformly bounded outside the closed disk. [Spectrum](paper/lamplighter.tex) · [Representations](paper/representations.tex)
 
 **A positive theorem.** Suppose A is infinite-dimensional and B is a closed complex subalgebra with the same identity. Assume right multiplication by each commutator in B is compact on A. If all character fibers A/(A ker χ) have finite complex dimension, some maximal left ideal of A fails finite generation. When r elements generate A as a right B-module the proof produces such an ideal with codimension at most r. Commutative B automatically satisfy the compactness hypothesis. [Character-fiber theorem](paper/nilpotence.tex)
 
@@ -10,7 +10,7 @@ This 0thernes research package studies finite-dimensional tests for an infinite-
 
 The codimension bound improves from $r$ to $\lfloor\sqrt r\rfloor$ when the coefficient algebra is central. Both bounds are best possible. The same algebra of continuous matrix-valued functions attains them by taking the diagonal functions or scalar functions as coefficients. The algebraic finite-codimension implication in the positive theorem has also been checked by the Lean kernel over an arbitrary field. [Sharp bounds and examples](paper/bounds.tex) · [Formal theorem](lean/FiniteCodimension.lean) · [Kernel replay](records/finite-codimension-lean.log)
 
-**Ordinary matrices detect the disk.** The same tensor maps to nilpotent Euclidean matrices whose resolvent norms grow faster than every fixed power of their matrix dimension at each nonzero point inside the disk. Their Hilbert direct sum has the entire disk as Fredholm essential spectrum. Through degree 4,094, an exact reduction to a shift chain lets the verifier certify a squared resolvent norm between $2^{4096}-28661$ and $2^{4096}-4097$ at one. [Euclidean representations](paper/representations.tex) · [Limit and free-prefix calculation](paper/matrix-limit.tex) · [Executable certificate](tools/free_resolvent.py)
+**Ordinary matrices detect the disk.** The same tensor maps to nilpotent Euclidean matrices whose resolvent norms grow faster than every fixed power of their matrix dimension at each nonzero point inside the disk. Their Hilbert direct sum has the entire disk as Fredholm essential spectrum. At tolerances decaying like $e^{-\alpha n}$ with fixed positive $\alpha$, their pseudospectra converge to the disk of radius $R e^{-\alpha}$. Through degree 4,094, an exact reduction to a shift chain lets the verifier certify a squared resolvent norm at one to within one unit, between $2^{4096}-8188.5$ and $2^{4096}-8187.5$. [Euclidean representations](paper/representations.tex) · [Limit and free-prefix calculation](paper/matrix-limit.tex) · [Directed-rounding certificate](tools/verify_4094.py)
 
 ## Contents
 
@@ -29,7 +29,7 @@ The codimension bound improves from $r$ to $\lfloor\sqrt r\rfloor$ when the coef
 
 ## Quickstart
 
-Use CPython 3.12.10 from the project root. The first command checks every file in the frozen reference snapshot. The second runs the current exact finite calculations. Both return a nonzero exit status on detection of a mismatch.
+Use CPython 3.12.10 and Git from the project root. The snapshot command also works in an unpacked source archive without Git. The first command checks every file in the frozen reference snapshot. The second runs the current exact finite calculations. Both return a nonzero exit status on detection of a mismatch.
 
 ```sh
 python task.py snapshot

@@ -38,5 +38,8 @@ class FreeResolventTests(unittest.TestCase):
         for degree, t in ((0, 1), (4095, 1), (2, 0), (2, -1)):
             with self.subTest(degree=degree, t=t), self.assertRaises(ValueError):
                 resolvent_bounds(degree, t)
+        for degree, t in ((Fraction(3, 2), 1), (2.0, 1), (True, 1), (2, True)):
+            with self.subTest(degree=degree, t=t), self.assertRaises(TypeError):
+                resolvent_bounds(degree, t)
         with self.assertRaises(argparse.ArgumentTypeError):
             parse_squared_radius("1/0")

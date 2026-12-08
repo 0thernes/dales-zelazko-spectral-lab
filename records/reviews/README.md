@@ -1,15 +1,20 @@
 # Cycle 1 review index
 
-Each numbered report below records an in-team inspection of the entire pinned repository with a different technical question and falsification attempt. The three reviews examined the same baseline, which makes their coverage comparable. The targeted follow-up work and the number of mathematical test cases carry separate counts.
+Each numbered report below records an in-team inspection of the entire pinned repository with a different technical question and falsification attempt. The first three reviews examined de2f5f0. The next three examined 70bfb7d after its 21 additions to the tracked file set. The targeted follow-up work and the number of mathematical test cases carry separate counts.
 
 | Review | Baseline | Material and outcome |
 | --- | --- | --- |
 | [0001 · Proofs and published pages](c1-0001.md) | de2f5f0 | Checked 79 tracked files, rebuilt and compared both PDFs, tested 84 primitive periodic-word cases at both endpoint degrees. Demonstrated the baseline CI could accept a new abstract with the old PDF. Located a dangling archival index link. |
 | [0002 · Implications and primary sources](c1-0002.md) | de2f5f0 | Checked 79 files and the analytic argument for nonseparable Banach spaces. Constructed witnesses for every noncompact operator. Clarified which source establishes the algebraic and completed crossed products. |
 | [0003 · Evidence and reproducibility](c1-0003.md) | de2f5f0 | Checked 79 files and the 90 standard items. Independently traversed 177,147 ternary words, recovered all 2,250 orbits, and distinguished the 300 additional four-letter relations. Demonstrated the JSON type-confusion bug and the inventory's inclusion of untracked files. |
+| [0004 · Formal scope and spectral growth](c1-0004.md) | 70bfb7d | Examined all 100 files. Distinguished exponential growth in period from subexponential growth in Euclidean matrix size, checked an actual one-sided noncontainment example and its printed norm, and tested whether the field hypotheses could be weakened. |
+| [0005 · Independent spectral calculation](c1-0005.md) | 70bfb7d | Reviewed all 100 files and both PDFs. A separate 2,650-digit interval computation narrowed the full-degree squared resolvent norm to an interval of width one. Found two defects in the helper's accepted types and paper metadata. |
+| [0006 · Release fidelity and isolated Git tests](c1-0006.md) | 70bfb7d | Reviewed a public checkout of all 100 paths and rebuilt the PDF. Found an inherited Git index could redirect writes by a unit test; reproduced on a disposable sentinel. Reconciled stale version and platform entries. |
 
 ## Disposition
 
 The revised package compares a canonical PDF build in CI, gives readers a replacement for the frozen archive's absent index, cites the completed crossed-product model, and records the exact norm of the induced adjoint. The task runner compares typed JSON and inventories only tracked file paths. Regression tests cover duplicate JSON keys, a missing tracked file, malformed native census rows and inconsistent output dimensions. Linux ASan and UBSan execution of the C++ census covered all fourteen supported parameter pairs. The standards table corrects the earlier native-code and licensing dispositions.
 
-One [scoped mathematical review](sharpness.md) separately challenged the sharp bounds and examples. Additional kernel replays, finite cases and file hashes supply their own evidence. Three indexed whole-package passes have been recorded in cycle 1 (target 1,000). Cycles 2 and 3 have yet to begin. The paper remains open to independent specialist review.
+The second group led to an explicit subexponential upper bound in Euclidean matrix dimension, a correction on one-sided containment, strict integer degree handling, PDF title and byline metadata, and isolation tests that preserve the caller's Git index. The independent width-one enclosure is now checked by a standard-library program in hosted CI.
+
+One [scoped mathematical review](sharpness.md) separately challenged the sharp bounds and examples. Additional kernel replays, finite cases and file hashes supply their own evidence. Six indexed whole-package passes have been recorded in cycle 1 (target 1,000). Cycles 2 and 3 have yet to begin. The paper remains open to independent specialist review.

@@ -7,7 +7,7 @@
 - Proved Hilbert-matrix, Fredholm-spectrum and pseudospectral consequences of the tensor construction. Added exact small exterior tests and a rational resolvent calculator valid through degree 4,094.
 - Proved sharp linear and square-root codimension bounds, with explicit diagonal and central examples in the same algebra of matrix functions.
 - Formalized the algebraic transfer to a maximal left ideal over an arbitrary field. Added a containment theorem for finite-length quotients of arbitrary unital rings and replayed both Lean modules. The source and exact axiom receipt accompany the paper.
-- Corrected the crossed-product attribution, strictness of scientific JSON and census-output comparisons, inventory behavior and native-code audit disposition. Indexed three reviews of the original release.
+- Corrected the crossed-product attribution, strictness of scientific JSON and census-output comparisons, inventory behavior and native-code audit disposition. Indexed six whole-package reviews across two revisions.
 
 ## 0.1.0 · working paper · 2026-12-08
 

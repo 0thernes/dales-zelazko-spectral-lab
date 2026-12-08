@@ -42,6 +42,43 @@ pseudospectra eventually lie inside the disk of radius \(R+\delta\),
 which proves Hausdorff convergence since \(\varepsilon_n\to0\).
 \end{proof}
 
+\begin{corollary}[Rate of pseudospectral contraction]\label{cor:profile}
+For every \(\lambda\ne0\),
+\[
+ \lim_{n\to\infty}\|(\lambda I-N_n)^{-1}\|^{1/n}
+       =\max\{1,R/|\lambda|\}.
+\]
+If \(\varepsilon_n>0\) tends to zero and
+\(-n^{-1}\log\varepsilon_n\to\alpha\in[0,\infty]\), the closed
+\(\varepsilon_n\)-pseudospectra converge in Hausdorff distance to
+the disk of radius \(Re^{-\alpha}\), interpreted as zero radius at infinity.
+\end{corollary}
+\begin{proof}
+The vacuum estimate and the eigenvalue \(1/\lambda\) of the inverse
+give the lower rate. For \(\eta>0\) the spectral radius formula gives
+\(C_\eta\ge1\) with \(\|T^j\|\le C_\eta(R+\eta)^j\) for all \(j\).
+Contractivity bounds every \(\|N_n^j\|\) by the same number. The finite
+geometric sum for the inverse yields, uniformly for \(|\lambda|\ge a>0\),
+\[
+ \|(\lambda I-N_n)^{-1}\|
+ \le {C_\eta(n+1)\over a}\max\{1,((R+\eta)/a)^n\}.
+\]
+Taking roots and then \(\eta\downarrow0\) proves the limit.
+
+For finite \(\alpha\), every disk of radius \(0<a<Re^{-\alpha}\)
+eventually belongs to the pseudospectrum. Its vacuum residual at
+nonzero points is at most \(a e^{-g(n)}(a/R)^n<\varepsilon_n\)
+for large \(n\). Zero belongs for every \(n\).
+For \(0<\alpha<\infty\) and \(a>Re^{-\alpha}\), choose \(\eta\) so
+that \(\log\max\{1,(R+\eta)/a\}<\alpha\). The uniform upper bound
+excludes every point of modulus at least \(a\) for large \(n\).
+For \(\alpha=\infty\) the same exclusion applies at each \(a>0\).
+For \(\alpha=0\) and \(a>R\), choose \(R+\eta<a\) and sum the
+geometric series without the factor \(n+1\). This yields a uniform
+constant while \(\varepsilon_n\to0\). The inner and outer disk bounds
+give the asserted Hausdorff convergence.
+\end{proof}
+
 \subsection{A finite test through degree 4094}
 
 The long free prefix permits a Euclidean computation at matrix sizes
@@ -93,3 +130,20 @@ growth of Jordan blocks is classical; see the
 This finite free-prefix
 calculation uses the unweighted truncation; the boundary of the
 limiting disk above is detected using the submitted weight.
+
+An independent tridiagonal inertia calculation at the full dimension
+of the reduced chain narrows the enclosure to
+\[
+       2^{4096}-8188.5 < L < 2^{4096}-8187.5 .
+\]
+Put \(P=2^{4096}\) and \(x=1/(P-c)\).
+The pivots of \(S^*S-xI\) start at \(3-x\) and then obey
+\(p_j=3-x-2/p_{j-1}\) until the last diagonal entry replaces
+\(3-x\) by \(1-x\). At both \(c=8187.5\) and \(c=8188.5\) the first
+4094 pivots are strictly positive. The last pivot is respectively
+positive and negative. Thus the least eigenvalue lies strictly between
+the two tested values of \(x\). The reciprocal gives the displayed
+inequality. The verifier \path{tools/verify_4094.py} encloses every
+division and subtraction with directed decimal rounding and checks
+each denominator's positivity. A separate interval implementation is
+given in review 0005.

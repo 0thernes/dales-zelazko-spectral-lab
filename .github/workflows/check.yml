@@ -17,6 +17,8 @@ jobs:
         with:
           python-version: "3.12.10"
       - run: python task.py check
+      - name: Certify both endpoints of the degree-4094 interval
+        run: python tools/verify_4094.py
       - name: Compare address- and UB-checked C++ group enumeration to the formula
         if: runner.os == 'Linux'
         run: python tools/compare_languages.py --sanitize
