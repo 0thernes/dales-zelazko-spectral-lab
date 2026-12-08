@@ -1,6 +1,6 @@
 # Cycle 1 review index
 
-Each numbered report below records an in-team inspection of the entire pinned repository with a different technical question and falsification attempt. The first three reviews examined de2f5f0. The next three examined 70bfb7d after its 21 additions to the tracked file set. The targeted follow-up work and the number of mathematical test cases carry separate counts.
+Each numbered report below records an in-team inspection of the entire pinned repository with a different technical question and falsification attempt. The first three reviews examined de2f5f0. The next three examined 70bfb7d after its 21 additions to the tracked file set. Reviews 0007–0009 examined the public v0.2.0 tag at 8971c3c. The targeted follow-up work and the number of mathematical test cases carry separate counts.
 
 | Review | Baseline | Material and outcome |
 | --- | --- | --- |
@@ -10,6 +10,9 @@ Each numbered report below records an in-team inspection of the entire pinned re
 | [0004 · Formal scope and spectral growth](c1-0004.md) | 70bfb7d | Examined all 100 files. Distinguished exponential growth in period from subexponential growth in Euclidean matrix size, checked an actual one-sided noncontainment example and its printed norm, and tested whether the field hypotheses could be weakened. |
 | [0005 · Independent spectral calculation](c1-0005.md) | 70bfb7d | Reviewed all 100 files and both PDFs. A separate 2,650-digit interval computation narrowed the full-degree squared resolvent norm to an interval of width one. Found two defects in the helper's accepted types and paper metadata. |
 | [0006 · Release fidelity and isolated Git tests](c1-0006.md) | 70bfb7d | Reviewed a public checkout of all 100 paths and rebuilt the PDF. Found an inherited Git index could redirect writes by a unit test; reproduced on a disposable sentinel. Reconciled stale version and platform entries. |
+| [0007 · Real and complex scalars](c1-0007.md) | 8971c3c | Checked the full 104-path tag and both PDFs, derived the sharp real-field extension, and tested scalar descent on exact vectors with noncommuting coefficient actions. |
+| [0008 · Finite disk geometry](c1-0008.md) | 8971c3c | Checked all 104 paths and both PDFs. Reproduced the full-degree interval with binary integer enclosures, challenged radiality with a nonradial nilpotent control, and exposed an incorrect complex norm helper. |
+| [0009 · Public evidence and independent integer certificate](c1-0009.md) | 8971c3c | Compared all tagged public files and the distributed PDF, varied precision, rounding context and locale, and independently determined both full-degree endpoint signs via integer symmetric functions. |
 
 ## Disposition
 
@@ -17,4 +20,6 @@ The revised package compares a canonical PDF build in CI, gives readers a replac
 
 The second group led to an explicit subexponential upper bound in Euclidean matrix dimension, a correction on one-sided containment, strict integer degree handling, PDF title and byline metadata, and isolation tests that preserve the caller's Git index. The independent width-one enclosure is now checked by a standard-library program in hosted CI.
 
-One [scoped mathematical review](sharpness.md) separately challenged the sharp bounds and examples. Additional kernel replays, finite cases and file hashes supply their own evidence. Six indexed whole-package passes have been recorded in cycle 1 (target 1,000). Cycles 2 and 3 have yet to begin. The paper remains open to independent specialist review.
+The third group led to a Hermitian norm regression, explicit decimal-context settings, a real form of the positive theorem, and proofs of the geometry and rounding results. The ledger gives each result its proof scope.
+
+One [scoped mathematical review](sharpness.md) separately challenged the sharp bounds and examples. Additional kernel replays, finite cases and file hashes supply their own evidence. Nine indexed whole-package passes have been recorded in cycle 1 (target 1,000). Cycles 2 and 3 have yet to begin. The paper remains open to independent specialist review.

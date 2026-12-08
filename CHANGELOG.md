@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.3.0 · real coefficients and sharp matrix estimates · 2026-12-08
+
+- Established optimal real codimension bounds under the compact-commutator and central hypotheses, including examples with every prescribed minimum generator count.
+- Proved that every finite weighted matrix in the construction has disk-shaped pseudospectra. Derived the radius law for arbitrary vanishing tolerances and exhibited nonmonotone radii.
+- Determined the ceiling and nearest integer of the squared free resolvent norm with exact cutoff degrees 4 and 6 within the free prefix. The degree-4,094 squared norm is below its ceiling by less than 2^-4066. Three supporting declarations have Lean kernel replays.
+- Corrected Hermitian norm handling in the finite witness and recorded the scope of the tagged reviews.
+
 ## 0.2.0 · sharp codimension bounds · 2026-12-08
 
 - Proved Hilbert-matrix, Fredholm-spectrum and pseudospectral consequences of the tensor construction. Added exact small exterior tests and a rational resolvent calculator valid through degree 4,094.

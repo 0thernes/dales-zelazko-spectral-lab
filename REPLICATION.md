@@ -22,6 +22,7 @@ The first command constructs small exterior quotient matrices and solves their v
 python -B tools/hilbert_witness.py
 python -B tools/free_resolvent.py --degree 4094 --radius-squared 1
 python -B tools/verify_4094.py
+python -B tools/free_resolvent.py --degree 4094 --minors
 ~~~
 
 ## Independent language implementations
@@ -70,6 +71,12 @@ The positive theorem uses a separate algebraic implication about finite-dimensio
 ~~~sh
 bash "$LAB/tools/replay-finite-codimension.sh" "$PWD/mathlib"
 bash "$LAB/tools/replay-finite-codimension.sh" "$PWD/mathlib" TwoSidedTransfer
+~~~
+
+The additional FreeChainMoment module checks closed forms for the two interval-count recurrences and the real error inequality from the moment identities. It also checks the finite determinant signs for the sharp rounding thresholds. Each declaration has its own axiom report. [Source](lean/FreeChainMoment.lean) · [Receipt](records/free-chain-lean.log)
+
+~~~sh
+bash "$LAB/tools/replay-module.sh" "$PWD/mathlib" FreeChainMoment
 ~~~
 
 ## Building the paper and inspecting the release

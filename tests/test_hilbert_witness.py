@@ -8,6 +8,12 @@ from tools import hilbert_witness as witness
 
 
 class HilbertWitnessTests(unittest.TestCase):
+    def test_hermitian_norm_and_rational_exactness(self):
+        self.assertEqual(witness.weighted_squared_norm((1j, 1 + 1j, 0), 3), 9)
+        rational = witness.weighted_squared_norm((Fraction(1, 3), Fraction(1, 7), 0), 3)
+        self.assertIsInstance(rational, Fraction)
+        self.assertEqual(rational, Fraction(85, 441))
+
     def test_both_truncations_and_negative_lambda(self):
         cases = (
             (1, (1,), 3, "8", "128", "132", "1/2", "3/4"),

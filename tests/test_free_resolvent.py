@@ -2,9 +2,15 @@
 
 import argparse
 import unittest
+from decimal import DefaultContext, Inexact
 from fractions import Fraction
 
-from tools.free_resolvent import parse_squared_radius, resolvent_bounds
+from tools.free_resolvent import (
+    parse_squared_radius,
+    resolvent_bounds,
+    unit_radius_minor_bounds,
+)
+from tools.verify_4094 import final_pivot
 
 
 def positive_definite_shift(degree, t, shift):
@@ -20,6 +26,27 @@ def positive_definite_shift(degree, t, shift):
 
 
 class FreeResolventTests(unittest.TestCase):
+    def test_pivot_is_independent_of_embedding_default_traps(self):
+        old = DefaultContext.traps[Inexact]
+        try:
+            DefaultContext.traps[Inexact] = True
+            lo, hi = final_pivot(16375)
+            self.assertGreater(lo, 0)
+            self.assertGreaterEqual(hi, lo)
+        finally:
+            DefaultContext.traps[Inexact] = old
+
+    def test_unit_minor_bounds_against_characteristic_signs(self):
+        for n in (1, 3, 8, 12, 24):
+            with self.subTest(degree=n):
+                lo, hi = unit_radius_minor_bounds(n)
+                self.assertTrue(positive_definite_shift(n, 1, 1 / hi))
+                self.assertFalse(positive_definite_shift(n, 1, 1 / lo))
+        lo, hi = unit_radius_minor_bounds(4094)
+        center = 2**4096 - 8188
+        self.assertLess(hi, center)
+        self.assertGreater(lo, center - Fraction(1, 2**4066))
+
     def test_reciprocal_bounds_bracket_the_first_root(self):
         for degree in (1, 2, 8, 19):
             for t in map(Fraction, ("1/16", "1", "199/100", "2", "201/100", "4", "25")):

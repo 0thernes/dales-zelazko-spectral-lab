@@ -6,7 +6,7 @@ A04	Usage examples	always	Open	REPLICATION.md gives usage and a negative integri
 A05	Demo media	projects with visible output (UI, CLI, visualization)	Open	The PDF is readable output. A tested CLI demonstration is open.
 A06	LICENSE	always	Recorded	LICENSE and NOTICE distinguish original code and paper terms. Full texts are in LICENSES. The root licensing map is a documented layout exception to A06.
 A07	CHANGELOG	always	Recorded	CHANGELOG has an Unreleased section and its latest dated release heading matches VERSION. Verify the public release tag separately.
-A08	Semantic version, tags and a single version source	always	Recorded	VERSION and CITATION.cff agree on 0.2.0. The revision served by a release is independently identified by its public tag.
+A08	Semantic version, tags and a single version source	always	Recorded	VERSION and CITATION.cff agree on 0.3.0. The revision served by a release is independently identified by its public tag.
 A09	Automated tests that pass	always	Verified	Three exact JSON reports reproduced in a clean public clone. Fourteen C++ group counts also matched.
 A10	Informational CI	always	Recorded	Read-only informational workflow on push. The 26.04 setup failure and runner correction are recorded in the release review.
 A11	Releases	anything users download or depend on	Recorded	The public release page provides the paper and source for the 0.1.0 working paper.
@@ -45,7 +45,7 @@ A43	examples/ directory	libraries, APIs, frameworks, CLIs	Open	Inline CLI exampl
 A44	FAQ and glossary	projects with users beyond the author or with domain-specific terms	Open	docs/reading-guide.md defines domain terms. Reader testing and a question index remain open.
 A45	Privacy and personal-data handling	only projects that collect, store, process or log personal data (including analytics, telemetry and AI prompts with user content)	N/A	The verifier has no behavioral telemetry, personal accounts or prompt logging; bibliographic contributor credits identify sources.
 B01	Reproducible build from a clean clone	always	Verified	Fresh public clone checks and PDF source rebuild recorded in release-review.md.
-B02	Pinned toolchains and lockfiles	always	Open	Python, Rust, Lean and CI pin details appear in the records and sources. Hosted runner image and TeX pinning remain open.
+B02	Pinned toolchains and lockfiles	always	Open	Python, Rust, Lean and CI pin details appear in the records and sources. The canonical TeX executable and bundle are pinned; hosted runner image updates remain possible.
 B03	Determinism checks	anything with randomness, concurrency, or time-dependent output	N/A	Finite mathematical checks are deterministic and sequential. Environment-dependent build timestamps are kept separate.
 B04	CLAIMS.md ledger	always	Open	CLAIMS.md tags upstream, prior and follow-up evidence and gives falsifiers. Whole-text audit remains open.
 B05	Falsifiable tests per claim	always	Open	CLAIMS.md gives mathematical falsifiers. Executable finite checks address restricted domains.
@@ -63,9 +63,9 @@ B16	Sanitizers and runtime checkers	only native or unsafe code (C, C++, asm, uns
 B17	Static analysis and linters, report-only	always	Open	R08 records Ruff of task.py. Project-wide lint evidence pending.
 B18	Strict type checking	typed or gradually typed languages	Open	Static typing of the entire Python codebase pending.
 B19	Concurrency and race testing	only concurrent, parallel or async code	N/A	No concurrent logic in the project verifiers.
-B20	Numeric and floating-point stability	only numeric, scientific, financial, ML or simulation code	Open	Exact rational and integer arithmetic used for fixture results. Cross-platform comparison pending.
+B20	Numeric and floating-point stability	only numeric, scientific, financial, ML or simulation code	Open	Linux and Windows reproduced the full-degree interval and finite receipts at 8971c3c. Independent integer and interval calculations and low-precision failure controls are recorded in review 0009.
 B21	Failure injection	services, I/O-heavy code, or anything with external dependencies	Open	R04 injects three failures in the source snapshot. Lean and toolchain failure modes are distinct.
-B22	Formal specification and proof	core logic where a bug would be catastrophic or the claim is mathematical	Open	Kernel replays cover the original literal disproof and three algebraic transfer declarations. Analytic and spectral deductions retain paper proofs.
+B22	Formal specification and proof	core logic where a bug would be catastrophic or the claim is mathematical	Open	Kernel replays cover the original literal disproof and three algebraic transfer declarations, and three free-chain count, error and finite-sign declarations. Analytic and spectral deductions retain paper proofs.
 B23	Design model checking	distributed, concurrent, protocol, or state-machine designs	N/A	No distributed system or concurrency protocol is delivered.
 B24	Verified implementation language	small critical components where you can write the code in a verification-aware language	Open	Scalar estimate has an inherited Lean proof. The analytic bridge from the geometry to the scalar recurrence is a paper proof.
 B25	Bounded model checking of real code	only native or systems code (Rust, C, C++)	Open	Native C++ and archived Rust have bounded exact checks. Neither program has a bounded model-checking certificate.

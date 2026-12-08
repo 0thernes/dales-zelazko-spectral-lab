@@ -1,0 +1,102 @@
+\section{Sharp bounds over the real scalars}
+\label{sec:real}
+
+\begin{theorem}\label{thm:real-codimension}
+Let \(A\) be an infinite-dimensional unital real Banach algebra and
+\(B\subset A\) a closed real subalgebra with the same identity.
+Suppose that \(A\) is generated algebraically by \(r\) elements as a
+right \(B\)-module and that right multiplication by \(bc-cb\) is compact
+on \(A\) for all \(b,c\in B\). Then \(A\) has a maximal left ideal \(M\)
+which fails finite generation and satisfies
+\[
+       \dim_{\mathbb R}(A/M)\le 2r .
+\]
+If \(B\) is central, one can require
+\(\dim_{\mathbb R}(A/M)\le 2\lfloor\sqrt r\rfloor\).
+Both bounds are attained for every positive integer \(r\), even when
+\(r\) denotes the minimum number of right module generators.
+\end{theorem}
+
+\begin{proof}
+On \(C=A\otimes_{\mathbb R}\mathbb C\) use the real projective tensor
+norm \(\|u\|_\pi=\inf\sum_j\|a_j\||z_j|\), where the infimum ranges over
+\(u=\sum_j a_j\otimes z_j\). Products of decompositions give
+submultiplicativity. Scalar multiplication on the second factor gives
+\(\|zu\|_\pi\le |z|\|u\|_\pi\), with equality by applying the estimate
+to \(z^{-1}\) when \(z\ne0\). For \(u=x+iy\) the two coordinate
+functionals on \(\mathbb C\) and the coordinate decomposition give
+\[
+  \max(\|x\|,\|y\|)\le\|x+iy\|_\pi\le\|x\|+\|y\|.
+\]
+Thus \(C\) is complete, and \(B\otimes_{\mathbb R}\mathbb C\) embeds
+injectively with closed image \(D=B+iB\). The same \(r\) generators
+generate \(C\) over \(D\) on the right. This norm is the Bochnak
+complexification norm; see
+\href{https://doi.org/10.4064/sm-134-1-1-33}{Mu\~noz, Sarantopoulos and Tonge}.
+
+For a compact real operator \(T\) on \(A\), its extension
+\(x+iy\mapsto Tx+iTy\) is compact because the two real coordinates of
+the image of the unit ball lie in relatively compact sets. Expanding
+the commutator of two elements of \(D\) gives a complex linear
+combination of commutators in \(B\). Its right multiplication on \(C\)
+is consequently compact. Centrality of \(B\) also passes to \(D\).
+Theorem~\ref{thm:character-fiber}, or Corollary~\ref{cor:central}
+in the central case, now gives a maximal left ideal \(P\subset C\)
+failing finite generation, with \(s=\dim_{\mathbb C}(C/P)\) bounded
+by \(r\) or by \(\lfloor\sqrt r\rfloor\), respectively.
+
+Write \(S=C/P\) and let \(W\) be its restriction to \(A\).
+The cyclic module \(S\) cannot be finitely presented, since the
+kernel of any surjection from a finite free module onto a finitely
+presented module is finitely generated, and \(C\to S\) has kernel \(P\).
+The multiplication map \(C\otimes_A W\to S\) has the section
+\[
+   v\longmapsto \tfrac12(1\otimes v-i\otimes iv).
+\]
+Balancing over \(A\) and centrality of \(i\) give \(A\)-linearity.
+Multiplication by \(i\) on either side gives
+\((i\otimes v+1\otimes iv)/2\), proving \(C\)-linearity.
+Multiplication composed with the section fixes \(v\). This is the
+usual splitting on complexifying a restricted complex vector space;
+compare \href{https://math.mit.edu/~poonen/715/real_representations.pdf}
+{Poonen, Proposition~1.1}.
+
+If \(W\) had a finite presentation over \(A\), extending that
+presentation to \(C\) would finitely present \(C\otimes_A W\) by
+right exactness. Its direct summand \(S\) would be finitely presented:
+the complementary summand is finitely generated, so adjoining its
+generators as relations presents the quotient \(S\). Hence \(W\)
+fails finite presentation. Its real dimension is \(2s\), so it has
+a finite composition series. Since finite presentations are closed
+under extensions, some simple factor \(U\) fails finite presentation.
+Sending \(1\) to any nonzero vector of \(U\) defines a surjection
+\(A\to U\). Its kernel \(M\) is a maximal left ideal and cannot be
+finitely generated, since such generators would present \(U\).
+Thus \(\dim_{\mathbb R}(A/M)=\dim_{\mathbb R}U\le2s\).
+
+For sharpness view \(A_d=C([0,1],M_d(\mathbb C))\) as a real algebra.
+The central constant \(iI\) makes every real left ideal a complex
+subspace. The ideals, their finite generation, and the two module
+generator counts in Proposition~\ref{prop:sharp} are therefore the
+same, and the real codimensions double. The least codimension among
+maximal left ideals failing finite generation is \(2d\). As a right
+module \(A_d\) needs exactly \(d\) generators over the complex
+diagonal functions and exactly \(d^2\) over the complex scalar functions.
+
+For any prescribed central generator count \(r\), put
+\(d=\lfloor\sqrt r\rfloor\) and use \(A_d\times\mathbb C^r\) over
+\(Z(A_d)\times\mathbb C(1,\ldots,1)\), all viewed over \(\mathbb R\).
+The coefficient algebra contains both factor projections, so generator
+lists can be padded and paired. The minimum is \(\max(d^2,r)=r\).
+Every maximal left ideal has one whole factor. Those containing
+\(A_d\times0\) are finitely generated, by its identity and a basis of
+an ideal in the finite-dimensional factor. The others are
+\(M_d'\times\mathbb C^r\) for maximal left ideals \(M_d'\subset A_d\).
+They are finitely generated exactly when \(M_d'\) is, and have the
+same real codimension. The least codimension among failures is
+\(2\lfloor\sqrt r\rfloor\).
+\end{proof}
+
+The complexification and module descent in this section have a paper
+proof. The Lean declarations in the evidence section concern the
+algebraic transfer from a given ideal.

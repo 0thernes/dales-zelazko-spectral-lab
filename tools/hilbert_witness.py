@@ -16,7 +16,11 @@ def require(condition, message):
 
 
 def weighted_squared_norm(vector, fiber_size):
-    return sum(x * x * GRAM[i % fiber_size] for i, x in enumerate(vector))
+    """Hermitian squared norm; real rational coordinates retain exact arithmetic."""
+    return sum(
+        (x.real * x.real + x.imag * x.imag) * GRAM[i % fiber_size]
+        for i, x in enumerate(vector)
+    )
 
 
 def projected_word(word):

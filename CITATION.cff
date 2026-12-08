@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Cite this research package by its title, project identity, version and file digest. Credit the source manuscript separately."
 title: "Spectral tests for the Dales–Żelazko exterior tower"
 type: software
-version: "0.2.0"
+version: "0.3.0"
 authors:
   - name: "0thernes"
 abstract: "A research and verification package for a follow-up investigation of the Dales–Żelazko exterior tower. Human and AI contributions are documented in LIMITATIONS.md."

@@ -1,0 +1,83 @@
+\subsection{Rounding the free resolvent norm squared}
+\label{sec:round}
+For the same unweighted chain at \(\lambda=1\), one can determine the
+nearest integer analytically at every sufficiently large free degree.
+Let \(L=\|(I-\sqrt2 J)^{-1}\|^2\) on a chain of length \(n+1\), and
+\(F=2^{n+2}-n-3\) as above. For every \(n\ge1\),
+\[
+ 0<2^{n+2}-2n-L
+ \le\frac{3(n+1)(n+2)/2+36n^2}{F}.
+\]
+For \(n\ge1\), write \(K_n=2^{n+2}-2n\). The ceiling of \(L\)
+equals \(K_n\) exactly for \(n\ge4\), and its nearest integer equals
+\(K_n\) exactly for \(n\ge6\). At \(n=4094\),
+\[
+       0< 2^{4096}-8188-L < 2^{-4066}.
+\]
+The chain formula holds for all lengths. Its application to the given
+tower uses the independently established free prefix.
+
+\begin{proof}
+Let \(U=(I-\sqrt2 J)^{-1}\). The eigenvalues of \(U^*U\) are
+\(L,\mu_1,\ldots,\mu_n\); write \(s=\sum_i\mu_i=F-L\).
+From the principal interlacing bound above, \(0<s<6n\).
+Let \(C\) be the second elementary symmetric function of all these
+eigenvalues. Then
+\[
+ Fs-C=s^2-\sum_{i<j}\mu_i\mu_j,\qquad
+ 0\le Fs-C\le s^2 .
+\]
+Thus \(F-C/F-(6n)^2/F\le L\le F-C/F\).
+
+It remains to determine \(C\). By Cauchy--Binet it is the sum of
+squares of the two-by-two minors of \(U\). Number the rows and columns
+from zero. Below or on the diagonal \(U_{ij}=2^{(i-j)/2}\).
+All entries above the diagonal vanish.
+For rows \(i_1<i_2\) and columns \(j_1<j_2\), the only nonzero
+minors satisfy \(j_1\le i_1<j_2\le i_2\). If both columns reach both
+rows they are proportional there. The squared minor in the nonzero
+case is \(2^{i_1-j_1+i_2-j_2}\).
+These are two disjoint nonempty intervals of total length \(h\);
+their internal split has \(h-1\) choices. With \(m=n+1\) sites the
+unused positions form three gaps, each possibly empty. Consequently
+\[
+ C=\sum_{h=2}^m(h-1)2^{h-2}\binom{m-h+2}{2}.
+\]
+As a function of \(m\) this has generating series
+\(z^2/((1-2z)^2(1-z)^3)\), by multiplying the series for the two
+nonempty intervals and the three gaps. Partial fractions or
+coefficient comparison gives
+\[
+ C=(n-3)2^{n+2}+\frac{n^2+9n+24}{2}.
+\]
+Substituting yields \(F-C/F=2^{n+2}-2n-3(n+1)(n+2)/(2F)\).
+This proves both inequalities. At \(n=12\),
+\(2^{n+2}>75n^2+10n+9\), and doubling the right-hand polynomial at
+\(n\) exceeds its value at \(n+1\) thereafter. The error is therefore
+less than one half for every \(n\ge12\). Direct substitution gives
+the stated degree-4094 enclosure.
+
+For the eleven smaller degrees, test the thresholds \(q/b=K_n\),
+\(K_n-1\) and \(K_n-1/2\). The scaled leading determinants of
+\(S^*S-(b/q)I\) start with \(t_0=1,t_1=3q-b\) and satisfy
+\(t_{j+1}=(3q-b)t_j-2q^2t_{j-1}\) until the final diagonal
+changes \(3q-b\) to \(q-b\). All \(t_1,\ldots,t_n\) are positive.
+For the three columns in the indicated order, the signs of the
+final determinants for \(n=1,\ldots,11\) are
+\[
+ \begin{array}{c|ccc}
+ n&K_n&K_n-1&K_n-1/2\\\hline
+ 1,2,3 & + & + & +\\
+ 4,5 & + & - & +\\
+ 6,\ldots,11 & + & - & -
+ \end{array}
+\]
+A positive last sign means \(L<q/b\); a negative sign means
+\(L>q/b\). This proves both cutoff assertions and excludes ties.
+\end{proof}
+
+The check in \path{lean/FreeChainMoment.lean} proves the closed
+formulas for the interval-count recurrence, the error inequality from
+the displayed moment hypotheses and all 33 signs in the finite table. The identification
+of the recurrence with the minors and the eigenvalue interlacing
+remain steps of the mathematical proof above.

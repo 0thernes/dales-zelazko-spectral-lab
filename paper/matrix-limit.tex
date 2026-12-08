@@ -79,6 +79,66 @@ constant while \(\varepsilon_n\to0\). The inner and outer disk bounds
 give the asserted Hausdorff convergence.
 \end{proof}
 
+\subsection{Radii of the finite pseudospectra}
+
+\begin{corollary}\label{cor:finite-disks}
+For each \(n\ge1\) and \(\varepsilon>0\), the closed Euclidean
+\(\varepsilon\)-pseudospectrum of the weighted matrix \(N_n\) is the
+disk of radius \(b_n(\varepsilon)>0\) centered at zero. Its radius
+is the unique \(r>0\) such that
+\(s_{\min}(rI-N_n)=\varepsilon\). For every positive sequence
+\(\varepsilon_n\to0\),
+\[
+  b_n(\varepsilon_n)-R\varepsilon_n^{1/n}\longrightarrow0 .
+\]
+\end{corollary}
+\begin{proof}
+Let \(D_\theta\) multiply the second-factor grade \(k\) by
+\(e^{ik\theta}\). The grades are orthogonal for the weighted Hilbert
+norm, so \(D_\theta\) is unitary. Since \(N_n\) raises degree by one,
+\(D_\theta N_nD_\theta^*=e^{i\theta}N_n\).
+Consequently the polynomial
+\(F(w)=(I-wN_n)^{-1}=\sum_{j=0}^n w^jN_n^j\) has constant norm on
+each circle. Write \(M(t)=\|F(t)\|\) for \(t\ge0\). For any unit
+vectors \(u,v\), the scalar polynomial \(v^*F(w)u\) is bounded in
+the disk \(|w|\le t\) by \(M(t)\), by the maximum-modulus principle.
+Taking the supremum over \(u,v\) shows that \(M\) is nondecreasing,
+with \(M(0)=1\). For \(|\lambda|=r>0\), the inverse norm is
+\(M(1/r)/r\). This is continuous and strictly decreasing in \(r\),
+with limits infinity at zero and zero at infinity. Its reciprocal
+is the least singular value. This proves the disk and uniqueness claims.
+
+Put \(q_n=\varepsilon_n^{1/n}\). Every subsequence admits a further
+subsequence with \(q_n\to q\in[0,1]\), since eventually \(q_n\le1\).
+The inner and outer disk estimates in the proof of
+Corollary~\ref{cor:profile} apply along those same indices, using
+\(\alpha=-\log q\) for \(q>0\) and \(\alpha=\infty\) for \(q=0\).
+The Hausdorff distance of concentric closed disks is the absolute
+difference of their radii. Hence \(b_n(\varepsilon_n)\to Rq\) along
+the further subsequence. This proves the asserted limit.
+\end{proof}
+
+The error estimate is additive. Indeed the vacuum bound gives
+\(b_n(\varepsilon)\ge(\varepsilon e^{g(n)}R^n)^{1/(n+1)}\).
+For \(\varepsilon_n=e^{-n^3}\), the ratio of this lower bound to
+\(R\varepsilon_n^{1/n}\) is
+\(\exp((n^2+g(n)-\log R)/(n+1))\), which diverges.
+
+For one fixed matrix the radius increases with the tolerance.
+Across degrees, varying tolerances with a common limiting exponential
+rate can give infinitely many strict expansions and contractions.
+Fix \(0<s<R\), set \(s_n=s(1+(-1)^n/(n+2))\), and take
+\(\varepsilon_n=s_{\min}(s_n I-N_n)>0\).
+The finite disks have exactly these alternating radii. For
+\(0<s-\delta<s+\delta<R\), radial monotonicity bounds
+\(\varepsilon_n\) eventually between the least singular values at
+\(s-\delta\) and \(s+\delta\). Taking logarithms divided by \(n\),
+Corollary~\ref{cor:profile} bounds the lower and upper limits by
+\(\log((s-\delta)/R)\) and \(\log((s+\delta)/R)\), respectively.
+Letting \(\delta\downarrow0\) gives
+\(n^{-1}\log\varepsilon_n\to\log(s/R)<0\).
+Thus these tolerances tend to zero for the same sequence of matrices.
+
 \subsection{A finite test through degree 4094}
 
 The long free prefix permits a Euclidean computation at matrix sizes

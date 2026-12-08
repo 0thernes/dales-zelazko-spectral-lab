@@ -1,6 +1,14 @@
 """Bracket the degree-4094 squared resolvent norm using directed decimal arithmetic."""
 
-from decimal import ROUND_CEILING, ROUND_FLOOR, Context, Decimal
+from decimal import (
+    ROUND_CEILING,
+    ROUND_FLOOR,
+    Context,
+    Decimal,
+    DivisionByZero,
+    InvalidOperation,
+    Overflow,
+)
 
 DEGREE = 4094
 POWER = 2**4096
@@ -8,8 +16,10 @@ POWER = 2**4096
 
 def final_pivot(twice_offset):
     """Enclose the final LDL pivot of S*S - x I at x=1/(POWER-offset)."""
-    down = Context(prec=2530, rounding=ROUND_FLOOR)
-    up = Context(prec=2530, rounding=ROUND_CEILING)
+    down = Context(prec=2530, rounding=ROUND_FLOOR, Emin=-999999, Emax=999999,
+                   clamp=0, traps=[InvalidOperation, DivisionByZero, Overflow])
+    up = down.copy()
+    up.rounding = ROUND_CEILING
     one, two, three = map(Decimal, (1, 2, 3))
     divisor = Decimal(2 * POWER - twice_offset)
     x_lo, x_hi = down.divide(two, divisor), up.divide(two, divisor)

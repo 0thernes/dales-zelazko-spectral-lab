@@ -1,0 +1,9 @@
+start 2026-12-08T23:10:43Z
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0df444a360eaa60ab8c11dca51a86af692955474
+03de8568a1b33cae615e7a2fe579196849fa228cb6825bd85286deded25f2274  FreeChainMoment.lean
+'ExteriorTower.FreeChain.counts_closed' depends on axioms: [propext, Quot.sound]
+'ExteriorTower.FreeChain.rounding_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorTower.FreeChain.initial_minor_signs' depends on axioms: [propext]
+replaying FreeChainMoment
+kernel replay finished 2026-12-08T23:11:00Z

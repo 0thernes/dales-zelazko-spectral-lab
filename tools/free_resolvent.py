@@ -44,6 +44,16 @@ def exact_string(number):
     return f"{hex(value.numerator)}/{hex(value.denominator)}"
 
 
+def unit_radius_minor_bounds(degree):
+    """Use the trace and two-by-two minors to enclose the norm squared at one."""
+    vacuum_or_interlacing, trace = resolvent_bounds(degree, 1)
+    center = 2 ** (degree + 2) - 2 * degree
+    correction = Fraction(3 * (degree + 1) * (degree + 2), 2 * trace)
+    upper = center - correction
+    lower = max(vacuum_or_interlacing, upper - Fraction((6 * degree) ** 2, trace))
+    return lower, upper
+
+
 def parse_squared_radius(text):
     try:
         return Fraction(text)
@@ -55,9 +65,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--degree", type=int, default=4094)
     parser.add_argument("--radius-squared", type=parse_squared_radius, default=Fraction(1))
+    parser.add_argument("--minors", action="store_true",
+                        help="use the sharper two-by-two minor formula at squared radius 1")
     args = parser.parse_args()
     try:
-        lo, hi = resolvent_bounds(args.degree, args.radius_squared)
+        if args.minors and args.radius_squared != 1:
+            parser.error("--minors requires --radius-squared 1")
+        if args.minors:
+            lo, hi = unit_radius_minor_bounds(args.degree)
+        else:
+            lo, hi = resolvent_bounds(args.degree, args.radius_squared)
     except ValueError as error:
         parser.error(str(error))
     dimension = args.degree * (2 ** (args.degree + 1) - 1)
