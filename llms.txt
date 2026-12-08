@@ -1,0 +1,8 @@
+# Spectral tests for the Dales–Żelazko exterior tower
+
+- [Scope and contents](README.md)
+- [Research claims](CLAIMS.md)
+- [AI and contributor roles](LIMITATIONS.md)
+- [Authoring instructions](AGENTS.md)
+- [Research paper source](paper/main.tex)
+- [Full local authoring guidance](llms-full.txt)

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.pdf binary
+# Reference bytes are indexed by SHA-256 before Git applies text filters.
+prior/** -text
+LICENSES/** -text
+records/concurrent-tower.tex -text

@@ -1,0 +1,29 @@
+name: Research checks
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    env:
+      RUSTUP_TOOLCHAIN: "1.94.1"
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12.10"
+      - name: Verify generated context
+        run: python tools/agent_context.py --check
+      - name: Install the Rust toolchain used for the window census
+        run: rustup toolchain install 1.94.1 --profile minimal
+      - name: Recompute the finite witnesses with both implementations
+        run: python tools/verify.py --rust --output evidence/finite-models.json
+      - name: Compare the regenerated report to the committed result
+        run: git diff --exit-code -- evidence/finite-models.json

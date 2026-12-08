@@ -1,0 +1,286 @@
+\section{Sharp nilpotence indices for periodic words}
+\label{sec:cutoff}
+
+Retain the notation \(P_n,H_n,E_j,B_j,k_j,L_j\) of the exterior tower.
+For a binary word \(w\) of length \(d\), put \(x_w=P_d e_w\).
+The quotient multiplication gives \(x_w^a=P_{ad}e_{w^a}\) for \(a\ge1\).
+Set \(B=B_1\) and \(k=k_1\). The first-stage blocks are alternating
+tensors of \(k\) packets of \(B\) letters. The tensor computations in
+this section apply to the algebraic core and hence to its isometric
+homogeneous embeddings after giving each degree its prescribed weight.
+
+\paragraph{Two-block survival.}
+For every \(j\ge0\), \(E_j^{\otimes 2}\subseteq H_{2L_j}\).
+Indeed, at the next stage complete a chosen basis vector \(b\) of
+\(F_{j+1}=E_j^{\otimes r_{j+1}}\) to a list of \(k_{j+1}\) distinct
+basis vectors. Contract the last \(k_{j+1}-1\) slots of their wedge
+against the duals of the other basis vectors in their specified order.
+Exactly one permutation contributes, leaving a nonzero multiple of \(b\).
+Thus the aligned initial packet slices of \(E_{j+1}\) span \(F_{j+1}\).
+Here \(r_{j+1}\ge2\), so further suffix contractions span
+\(E_j^{\otimes2}\), and also \(E_j\) when desired. All these functionals
+extend to the ambient finite tensor powers. Composing aligned prefix
+extractions proves the claimed inclusion at every higher stage. At
+earlier stages it follows from the defining inclusions in aligned tensor
+powers. An arbitrary contiguous slice of a vector in \(H_m\) belongs to
+the corresponding stabilized window space: at each stage apply the
+extra contractions to a spanning expression for that vector.
+
+\paragraph{Theorem.}
+Let \(w\) be a nonempty binary word and \(p\) the least positive period
+of its infinite periodic repetition. Suppose \(p\le B-1\) and
+\(t=p/\gcd(p,B)<k\). Define
+\[
+ W=2(t+1)B-2.
+\]
+For the length-\(n\) prefix \(u_n\) of \(w^\infty\),
+\(P_n e_{u_n}\ne0\) exactly when \(0\le n\le W\). In particular,
+the least positive integer \(a\) with \(x_w^a=0\) is
+\[
+ \left\lfloor W/|w|\right\rfloor+1 .
+\]
+This convention assigns index one to the zero element. The manuscript
+parameters have \(B=8m_1,\ k=2^{4m_1}\) and \(m_1\ge17\);
+the condition \(t<k\) holds for every \(p\le B-1\).
+
+\paragraph{Proof.}
+Reading whole packets at successive steps of \(B\) along \(w^\infty\)
+visits \(t\) distinct residues modulo its primitive period before the
+first repeat. Distinct visited residues give distinct \(B\)-letter
+packets because \(B\ge p\). A nonzero coordinate of a first-stage
+exterior block has pairwise distinct packets. Thus a matching periodic
+window cannot contain \(t+1\) complete packets in one aligned block.
+If the window meets three or more blocks in a positive number of
+letters, it contains a full interior block and violates this condition.
+Within a single block it has at most \(tB+2(B-1)\) letters. For a
+window meeting two blocks, each side of their boundary contains at
+most \(tB+B-1\) letters. These alternatives give the common upper bound
+\(W\). For a longer window, every full coordinate extending it has
+zero coefficient in every product of first-stage exterior blocks. This
+persists under linear combinations and arbitrary prefix and suffix
+contractions.
+
+For sharpness, take the length-\(W\) prefix, and place an aligned
+boundary after \((t+1)B-1\) letters. Each adjacent block must realize
+\(t\) whole distinct periodic packets and \(B-1\) letters of one more
+packet at its outer end. In the latter packet fill the single free
+coordinate by flipping the corresponding letter of the periodic
+sequence extended to both sides. Any two periodic packets agreeing on
+these \(B-1\) consecutive positions have the same rotation, since
+\(B-1\ge p\). Thus the modified packet is distinct from each prescribed
+whole packet. Complete the \(t+1\) packet labels on each side to \(k\)
+distinct labels, possible since \(t+1\le k\le2^B\).
+Choose the two alternating basis tensors on those lists. Their tensor
+product has coefficient \(+1\) or \(-1\) at the specified full
+coordinate, using unnormalized wedges. Indeed each ordered list comes
+from a unique permutation in its wedge. Contract the two exterior
+contexts against their \emph{coordinate} duals; the pairing of the
+remaining \(W\)-letter slice with \(e_{u_W}\) is exactly this coefficient.
+The two-block survival result places the slice in \(H_W\), so its
+pairing proves \(P_W e_{u_W}\ne0\). All shorter prefixes survive by
+the subproduct inclusion \(H_W\subset H_n\otimes H_{W-n}\).
+Taking \(n=a|w|\) gives the index formula. \(\square\)
+
+\paragraph{Corollary.}
+Every nonzero \(y=\alpha x_0+\beta x_1\) in degree one has exact
+nilpotence index \(4B_1-1\). The period-one formula gives
+\(x_0^{4B_1-2}\ne0=x_0^{4B_1-1}\). For each \(U\in U(2)\),
+\(U^{\otimes L_j}\) preserves \(E_j\) inductively: tensor powers
+commute with the alternating projection on equal packets.
+Thus \(U^{\otimes n}\) preserves \(H_n\) and commutes with \(P_n\).
+Every unit vector is a unitary image of the first letter, and nonzero scalar multiples preserve the index.
+
+\section{Finite character fibers and compact right commutators}
+\label{sec:descent}
+
+Let \(A\) be an infinite-dimensional unital complex Banach algebra,
+and \(B\) a closed complex subalgebra with the same identity. Write
+\(R_b(a)=ab\). Assume that \(R_{bc-cb}:A\to A\) is compact for
+every \(b,c\in B\). In particular \(B\) may be any commutative
+unital closed subalgebra. For a character \(\chi:B\to\mathbb C\)
+write \(K_\chi=A\ker\chi\), the left ideal consisting of finite sums
+of products \(ab\) with \(b\in\ker\chi\). All codimensions below are
+algebraic complex dimensions.
+
+\begin{theorem}\label{thm:character-fiber}
+There exists a character \(\chi\) for which \(K_\chi\) cannot be
+both finitely generated as a left ideal and of finite codimension.
+If every character fiber \(A/K_\chi\) is finite-dimensional, then
+\(A\) has a non-finitely-generated maximal left ideal of codimension
+at most \(\dim(A/K_\chi)\) for the selected character.
+In particular, if \(A\) is algebraically generated by \(r\) elements
+as a right \(B\)-module, such a maximal left ideal exists with
+codimension at most \(r\).
+\end{theorem}
+
+\begin{proof}
+Let \(\mathcal I\) be the directed set of finite-dimensional subspaces
+of \(A\), ordered by inclusion. Form the Banach space \(Y\) of
+bounded, weak-star-null nets \((f_i)_{i\in\mathcal I}\) in the
+complex-linear dual \(A^*\), modulo the subspace of norm-null nets.
+Both spaces of nets are closed in the supremum norm. The quotient
+norm is \(\limsup_i\|f_i\|=\inf_{i_0}\sup_{i\ge i_0}\|f_i\|\).
+Indeed one can change a representative to zero outside any given
+tail, and a norm-null perturbation preserves the limit superior.
+By Hahn--Banach choose a norm-one \(f_i\) annihilating \(i\). This
+net is eventually zero on each individual \(a\in A\) and represents
+a unit vector of \(Y\).
+
+The adjoints \(R_b^*\) act coordinatewise on \(Y\), defining a bounded
+unital representation \(b\mapsto S_b\). The product order follows
+from \(R_cR_b=R_{bc}\). A compact \(T:A\to A\) has
+\(\|T^*f_i\|\to0\) for every bounded weak-star-null net: a finite
+epsilon-net of the compact closure of \(T\)'s image of the unit ball
+reduces uniform convergence there to convergence at finitely many
+points. Therefore \(S_{bc-cb}=0\), so all the \(S_b\) commute.
+
+For completeness, obtain a simultaneous approximate eigencharacter
+as follows. Every finite commuting tuple on a nonzero complex Banach
+space has a nonempty compact joint approximate point spectrum, by
+Choi and Davis, \emph{The spectral mapping theorem for joint
+approximate point spectrum}, Bull. Amer. Math. Soc. 80 (1974).
+\href{https://doi.org/10.1090/S0002-9904-1974-13481-6}{Publisher}.
+In the compact product of complex disks
+\(\prod_{b\in B}\{|z_b|\le\|S_b\|\}\), impose for every finite subset
+\(F\subset B\) the closed condition that its coordinates belong to
+the joint approximate point spectrum of \((S_b)_{b\in F}\).
+Any finite collection of conditions holds by taking the tuple of
+their union and restricting its coordinates. Compactness gives a family
+\((z_b)_{b\in B}\) satisfying them all. On common unit approximate
+eigenvectors for \(S_b,S_c,S_{b+c},S_{bc}\), the representation
+identities force \(z_{b+c}=z_b+z_c\) and \(z_{bc}=z_bz_c\).
+The same argument gives \(z_{\alpha b}=\alpha z_b\) and \(z_1=1\).
+Thus \(\chi(b)=z_b\) is a continuous character. For every finite
+list \(b_i\in\ker\chi\) and every \(\epsilon>0\) there is a unit
+\(y\in Y\) with \(\max_i\|S_{b_i}y\|<\epsilon\).
+
+Suppose \(K_\chi\) had finite codimension and finite left generators.
+By expressing those generators as finite sums of products with elements
+of \(\ker\chi\), obtain \(K_\chi=\sum_{\ell=1}^m A b_\ell\) with
+\(b_\ell\in\ker\chi\). The empty list immediately contradicts infinite
+dimension if \(K_\chi\) has finite codimension. Let \(D\) be a
+finite-dimensional vector-space complement. The map
+\(D\oplus_1 A^m\to A\) given by
+\((d,a_1,\ldots,a_m)\mapsto d+\sum_\ell a_\ell b_\ell\) is a
+bounded surjection of Banach spaces. The open mapping theorem gives
+a constant \(C\) such that for every \(f\in A^*\)
+\[
+ \|f\|\le C\max\bigl(\|f|_D\|,\ \max_\ell\|R_{b_\ell}^*f\|\bigr).
+\]
+This argument needs no preliminary closedness of \(K_\chi\).
+For a bounded weak-star-null net, \(\|f_i|_D\|\to0\) by finite
+dimensionality. Taking limit superiors in the estimate gives
+\(\|y\|\le C\max_\ell\|S_{b_\ell}y\|\) for every \(y\in Y\).
+This contradicts the defining property of \(\chi\).
+
+Suppose the selected fiber \(A/K_\chi\) has finite dimension \(s\).
+Then \(K_\chi\) is not finitely generated, so in particular is proper.
+Take a composition series for the fiber. Each simple factor is
+isomorphic to \(A/M\), by choosing a nonzero vector and taking \(M\)
+to be its left annihilator, and \(\dim(A/M)\le s\). If these kernels
+were all finitely generated, all factors would be finitely presented
+as left \(A\)-modules. Extensions of finitely presented modules are
+finitely presented: combine generators of the submodule with lifts of
+quotient generators, and lift each quotient relation by subtracting
+its error in the submodule. These lifted relations and the submodule
+relations generate all relations. Consequently \(A/K_\chi\) would
+have a finite free presentation \(F\twoheadrightarrow A/K_\chi\)
+with finitely generated kernel \(N\). Lift the two quotient maps
+through one another by maps \(u:F\to A\) and \(v:A\to F\).
+For \(z\in K_\chi\), \(v(z)\in N\) and
+\(z=u(v(z))+(1-uv)(z)\). Both \(u(N)\) and \((1-uv)(A)\) lie in
+\(K_\chi\) and are finitely generated, a contradiction.
+
+Finally any \(r\) right \(B\)-module generators span each \(A/K_\chi\)
+over \(\mathbb C\), since \(ab\equiv\chi(b)a\bmod K_\chi\).
+\end{proof}
+
+\paragraph{Two consequences.}
+Taking \(B=A\) gives a non-finitely-generated maximal two-sided
+ideal of codimension one whenever every \(R_{bc-cb}\) on \(A\)
+is compact: \(K_\chi=\ker\chi\) in this case, and finite generation
+is understood as a left ideal. One example is the unitization of the
+\(c_0\)-direct sum of strictly upper triangular matrix algebras
+of sizes tending to infinity, each with its operator norm. Every
+commutator lies in the \(c_0\)-sum. Right multiplication by an
+element of that sum is compact, by truncating to finitely many
+finite-dimensional coordinates in operator norm. Here left generation
+already fails visibly: multiplication of two strictly upper triangular
+matrices misses their first superdiagonal, whose dimensions are
+unbounded across the coordinates.
+
+Conversely, take the submitted local counterexample \(A_g\) with its
+finitely generated maximal left ideal \(J_g\). For \emph{every} closed
+commutative unital subalgebra \(B\subseteq A_g\),
+\(A_g(B\cap J_g)\) has infinite algebraic codimension. Indeed every
+\(b\in B\) is its scalar augmentation plus an element of \(B\cap J_g\).
+The latter is quasinilpotent in \(B\) by the common power norms.
+Thus the restriction of the augmentation is the only character of
+\(B\). A finite-dimensional character fiber would give a
+non-finitely-generated maximal left ideal of \(A_g\) by the theorem.
+In particular \(A_g\) is infinite as a right module in the sense that
+no such commutative \(B\) admits a finite set of module generators.
+The particular operator \(R_{x_0x_1-x_1x_0}\) on \(A_g\) is
+quasinilpotent and noncompact. Indeed its element belongs to the
+radical, and \(\|(R_c)^n\|=\|R_{c^n}\|\le\|c^n\|\) for
+\(c=x_0x_1-x_1x_0\). If \(R_c\) were compact, the images of
+\(R_{x_0}\) and \(R_{x_1}\) in the quotient of bounded operators by
+compact operators would commute. The two letters and the identity
+generate a dense algebra of polynomials in \(A_g\), so continuity of
+right multiplication would imply compactness of \(R_{ab-ba}\) for all
+\(a,b\in A_g\). The case \(B=A_g\) of the theorem would then produce a
+non-finitely-generated maximal left ideal, contrary to the defining
+property of the submitted example.
+
+\paragraph{Independent finite-character argument.}
+Suppose \(B\) is commutative with finitely many characters
+\(\chi_1,\ldots,\chi_h\), \(A\) has \(r\) right module generators,
+and all maximal left ideals of \(A\) of codimension at most \(r\)
+are finitely generated. Set \(J=\bigcap_i\ker\chi_i\).
+The Chinese remainder theorem gives \(B/J\cong\bigoplus_i B/\ker\chi_i\).
+Tensoring with the right \(B\)-module \(A\) gives an isomorphism of
+left \(A\)-modules
+\[
+ A/AJ\ \cong\ \bigoplus_i A/A\ker\chi_i .
+\]
+This step uses preservation of finite direct sums and
+\(A\otimes_B(B/I)\cong A/AI\). Each summand has dimension at most
+\(r\), and the composition-series argument in the proof gives finite
+presentation of the direct sum. Thus \(AJ=\sum_\ell A c_\ell\) for a
+finite list \(c_\ell\in J\), and the quotient has finite dimension.
+If the list is empty, \(A\) already equals that finite-dimensional
+quotient. Otherwise the commuting \(c_\ell\) are individually
+quasinilpotent by the commutative spectral radius formula.
+Given \(\epsilon>0\), choose bounds
+\(\|c_\ell^t\|\le C_\ell\epsilon^t\) for all \(t\ge0\).
+Sorting the letters bounds every word of length \(n\) by
+\((\prod_\ell C_\ell)\epsilon^n\). Hence their joint radius is zero.
+
+For clarity, take a finite-dimensional complement \(D\) of \(AJ\).
+Open mapping as above gives division
+\(a=d+\sum_\ell a_\ell c_\ell\) with
+\(\sum_\ell\|a_\ell\|\le C\|a\|\). Iterating \(n\) times expresses
+\(a\) as an element of the finite-dimensional span \(D_n\) of
+\(d w\), \(d\in D\), \(|w|<n\), plus a remainder of norm at most
+\(C^n\|a\|\max_{|w|=n}\|w\|\). For large \(n\) this factor is
+strictly less than one. A quotient by a proper closed subspace has
+quotient-map norm one, so \(A=D_n\) is finite-dimensional. This
+uses the quantitative division argument in
+\path{prior/research/positive.md}, Section 4.
+
+\paragraph{Earlier results.}
+For \(A=B\) commutative, the existence of a non-finitely-generated
+maximal ideal in infinite dimension follows from the stronger
+boundary theorem of A.~V.~Ferreira and G.~Tomassini,
+\emph{Finiteness properties of topological algebras, I}, Ann. Scuola
+Norm. Sup. Pisa 5 (1978), 471--488, and from Dales and
+\.Zelazko, Theorem 3.3 \cite{dz}. For related induction of ideals in
+Beurling algebras, J.~T.~White passes along finite-index normal
+subgroups and obtains non-finitely-generated maximal left ideals of
+finite codimension: \emph{On the Dales--\.Zelazko conjecture for
+Beurling algebras on discrete groups}, Proc. Edinburgh Math. Soc.
+66 (2023), Lemmas 3.1--3.2 and Proposition 3.3.
+\href{https://doi.org/10.1017/S0013091523000354}{White's paper}.
+The fiber argument here uses joint approximate point spectra on a
+quotient of nets of functionals and supplies the module-generator
+bound. It makes no priority determination.

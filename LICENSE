@@ -1,0 +1,6 @@
+Licensing scope
+
+The original follow-up code written for this package is licensed under Apache License, Version 2.0. See LICENSES/Apache-2.0.txt.
+The original follow-up paper and documentation written for this package are licensed under Creative Commons Attribution 4.0 International. See LICENSES/CC-BY-4.0.txt. Attribute the project as the 0thernes Dales–Żelazko follow-up research package and identify the version or content hash.
+
+Materials under prior/ and the later archived records/concurrent-tower.tex retain their source terms. The upstream manuscript, upstream Lean proof, third-party references and standard license texts retain their respective rights and notices. See NOTICE.md for provenance and scope.

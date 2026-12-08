@@ -1,0 +1,35 @@
+;; Count colorings fixed by the common-parity group by the cycle index.
+;; This uses the unsigned Stirling recurrence for symmetric groups.
+(define (ipow x k)
+  (if (= k 0) 1 (* x (ipow x (- k 1)))))
+
+(define (permutations-with-cycles m k)
+  (cond ((< k 0) 0)
+        ((> k m) 0)
+        ((= m 0) 1)
+        (else (+ (permutations-with-cycles (- m 1) (- k 1))
+                 (* (- m 1) (permutations-with-cycles (- m 1) k))))))
+
+(define (parity-sum m colors parity k)
+  (if (> k m) 0
+      (+ (if (= (modulo (- m k) 2) parity)
+             (* (permutations-with-cycles m k) (ipow colors k))
+             0)
+         (parity-sum m colors parity (+ k 1)))))
+
+(define (fixed-sum width colors parity)
+  (* (ipow (parity-sum 4 colors parity 0) (- width 1))
+     (parity-sum 3 colors parity 0)))
+
+(define (report width colors)
+  (if (> colors 8) 0
+      (begin
+        (display width) (display " ") (display colors) (display " ")
+        (display (quotient (+ (fixed-sum width colors 0)
+                              (fixed-sum width colors 1))
+                           (+ (fixed-sum width 1 0) (fixed-sum width 1 1))))
+        (newline)
+        (report width (+ colors 1)))))
+
+(report 3 2)
+(report 4 2)

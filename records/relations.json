@@ -1,0 +1,36 @@
+{
+  "permutation_orbits": [
+    {
+      "width": 3,
+      "degree": 11,
+      "configuration_orbits": 100,
+      "vanishing_coordinates": 8,
+      "largest_orbit": 108
+    },
+    {
+      "width": 4,
+      "degree": 15,
+      "configuration_orbits": 500,
+      "vanishing_coordinates": 16,
+      "largest_orbit": 648
+    }
+  ],
+  "direct_exterior_windows": [
+    {
+      "width": 3,
+      "slots": 3,
+      "degree": 10,
+      "ambient_dimension": 1024,
+      "direct_window_rank_mod_2": 1024,
+      "relation_dimension_mod_2": 0
+    },
+    {
+      "width": 3,
+      "slots": 3,
+      "degree": 11,
+      "ambient_dimension": 2048,
+      "direct_window_rank_mod_2": 1948,
+      "relation_dimension_mod_2": 100
+    }
+  ]
+}

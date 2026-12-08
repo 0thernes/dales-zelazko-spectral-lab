@@ -1,0 +1,13 @@
+lake-manifest.json c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9
+dales-zelazko-conjecture.lean 4c93c815550614cafe139a02ba4c0b1849dd639af2ad44fb1d535c3ee276b498
+dales-zelazko-conjecture.lean 9a4834d84035cb00e18e35f12781f89c625d6307db653dfd985d4901d33c99dd
+retargeted source 23130a01951d823030ddd435e8b9de48811e56c7c1eb2598a66dc2ef55ff044d
+negated literal theorem type:
+∀ (A : Type) [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A],
+      (∀ M : Ideal A, M.IsMaximal → M.FG) → Module.Finite ℂ A
+start 2026-12-08T22:05:30Z
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'OMA.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+elaboration finished 2026-12-08T22:07:49Z
+replaying Literal
+kernel replay finished 2026-12-08T22:08:03Z

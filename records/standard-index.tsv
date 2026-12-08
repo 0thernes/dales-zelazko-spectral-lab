@@ -1,0 +1,91 @@
+id	item	scope	disposition	evidence_or_reason
+A01	README with a one-line purpose	always	Open	README.md directs readers to the proofs, code, status, license and limits. Clean-copy rendering check pending.
+A02	Badge ribbon	public repos	Open	Public sharing authorized. Add badges only for verified hosted checks.
+A03	Quickstart that works from a clean clone	always	Open	R13 ran both README commands outside the copied tree. A true clean clone requires a recorded revision.
+A04	Usage examples	always	Open	REPLICATION.md gives usage and a negative integrity test is recorded in HARDENING.md. Full example census pending.
+A05	Demo media	projects with visible output (UI, CLI, visualization)	Open	The PDF is readable output. A tested CLI demonstration is open.
+A06	LICENSE	always	Open	LICENSE and NOTICE.md state scope and exclusions. Terms for public distribution of all inherited files remain open.
+A07	CHANGELOG	always	Open	CHANGELOG.md and VERSION identify the first draft. A release tag is outstanding.
+A08	Semantic version, tags and a single version source	always	Open	VERSION and CITATION.cff agree on 0.1.0. No release tag or DOI exists.
+A09	Automated tests that pass	always	Open	HARDENING.md R04–R06 list actual tests. A fresh clone run and full package report remain open.
+A10	Informational CI	always	Open	.github/workflows/check.yml is informational CI. Hosted execution pending.
+A11	Releases	anything users download or depend on	Open	PDF exists as a local draft. A public release package and tag are pending.
+A12	.gitignore	always	Open	.gitignore covers generated scratch and Python/TeX caches. Post-build tracked cleanliness pending.
+A13	.gitattributes and .editorconfig	always	Open	.gitattributes and .editorconfig declare LF plus a byte-preserved prior tree. Index-check after first commit pending.
+A14	CONTRIBUTING guide	public repos	Open	Public sharing authorized. CONTRIBUTING guidance and its reader-facing check need evidence.
+A15	CODE_OF_CONDUCT	public repos with any outside interaction	Open	Outside interaction expected in the public repository. Conduct guidance and publication check pending.
+A16	SECURITY.md	public repos	Open	Public sharing authorized. Establish and verify a private reporting route with the owner.
+A17	SUPPORT.md	public repos	Open	Public sharing authorized. Verify actual support contact or issue guidance after host setup.
+A18	Issue templates	public repos	Open	Public repository intended. Hosting and issue-form applicability must be verified.
+A19	About description and topics	public repos	Open	Public repository intended. Verify hosted description and topics after creation.
+A20	docs/ folder	anything beyond a single small script	Open	docs/reading-guide.md and README.md present overview, glossary and navigation. Reader validation is open.
+A21	Architecture Decision Records	projects with non-obvious design choices	Open	README.md, records/HARDENING.md and NOTICE.md explain the frozen snapshot choice. Full decision-history review open.
+A22	CITATION.cff	research, data, benchmarks, or anything people may cite	Checked	CITATION.cff passed cffconvert --validate (2.0.0) and its version equals VERSION. R07 and R10.
+A23	Clean history and correct identity	always	Open	Local main initialized. Check first commit identity and hosted branch after initial push.
+A24	No secrets, build output or huge files committed	always	Open	Inherited build log is intentional provenance. Release-time tracked-file and secret inventory pending.
+A25	Cross-platform CI	software meant to run on more than one OS	Open	New CI workflow specifies Linux. Windows commands ran locally. Cross-platform CI remains pending.
+A26	Social preview image	public repos	Open	Public repository intended. A verified social preview is pending.
+A27	Pages demo or docs site	projects with a browsable demo, docs, or results	Open	Paper and local Markdown provide browsable results. Public hosting remains open.
+A28	Package manifest	libraries or tools others install	N/A	Commands run in place using the standard library.
+A29	ROADMAP.md	projects expected to keep evolving	Open	Open questions and evidence gaps appear in LIMITATIONS.md. Dedicated maintained roadmap is pending.
+A30	Labels for the finding classes	repos that use an issue tracker	Open	Issue tracker settings and use remain unverified.
+A31	Task runner with one-word commands	always	Open	task.py defines snapshot, check and context. End-to-end current-code validation recorded separately.
+A32	Agent entry points: AGENTS.md canonical, plus CLAUDE.md, GEMINI.md, Cursor rules, llms.txt	always	Open	AGENTS.md, model pointers, Cursor rule and generated context present. R13 rebuilt the context byte-for-byte in a separate directory.
+A33	Environment and configuration documented	anything configurable by env vars, flags or files	Open	REPLICATION.md specifies interpreter, inputs and optional Rust. Whole-project option review pending.
+A34	Observability basics: logs, errors, health	services, long-running jobs, or deployed apps	N/A	No server, long-running service or deployment in the new code.
+A35	Data, migrations, backups and an offsite repo mirror	always for the repo mirror; migrations and restore tests only when the project stores persistent data	Open	Offsite mirror pending. Project has no application database.
+A36	One-command deploy and rollback	anything deployed	N/A	Local verifier and paper have no deployed service.
+A37	Performance budgets	performance-sensitive code, UIs, or anything with speed claims	N/A	No performance claim.
+A38	Accessibility and internationalization	accessibility: only projects with a user interface; i18n note: any project with user-facing text	Open	Documents use English; archival text and PDF accessibility remain open.
+A39	Third-party licensing and attribution	projects with dependencies, copied code, fonts, data or media	Open	NOTICE.md and LICENSE preserve attribution and scope; redistribution of unlicensed material remains unestablished.
+A40	AI components pinned, evaluated and budgeted	only projects that call or ship an AI model	N/A	The delivered code does not call a model.
+A41	Deprecation and upgrade path	libraries, APIs, file formats or CLIs others depend on	N/A	No released consumer interface exists yet.
+A42	Maintenance status	public repos	Open	Working-paper status appears in README. Verify hosted maintenance status after publication.
+A43	examples/ directory	libraries, APIs, frameworks, CLIs	Open	Inline CLI examples appear in REPLICATION.md. Standalone runnable example set remains open.
+A44	FAQ and glossary	projects with users beyond the author or with domain-specific terms	Open	docs/reading-guide.md defines domain terms. Reader testing and a question index remain open.
+A45	Privacy and personal-data handling	only projects that collect, store, process or log personal data (including analytics, telemetry and AI prompts with user content)	N/A	The verifier has no behavioral telemetry, personal accounts or prompt logging; bibliographic contributor credits identify sources.
+B01	Reproducible build from a clean clone	always	Open	R13 replicated both README commands in a clean copied directory. A fresh clone of a frozen public revision is separate.
+B02	Pinned toolchains and lockfiles	always	Open	Python, Rust, Lean and CI pin details appear in the records and sources. Hosted runner image and TeX pinning remain open.
+B03	Determinism checks	anything with randomness, concurrency, or time-dependent output	N/A	Finite mathematical checks are deterministic and sequential. Environment-dependent build timestamps are kept separate.
+B04	CLAIMS.md ledger	always	Open	CLAIMS.md tags upstream, prior and follow-up evidence and gives falsifiers. Whole-text audit remains open.
+B05	Falsifiable tests per claim	always	Open	CLAIMS.md gives mathematical falsifiers. Executable finite checks address restricted domains.
+B06	Negative tests	always	Open	HARDENING.md R04 documents missing, extra and corrupted bytes. Other input boundaries are tracked by tool.
+B07	Regression test per fixed bug	always	Open	R08 records a fixed style finding. Maintain a per-bug regression once behavioral defects occur.
+B08	Golden and snapshot tests	deterministic outputs: renderers, compilers, reports, CLIs, serializers	Open	R06 records an exact match to the Python–Rust bounded report. Public CI history pending.
+B09	Contract and API tests	anything exposing or consuming an API, file format, or protocol	Open	task.py reads an indexed digest format. Three integrity rejections and baseline checked; exhaustive malformed-format testing open.
+B10	Property-based tests	any non-trivial logic	Open	Finite fixture checks and bounded sweeps cover parts of the logic. Coverage of every core module remains open.
+B11	Differential testing	code with a second implementation, a previous version, or an equivalent library	Open	R06 compared independent exact implementations on all 8190 binary words in the stated window model. Whole project coverage open.
+B12	Reference implementation as test oracle	optimized, native, concurrent or complex code	Open	The frozen Rust oracle uses independent fraction-free minors. Independent oracle for every new calculation pending.
+B13	Mutation testing	code whose tests you want to trust	Open	Earlier lab audit records six targeted mutations. Assessment of the combined package is pending.
+B14	Metamorphic testing	code with no easy oracle: simulations, ML, search, numerics, compilers	Open	Antisymmetry, phase and tensor-coordinate symmetries are tested on bounded fixtures. Follow-up coverage review open.
+B15	Fuzzing	parsers, decoders, native code, network or file input, anything taking untrusted input	Open	Manifest path and format fuzzing pending.
+B16	Sanitizers and runtime checkers	only native or unsafe code (C, C++, asm, unsafe Rust, extensions, FFI)	N/A	Primary new tools are pure Python. The inherited Rust program uses safe Rust. No unsafe code or FFI in that verifier.
+B17	Static analysis and linters, report-only	always	Open	R08 records Ruff of task.py. Project-wide lint evidence pending.
+B18	Strict type checking	typed or gradually typed languages	Open	Static typing of the entire Python codebase pending.
+B19	Concurrency and race testing	only concurrent, parallel or async code	N/A	No concurrent logic in the project verifiers.
+B20	Numeric and floating-point stability	only numeric, scientific, financial, ML or simulation code	Open	Exact rational and integer arithmetic used for fixture results. Cross-platform comparison pending.
+B21	Failure injection	services, I/O-heavy code, or anything with external dependencies	Open	R04 injects three failures in the source snapshot. Lean and toolchain failure modes are distinct.
+B22	Formal specification and proof	core logic where a bug would be catastrophic or the claim is mathematical	Open	Earlier independent formal evidence for the main conjecture and scalar bound is scoped separately. Follow-up results have paper proofs.
+B23	Design model checking	distributed, concurrent, protocol, or state-machine designs	N/A	No distributed system or concurrency protocol is delivered.
+B24	Verified implementation language	small critical components where you can write the code in a verification-aware language	Open	Scalar estimate has an inherited Lean proof. The analytic bridge from the geometry to the scalar recurrence is a paper proof.
+B25	Bounded model checking of real code	only native or systems code (Rust, C, C++)	Open	Inherited Rust runs on bounded exact fixtures. Bounded model checking of the native code itself is open.
+B26	Honest benchmarks	only when making any speed, memory or efficiency claim	N/A	No speed, memory or efficiency claim.
+B27	Performance tracking over time, report-only	performance-sensitive projects	N/A	No performance trend claim.
+B28	Controls and multiple seeds	only experimental, stochastic, simulation, ML or A/B claims	N/A	Theorems and exact enumerations carry no empirical treatment effect.
+B29	Significance testing	only experimental or comparative claims	N/A	No statistical comparison.
+B30	Effect sizes and confidence intervals	only experimental or comparative claims	N/A	No sampled population.
+B31	Multiple-comparison correction	only when testing more than one metric, arm or hypothesis	N/A	No inferential family of significance tests.
+B32	Pre-registration of hypotheses	only experimental claims	N/A	No experimental hypothesis tested against observed stochastic outcomes.
+B33	ML evaluation on held-out data	only projects that train, fine-tune or select ML models	N/A	No ML training, fine-tuning or model selection.
+B34	AI hallucination and regression evals	only projects that call or ship generative AI	N/A	No generative model is called by the delivered runtime.
+B35	Security scanning, report-only, with optional SBOM	always; SBOM only for distributed binaries or when a downstream user asks	Open	R15 documents a targeted working-tree scan including PDFs. A broader scan and hosted confirmation remain open.
+B36	Threat model	anything that handles untrusted input, secrets, money, personal data, network traffic or AI tool use	Open	Lean sources have explicit pins and recorded scope; threat model for public distribution remains open.
+B37	Release hashes and checksums	anything released or downloaded	Open	records/prior.sha256 fixes the inherited data. Final package hash and release verification depend on a frozen delivery.
+B38	Build provenance and attestations	released artifacts and published results	Open	Public distribution authorized. Tagged releases and attested builds require separate evidence.
+B39	Data checksums and dataset versioning	projects that use or publish datasets, benchmark data or experiment results	Open	R03, R06 verify the antecedent files and exact finite output. Freeze versioned evidence for a public release.
+B40	Audit trail	always	Open	HARDENING.md connects concrete commands to observations. Final public revision and independent timestamps remain open.
+B41	Limitations and real-vs-metaphor	always	Open	LIMITATIONS.md and CLAIMS.md document assumptions and claim status. Editorial sign-off pending.
+B42	What would prove us wrong	always	Open	CLAIMS.md identifies per-result falsifiers, including checking both sides of exact cutoffs. Independent adversarial review pending.
+B43	Replication protocol	always	Open	REPLICATION.md documents replay steps. A new person using only the instructions has not attested success.
+B44	Independent replication	projects making public performance, scientific or AI claims	Open	Outside replay is reported for the upstream theorem. Independent human reproduction of the current package is pending.
+B45	Peer and red-team review	always; deeper for security, AI and public claims	Open	Internal reviews are indexed. Outside specialist scrutiny of these follow-up proofs is pending.

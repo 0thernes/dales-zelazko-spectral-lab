@@ -1,0 +1,398 @@
+\section{Exact joint spectral radius and growth of the word support}
+\label{sec:radius}
+
+Put \(F_j=E_{j-1}^{\otimes r_j}\), the packet space of dimension
+\(k_j^2\), and let \(N_n=\#\{w: |w|=n,\ P_ne_w\ne0\}\).
+The calculation uses the tower and its sublinear weight exponent.
+
+\begin{theorem}\label{thm:radius-support}
+For the tower above, the joint radius \(\rho\) in either the weighted
+or the unweighted Hilbert-fiber norm and the exponential growth rate
+\(h\) of the nonzero word products satisfy
+\[
+ \rho=\prod_{j\ge1}(k_j!)^{-1/(2L_j)},\qquad
+ h=\lim_{n\to\infty}\frac{\log N_n}{n}=-2\log\rho,\qquad
+ \frac{1}{\sqrt 2}<\rho<1 .
+\]
+The parameters \(m_j\) may be chosen as in the manuscript. For each
+choice the formula uses its own \(k_j,L_j\). With natural logarithms put
+\[
+ \delta_j=-\sum_{i=0}^{k_j-1}\log(1-i/k_j^2),\qquad
+ R_J=\frac1{\sqrt2}\exp\!\left(\frac12\sum_{j=1}^{J}
+                                  \frac{\delta_j}{L_j}\right)
+ \quad (J\ge0).
+\]
+The empty sum is zero. A certified enclosure after any truncation is
+\[
+ \frac{k_{J+1}-1}{4 k_{J+1}L_{J+1}}
+ \ \le\ \log(\rho/R_J)\ <\ \frac{1}{2L_{J+1}} .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Coordinates of one aligned block.}
+We construct orthonormal bases recursively, starting with the two letters.
+Each basis vector at stage \(j\) has support on exactly \(s_j\) binary
+words with common absolute coefficient \(s_j^{-1/2}\), and the supports
+of different basis vectors are disjoint. At stage zero \(s_0=1\).
+In the tensor product basis of \(F_j\), supports are Cartesian products
+of supports from \(E_{j-1}\). A normalized wedge of \(k_j\) distinct
+packet basis vectors contains \(k_j!\) ordered packet tensors, each
+with multiplier of absolute value \(1/\sqrt{k_j!}\). All these terms
+have disjoint word supports. Distinct wedge basis vectors select
+different unordered sets of packets, again giving disjoint supports.
+Thus, with \(a_j=q_js_j\) counting the words occurring in the whole
+aligned basis,
+\[
+ s_j=k_j!\, s_{j-1}^{\,r_j k_j},\qquad
+ c_j:=\max_{|w|=L_j}\|P_{E_j}e_w\|_2=s_j^{-1/2}.
+\]
+The product formula in the theorem is the limit of
+\(c_j^{1/L_j}=\prod_{i=1}^j(k_i!)^{-1/(2L_i)}\).
+
+\smallskip\noindent\emph{Lower bound from windows at every later stage.}
+We need \(E_j\subset H_{L_j}\), since the aligned space at a single
+stage alone gives no such bound on the intersection. Choose any packet
+basis vector in \(F_{j+1}\) and place it first among \(k_{j+1}\) distinct
+basis vectors. Contract the last \(k_{j+1}-1\) slots of their wedge
+against the duals in the chosen order. Exactly one summand survives.
+We obtain the selected first vector, up to a nonzero scalar. Contracting
+all but the first \(E_j\) component of that packet shows that the
+initial \(L_j\)-site slices of \(E_{j+1}\) span a space containing \(E_j\).
+All such functionals extend to the finite-dimensional ambient spaces.
+Suffix contractions compose, so the inclusion holds at every higher
+stage. At every earlier stage \(E_j\) is already inside an aligned tensor
+power of that stage. This gives the asserted inclusion. Consequently
+\(b_{L_j}\ge c_j\) and \(N_{L_j}\ge a_j\).
+
+The subproduct inclusion \(H_{u+v}\subset H_u\otimes H_v\)
+(manuscript Lemma 2.3) gives \(b_{u+v}\le b_u b_v\) and
+\(N_{u+v}\le N_uN_v\). The inclusion follows by contracting the right
+part of a window to obtain a left window and contracting the left
+part to obtain a right window, first stagewise and then stabilizing
+the descending finite-dimensional chains at the three degrees.
+Each \(H_n\ne0\) by the same lemma, so these quantities are positive.
+Submultiplicativity gives the limits of \(b_n^{1/n}\) and
+\((\log N_n)/n\), allowing initially the extended real value for the
+logarithm of the former. The identical weight factor \(e^{g(n)/n}\to1\)
+identifies the first limit with \(\rho\). The aligned lower bound gives
+\(\rho\ge\lim_j c_j^{1/L_j}\).
+
+\smallskip\noindent\emph{Eliminating the finitely many alignments.}
+Fix a stage \(j\ge1\) and abbreviate \(L=L_j,\ c=c_j\).
+Divide a word into \(m\) chunks of length \(tL\), with \(t\ge2\).
+There are \(L\) possible starting offsets, indexed by \(p=1,\ldots,L\).
+Let \(U_p\subset V^{\otimes tL}\) consist of arbitrary boundary-site
+tensors and \(E_j\) on each full, aligned block at offset \(p\),
+taking the tensor product span. Each chunk contains at least \(t-1\)
+full blocks. Orthogonal projection onto a tensor product acts
+factorwise, so \(\|P_{U_p}e_v\|\le c^{t-1}\) for every chunk word \(v\).
+The offset persists from chunk to chunk. Splitting a block that
+straddles a cut and allowing full boundary spaces on both sides can
+only enlarge the subspace. Consequently
+\[
+ H_{mtL}\ \subset\ \sum_{p=1}^L U_p^{\otimes m}.
+\]
+
+To bound a projection onto this sum, start in phase \(p=1\) and process
+the chunks from left to right. Split the current chunk vector into
+\(P_{U_p}e_v\) and \((I-P_{U_p})e_v\). In the first summand keep \(p\),
+and in the second advance to \(p+1\). Stop a branch that advances past
+\(L\), leaving its remaining chunks untouched. It has one factor
+orthogonal to \(U_p\) for every \(p\), hence is orthogonal to \(H_{mtL}\).
+Every pair of terminal branches is orthogonal at the first chunk at
+which the two choices differ. A surviving branch with \(\ell\) advances
+has norm at most \(c^{(t-1)(m-\ell)}\), since an orthogonal complement
+projection is contractive. There are \(\binom{m}{\ell}\) such choice
+sequences when \(\ell<L\). Projecting only the sum of surviving
+branches, using contractivity and their orthogonality, gives
+\[
+ b_{mtL}^2\le
+ \sum_{\ell=0}^{\min(L-1,m)}\binom{m}{\ell}
+                       c^{2(t-1)(m-\ell)} .
+\]
+For fixed \(j,t\) the right side is \(c^{2(t-1)m}\) times a quantity
+bounded by a polynomial in \(m\). Taking \(2mtL\)-th roots and then
+letting \(m\to\infty\) gives \(\rho\le c^{(t-1)/(tL)}\).
+Letting \(t\to\infty\) gives \(\rho\le c_j^{1/L_j}\) for every \(j\).
+The aligned lower bound now proves the factorial product formula.
+Since \(k_1\ge2\), its first factor gives \(\rho<1\).
+
+\smallskip\noindent\emph{Counting occurrences and bounding the tail.}
+For fixed \(j\) a length-\(n\) window has at most \(L_j\) offsets,
+fewer than \(2L_j\) boundary letters, and at most
+\(\lfloor n/L_j\rfloor\) complete blocks. Each full block permits only
+\(a_j\) distinct words. If the coordinate functional of a word vanishes
+on each phase, it vanishes on their span. It follows that
+\[
+ N_n\le L_j 2^{2L_j} a_j^{\lfloor n/L_j\rfloor}.
+\]
+Together with \(N_{L_j}\ge a_j\), this identifies \(h\) with
+\(\lim_j (\log a_j)/L_j\) once the latter limit exists.
+The dimension \(q_j=\binom{k_j^2}{k_j}\) and the recurrence for \(s_j\)
+give exactly
+\[
+ a_j=a_{j-1}^{r_jk_j}\prod_{i=0}^{k_j-1}(1-i/k_j^2),
+ \qquad
+ \frac{\log a_j}{L_j}=\log2-\sum_{i=1}^j\frac{\delta_i}{L_i}.
+\]
+This sequence decreases and is bounded below by zero.
+Replacing the count of allowed words in a complete block by its
+dimension \(q_j\) gives a rank bound. At each offset the stage
+window span lies in a tensor product of the boundary letter spaces
+and one \(E_j\) per complete block. The dimension of the sum over
+offsets is at most the sum of these dimensions. Hence
+\[
+ 1\le d_n\le L_j 2^{2L_j}q_j^{\lfloor n/L_j\rfloor}.
+\]
+For \(u_j=(\log q_j)/L_j\), the estimate
+\(\binom{k^2}{k}\le(ek)^k\) gives
+\(0\le u_j\le u_{j-1}/2+1/B_j\).
+We have \(u_j\le\log2\) and \(B_j\to\infty\), so taking the upper limit
+yields \(u_j\to0\). Taking \(n\)-th roots of the rank bound at
+fixed \(j\), then taking \(j\to\infty\), proves \(d_n^{1/n}\to1\).
+Thus \((\log a_j)/L_j\) and
+\((\log s_j)/L_j\) have the same limit. This proves
+\[
+ h=-2\log\rho=\log2-\sum_{j\ge1}\frac{\delta_j}{L_j}.
+\]
+The fraction \(N_n/2^n\) of surviving words thus has exponential
+decay rate \(\log 2-h>0\).
+
+For \(k=k_j\), the inequalities \(x\le-\log(1-x)\le x/(1-x)\)
+and \(0\le i/k^2<1/k\) give
+\[
+ 0<\frac{k-1}{2k}
+ \le\delta_j<\frac{k}{k-1}\sum_{i=0}^{k-1}\frac{i}{k^2}=\frac12.
+\]
+The first omitted term gives the claimed lower enclosure.
+Since \(L_{j+1}\ge2L_j\), summing the remaining geometric bound
+gives the upper enclosure. In particular \(\rho>2^{-1/2}\).
+The manuscript's first-stage inequality (1) gives \(m_1\ge128\),
+so \(L_1=8m_1\,2^{4m_1}\ge2^{522}\) and
+\[
+                  0<\log(\sqrt2\,\rho)<2^{-523}.
+\]
+This enclosure applies to every admissible parameter choice.
+\end{proof}
+
+\begin{proposition}\label{prop:stabilization}
+The stabilized fiber is exactly \(H_n^{[j]}\) whenever
+\(n\le (r_{j+1}-1)L_j+1\).
+For a computable choice of the stage parameters, equality of
+noncommutative polynomials over \(\mathbb Q(i)\) in the graded quotient
+is decidable.
+\end{proposition}
+\begin{proof}
+With the same suffix contractions used for aligned survival,
+the entire first packet space \(F_{j+1}=E_j^{\otimes r_{j+1}}\)
+of \(E_{j+1}\) lies in \(H_{r_{j+1}L_j}\).
+Indeed \(E_{j+1}\subset H_{L_{j+1}}\), and further contractions of
+a stabilized fiber give vectors in the shorter stabilized fiber.
+A length-\(n\) window starting at any offset meets at most
+\(\lceil(n+L_j-1)/L_j\rceil\le r_{j+1}\) consecutive blocks.
+In spanning stage windows one may first use simple tensors of blocks
+and coordinate functionals on the exterior sites. Contracting whole
+unused blocks then gives scalars. Pad the remaining tensor on the
+right, if necessary, by additional nonzero blocks and contract them
+against coordinate functionals with nonzero values. Thus this window
+is a scalar multiple of a slice of \(F_{j+1}\) and lies in \(H_n\).
+The opposite inclusion is immediate from the intersection definition.
+
+For a polynomial of degree \(n\), compute a stage satisfying the
+bound, which terminates because \(L_j\to\infty\). Each aligned block
+space has a rational basis obtained by unnormalized alternating
+tensors of earlier basis packets. Enumerate a spanning list of
+coordinate-contracted windows in \(F_{j+1}\) of all needed degrees
+and offsets. A homogeneous component represents zero exactly when its
+coefficient vector is orthogonal to the entire list at its degree.
+These are finite exact tests over \(\mathbb Q(i)\); apply them to the
+difference of the two input polynomials. One computable schedule picks
+the least integer \(m_j\) satisfying the explicit inequalities in
+the construction. Even the first stage can exceed practical memory.
+\end{proof}
+
+\begin{corollary}\label{cor:first-relation}
+Let \(B=B_1\). Then \(d_n=2^n\) for \(0\le n\le4B-2\), and the
+first nonzero homogeneous relation occurs in degree \(4B-1\).
+\end{corollary}
+\begin{proof}
+Contracting the last \(k_1-2\) packets of \(E_1\) spans the
+antisymmetric two-packet space. Given distinct packet labels \(a,b\),
+extend them by \(k_1-2\) additional distinct labels and contract
+against the latter coordinate duals. Up to a nonzero factor, the
+remaining tensor is \(e_a\otimes e_b-e_b\otimes e_a\).
+For any packet label \(a\) and any prefix \(v\) of length \(B-1\),
+choose \(b\) to extend \(v\) with last bit opposite the last bit of
+\(a\). Contract just that last site against the dual of the last
+bit of \(b\). The result is \(e_a\otimes e_v\). Hence the initial
+\(2B-1\) sites of \(E_1\) span the whole ambient space after suffix
+contractions. Reversing sites and packet order preserves \(E_1\),
+so the same holds for its final \(2B-1\) sites.
+Since \(E_1^{\otimes2}\) is a slice of the surviving packet
+\(F_2=E_1^{\otimes r_2}\), these two full spans concatenate across
+a block boundary inside \(H_{4B-2}\), giving all of \(V^{\otimes(4B-2)}\).
+Contractions give the lower degrees as well. The constant word
+of length \(4B-1\) vanishes by the period-one case in
+Section~\ref{sec:cutoff}.
+\end{proof}
+
+\begin{theorem}\label{thm:first-relations}
+Put \(n=4B-1\), \(B=B_1\), and number the sites from one.
+The full relation space \(H_n^\perp\) consists of the tensors symmetric
+under permutations of sites within each residue class modulo \(B\).
+After grouping sites by residue it is
+\[
+  \bigl(\operatorname{Sym}^4 V\bigr)^{\otimes(B-1)}
+          \otimes\operatorname{Sym}^3 V,\qquad
+  d_{4B-1}=2^{4B-1}-4\cdot 5^{B-1}.
+\]
+Here the symmetric powers are realized as invariant tensors.
+\end{theorem}
+\begin{proof}
+Every such window contains two adjacent full packets in the same
+stage-one block. If it is internal to one block, discarding the two
+partial packets at its ends costs at most \(2B-2\) sites. If it meets
+two blocks, one side of their common boundary has length at least
+\(2B\) and is aligned at the boundary. If it meets more, it contains
+a whole block. Swapping the two packets preserves each residue class
+and negates every exterior tensor on their block. Thus a separately
+symmetric test tensor is orthogonal to every stage-one window and
+belongs to \(H_n^\perp\).
+
+For \(1\le t\le2B\), let \(S_t\) exchange the adjacent intervals
+\([t,t+B-1]\) and \([t+B,t+2B-1]\) pointwise, fixing other sites.
+We show that \(H_n\) contains the whole \((-1)\)-eigenspace of \(S_t\)
+for
+\[
+                t\in[1,B-1]\ \cup\ [B+2,2B].
+\]
+For \(t\) in the first interval, place a stage-one block boundary
+immediately after site \(t+2B-1\). The right piece is an initial
+segment of length \(2B-t\le2B-1\), whose contractions span the full
+ambient space by Corollary~\ref{cor:first-relation}. Its proof
+established that prefix assertion independently of the vanishing
+clause. The left piece is a terminal segment consisting of \(t-1\)
+sites, followed by the two complete packets to be swapped.
+Its contractions span a space containing
+\(V^{\otimes(t-1)}\otimes\bigwedge^2 F_1\).
+For \(t=1\) the two-packet extraction in the preceding proof suffices.
+Otherwise prescribe any word of length \(t-1\le B-2\) for the terminal
+part of a third packet \(c\), and any distinct full packet labels
+\(a,b\). At least two bits of \(c\) are free. Choose its missing
+prefix different from the corresponding prefix of each of \(a,b\).
+The three-packet wedge on \(c,a,b\) can be obtained as the last three
+packets by contracting all preceding slots of a completed wedge.
+Contraction of the missing prefix kills all terms except those with
+\(c\) in the partial packet. These leave precisely the prescribed
+partial word tensored with \(e_a\otimes e_b-e_b\otimes e_a\), up to a
+nonzero scalar. Two-block survival now gives the claimed eigenspace.
+Reversing the full window gives the second interval, since it sends
+the start \(t\) to \(2B+1-t\). Hence every vector in \(H_n^\perp\)
+is fixed by all the displayed involutions.
+
+Whenever both \(S_t,S_{t+1}\) occur, their product is a single
+three-cycle on \(t,t+B,t+2B\): the other \(B-1\) disjoint
+transpositions cancel. For residues \(1,\ldots,B-2\) this gives a
+cycle on the first three of their four sites. For residues
+\(2,\ldots,B-1\) it gives one on the last three.
+On residue 1, conjugate its first cycle by \(S_{2B}\), which
+exchanges its last two sites. On residue \(B-1\), conjugate its last
+cycle by \(S_1\), which exchanges its first two. Thus each four-site
+residue has two three-cycles on different triples, each acting only
+there. They generate its alternating group: their subgroup contains
+two distinct subgroups of order three and, by conjugation, acts
+transitively on the four sites. Its order is divisible by three and
+four, hence is twelve. This reasoning applies also when \(B=3\), the
+smallest width for these two lists of cycles. On the remaining
+three-site residue \(B\), the commutator \(S_1S_{2B}S_1S_{2B}\)
+is a single three-cycle. Their supports intersect only at site \(2B\),
+where the transpositions are \((B,2B)\) and \((2B,3B)\).
+The independent alternating groups therefore fix the test tensor.
+
+For three or four binary sites the alternating group is transitive
+on words of a given Hamming weight. Indeed a permutation sending one
+such word to another can be made even by first transposing two equal
+letters of the source if required. The invariant coefficient arrays
+are consequently symmetric within each residue class. This gives the
+reverse inclusion. Each four-site class admits five weights and the
+three-site class admits four, proving the dimension formula.
+\end{proof}
+
+At this first relation degree the word norms are explicit. For a
+word \(w\), let \(h_a\) be its number of ones on the \(m_a\) sites in
+residue class \(a\). Projection onto \(H_n^\perp\) averages over
+permutations within residue classes, giving a uniform vector on
+an orbit of size \(\prod_a\binom{m_a}{h_a}\). Hence
+\[
+  \|P_n e_w\|_2^2
+      =1-\left(\prod_{a=1}^{B}\binom{m_a}{h_a}\right)^{-1},
+  \qquad
+  b_n^2=1-\frac{1}{3\cdot6^{B-1}} .
+\]
+The orbit has size one exactly when each residue has a constant bit.
+Precisely \(2^B\) coordinate words vanish at this degree. These are
+the length-\(4B-1\) prefixes of repetitions of \(B\)-bit words.
+
+\begin{proposition}\label{prop:support-shift}
+Let \(X_{\mathrm{surv}}\subset\{0,1\}^{\mathbb Z}\) consist of the bi-infinite sequences
+all of whose finite factors have nonzero image in the graded algebra.
+Its language consists of exactly the surviving words and has entropy
+\(h>0\). A surviving word of period \(d\ge1\) has length at most
+\(2L_j-2\) at any stage with \(k_j>d/\gcd(d,B_j)\).
+The shift has no periodic points, and its language contains finite
+powers of unbounded exponent.
+\end{proposition}
+
+\begin{proof}
+Fix a surviving word \(w\) and an extension length \(a\). At each stage the coordinate
+of \(w\) occurs in a window, so some word extending it occurs with
+nonzero coefficient in an aligned tensor power. Prepend and append
+further stage blocks with nonzero coordinates to allow at least \(a\)
+letters on each side. Cutting out a window with exactly \(a\) letters
+on each side gives a stagewise surviving extension. The finite sets of
+these extensions decrease with stage, because the stage window spans
+decrease. At the fixed extended length those finite-dimensional spans
+eventually stabilize, so a common extension survives in the intersection.
+Taking arbitrarily
+large \(a\) and a diagonal subsequence gives a point of \(X_{\mathrm{surv}}\)
+through \(w\). Its topological entropy is \(h>0\).
+
+Every occurrence in \(X_{\mathrm{surv}}\) of a word with period \(d\) has length at
+most \(2L_j-2\) whenever \(k_j>d/\gcd(d,B_j)\). In fact a window of
+length \(2L_j-1\) contains a whole aligned block at every offset.
+In a \(d\)-periodic run, the starts of the \(B_j\)-letter packets in
+that block take at most \(d/\gcd(d,B_j)\) residues modulo \(d\).
+Two equal packet words must therefore occur. Every coordinate word
+of an aligned wedge has pairwise distinct packet words, by the
+disjoint-support basis construction. The periodic run consequently
+vanishes at every offset of that stage. Since \(k_j\to\infty\), this
+excludes a periodic point of any fixed period.
+Section~\ref{sec:cutoff} determines the exact first-stage cutoff for
+primitive periods \(d\le B_1-1\).
+
+To obtain long powers, choose a word \(u\) supported in a basis vector \(v\) of
+\(E_{j-1}\). The word \(u^{r_j}\) is supported in the packet basis
+vector \(v^{\otimes r_j}\). Place that packet first in a normalized
+wedge of \(k_j\) distinct packets, and choose supported letters
+for each remaining packet. The resulting length-\(L_j\) word has a
+nonzero coordinate in \(E_j\subset H_{L_j}\). Its prefix \(u^{r_j}\)
+survives and hence occurs in \(X_{\mathrm{surv}}\). The parameters \(r_j\) tend to
+infinity.
+\end{proof}
+
+\paragraph{Relation to concurrent work.}
+The earlier workspace referee report established the trace lower bound,
+a strict upper bound below one and the failure of surjectivity.
+Its companion research note established aligned survival and
+subexponential dimension growth. A concurrent manuscript in the
+\texttt{Dales-Zelazko-Lab} workspace, \texttt{paper/tower.tex},
+already gives the exact radius for all coordinate quotient norms,
+the strict gap, support entropy and the positive moments of word
+norms.\footnote{\raggedright Inspected snapshot, SHA-256
+\texttt{c068b5d07ba300b5}\allowbreak\texttt{93da782ca40f8bb0}\allowbreak
+\texttt{fd0ef4ee9204f3b6}\allowbreak\texttt{754c5078fc672d6f}.}
+The Hilbert-space calculation here is an independent derivation of
+that specialization. The lower truncation bound and the explicit
+periodic-run estimates follow directly from the aligned packet
+description. Historical priority for these deductions remains open.

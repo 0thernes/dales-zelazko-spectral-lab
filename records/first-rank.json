@@ -1,0 +1,65 @@
+{
+  "scope": "Stage-one windows of unnormalized wedge^4 on 8 binary packet labels. No stabilization or manuscript parameters are assumed.",
+  "method": "All phases and coordinate contexts. Independent singleton and difference-tree witnesses over Z, with disjoint integer class-sum constraints in degree 11. Every selected basis witness is replayed directly from its packet labels.",
+  "certificate_format": "[support, zero-based phase, [[ascending packet labels, outer bits padded with zeros in the window], ...]]; rows are determined up to global sign",
+  "models": [
+    {
+      "width": 3,
+      "wedge_degree": 4,
+      "window_length": 10,
+      "wedge_basis_count": 70,
+      "rows_per_phase": [
+        172,
+        272,
+        172,
+        112,
+        416,
+        640,
+        560,
+        1936,
+        560,
+        640,
+        416,
+        112
+      ],
+      "spanning_rows_processed": 6008,
+      "ambient_dimension": 1024,
+      "integer_basis_witnesses": 1024,
+      "basis_type": "coordinate singletons",
+      "rank_over_every_field": 1024,
+      "integer_upper_bound_on_rank": 1024,
+      "codimension": 0,
+      "integer_annihilator_classes": 0,
+      "replayed_witness_sha256": "67e89fb54dcf712e83aa739b2374247f6aae27486fd6bd055ae5ee25adbd2b1f"
+    },
+    {
+      "width": 3,
+      "wedge_degree": 4,
+      "window_length": 11,
+      "wedge_basis_count": 70,
+      "rows_per_phase": [
+        138,
+        138,
+        344,
+        224,
+        832,
+        1600,
+        1232,
+        1232,
+        1600,
+        832,
+        224,
+        344
+      ],
+      "spanning_rows_processed": 8740,
+      "ambient_dimension": 2048,
+      "integer_basis_witnesses": 1948,
+      "basis_type": "two-term forest differences",
+      "rank_over_every_field": 1948,
+      "integer_upper_bound_on_rank": 1948,
+      "codimension": 100,
+      "integer_annihilator_classes": 100,
+      "replayed_witness_sha256": "765262f40ae937c89448913e1e1b956ecb627447e79dbb585008ae8631031768"
+    }
+  ]
+}

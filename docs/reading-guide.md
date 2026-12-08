@@ -1,0 +1,14 @@
+# Reading the construction
+
+| Term | Meaning here |
+| --- | --- |
+| Algebraic generation of a left ideal | Every member is an actual finite sum of left multiples of the listed generators. |
+| Hilbert-fiber projection | Orthogonal projection from the finite binary word space onto its stabilized subspace in one fixed degree. |
+| Joint spectral radius | Limit of the largest norm of a length-`n` generator product raised to the power `1/n`. Submultiplicativity gives the limit. |
+| Banach projective tensor norm | Infimum of the sums of products of factor norms over decompositions of a tensor into simple tensors. Completion uses this norm. |
+| Nilpotence index | Least positive power which is zero. Exactness requires proof that the preceding power survives. |
+| Representation of the coefficient algebra | A unital *-homomorphism into complex matrices. Applying it on the first factor sends the pencil to an element of the matrix algebra tensored with the original Banach algebra. |
+| Representation of the completed tensor algebra | A unital complex algebra homomorphism into matrices. Its dimension bounds the nilpotence index of the image of T. The continuous finite-dimensional representations separate the algebra. |
+| Quasinilpotence | An element has spectral radius zero. It can have nonzero powers in every degree. |
+
+The manuscript supplies the graded tower and its completion. The follow-up paper first uses survival and exclusion of finite words to bound or compute spectral and algebraic quantities. Its representation-theoretic argument evaluates a tensor built from the generators in the lamplighter coefficient algebra. The finite program checks boundary cases at computationally accessible sizes. The unrestricted degree argument belongs in the paper.

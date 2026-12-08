@@ -1,0 +1,299 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\spn}{\mathop{\rm span}}
+\title{The joint spectral radius of an exterior tower\\
+\large A norm comparison and a positive finite-generation theorem}
+\author{Research note prepared for 0thernes\\ \small AI-assisted mathematical analysis}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We examine the generators in the exterior-tower counterexample to the
+Dales--Żelazko conjecture submitted by faddat and collaborators. Keeping
+the relations and the degree weights fixed, we determine their joint spectral
+radius for every coordinate quotient norm $\ell^p$, $1\le p\le\infty$.
+The value is one for $\ell^1$. For the Hilbert fibers of the submitted paper,
+it exceeds $1/\sqrt2$ by less than $2^{-522}$ under the paper's parameter
+rule. The proof controls the sum of all window phases without assuming
+orthogonality between phases. In the other direction, a quantitative division
+estimate yields finite dimension for a finitely generated ideal of finite
+codimension with jointly quasinilpotent generators. The estimate explains
+precisely where a positive proof breaks down for the proposed algebra.
+\end{abstract}
+\tableofcontents
+\section{The question and the two norms}
+For a unital complex Banach algebra $A$, Dales and Żelazko \cite{dz} ask
+whether finite algebraic generation of every maximal proper left ideal
+implies $\dim_\C A<\infty$. The submission \cite{sub} constructs a local
+algebra $A_g=\C1+J_g$ with $\dim A_g=\infty$ and $J_g=A_gx_0+A_gx_1$.
+Every element of $J_g$ is quasinilpotent, so each element outside $J_g$
+is invertible and $J_g$ is the unique maximal proper left ideal.
+
+A separate argument on page 2 refers to a surjection from an unweighted
+free word algebra onto $J_g$ and gives a radius of one in an unweighted
+quotient norm. Two quotient norms arise naturally. We calculate both, and
+the continuum between them. Write
+$\rho(F)=\lim_n\max_{w\in F^n}\|w\|^{1/n}$ for the joint spectral radius
+of a finite set. Existence of the limit follows from submultiplicativity.
+The main disproof does not use the spectral calculation in Corollary 1.2
+of the submission. We index the generators by $0,1$.
+\section{The exterior tower}
+Let $V=\C^2$ with its standard word basis. Put $E_0=V$, $L_0=1$, $q_0=2$.
+At stage $j\ge1$ take $m_j$ as in manuscript section 2.1. Write
+$q=q_{j-1}$, $r=8m_j$, $k=k_j=q^{4m_j}$. Set
+\[
+ B_j=rL_{j-1},\quad L_j=kB_j,\quad F_j=E_{j-1}^{\otimes r},
+ \quad E_j=\bigwedge^k F_j,\quad q_j=\binom{k^2}{k}.
+\]
+Here $\dim F_j=k^2$ and the wedge is the normalized antisymmetric
+tensor subspace. Denote by $H_n^{[j]}$ the span of all contiguous
+length-$n$ windows of aligned powers of $E_j$, contracting the prefix and
+suffix by arbitrary linear functionals. Put $H_n=\bigcap_j H_n^{[j]}$,
+$P_n$ its orthogonal projector and $K_n=H_n^\perp$. Splitting any
+window gives $H_{a+b}\subset H_a\otimes H_b$, so $\bigoplus K_n$
+is a homogeneous two-sided ideal in the tensor algebra.
+
+Let $X_{n,p}$ denote $V^{\otimes n}/K_n$ with its quotient coordinate
+$\ell^p$ norm. Thus $\|[v]\|_{n,2}=\|P_nv\|_2$. The Banach algebra
+$A_{g,p}$ is the space of sequences with norm
+$\sum_{n\ge0} e^{g(n)}\|a_n\|_{n,p}$. The degree exponent is
+nondecreasing and subadditive, with $g(0)=0$ and $g(n)/n\to0$.
+Tensoring representatives bounds each quotient product by the product
+of the two norms, including at $p=\infty$. Convolution in degree gives
+an associative contractive product with unit in degree zero. A word in
+the generators is $[e_w]$ in its own degree. The calculation permits
+$g=0$. Radicality of the completion later uses the specific harmonic weight.
+\begin{lemma}\label{surv}
+$E_j\subset H_{L_j}$. The space $E_j$ has an orthonormal basis of
+disjoint coordinate supports, each of size $N_j$, with all nonzero
+coordinates of magnitude $N_j^{-1/2}$. Here $N_0=1$ and
+$N_j=k_j!\,N_{j-1}^{r k_j}$.
+\end{lemma}
+\begin{proof}
+Any packet basis vector in $F_{j+1}$ can be completed to $k_{j+1}$
+distinct basis vectors. Contracting their wedge against the duals of
+the other slots in order recovers the original packet up to a scalar.
+Further suffix contractions recover each basis vector of $E_j$. Composing
+these contractions gives aligned prefix slices from every later stage.
+Earlier stages contain $E_j$ in their aligned powers.
+
+Begin with the two unit vectors of $V$. Tensor products preserve disjoint
+supports and multiply their sizes. In a normalized wedge of distinct
+packet basis vectors all $k_j!$ permutations have disjoint support.
+Any word in the support determines its packets and thus their unordered
+set, giving disjointness across different wedge basis vectors.
+\end{proof}
+\section{A bound for the span of all phases}
+Write $\theta=1-1/p$ with $1/\infty=0$. A Hilbert projection onto an
+aligned $E_j$ sends a coordinate word to zero or to $N_j$ coordinates
+of magnitude $1/N_j$. Its coordinate $\ell^p$ norm is at most
+$N_j^{-\theta}$. A bound on individual phase projections does not itself
+bound the projection onto their span.
+\begin{lemma}\label{phase}
+Let $S_1,\ldots,S_\ell$ be subspaces of the same finite coordinate
+Hilbert space, with orthogonal projections $Q_i$. Assume
+$\|Q_i e\|_p\le a$ for every coordinate vector $e$, with $0<a\le1$.
+For $m\ge\ell\ge1$, let $K$ contain the orthogonal complement of
+$\sum_{i=1}^\ell S_i^{\otimes m}$. For each product of local
+coordinate unit vectors,
+\[
+ \|[e_{w_1}\otimes\cdots\otimes e_{w_m}]\|_{\ell^p/K}
+ \le \sum_{h=0}^{\ell-1}\binom{m}{h}\,2^h a^{m-h}.
+\]
+\end{lemma}
+\begin{proof}
+Process the tensor factors from the left, beginning with $i=1$.
+Expand $e=Q_i e+(1-Q_i)e$. In the second branch advance to $i+1$.
+A branch that passes $\ell$ has a local tensor factor orthogonal to
+$S_i$ for every $i$, so it belongs to $K$ regardless of the remaining
+factors. A surviving term with $h$ advances is specified by their $h$
+positions. Its coordinate norm is at most $(1+a)^h a^{m-h}$ by
+multiplicativity on simple tensors. Sum over terms. The argument allows
+coincident, intersecting and nonorthogonal phases.
+\end{proof}
+\section{The spectral radius}
+\begin{theorem}\label{radius}
+For the coordinate generators of the tower in Section 2,
+\[
+ \boxed{\quad \rho_{g,p}=\exp[-(1-1/p)\beta],
+ \qquad \beta=\lim_{j\to\infty}\frac{\log N_j}{L_j}.\quad}
+\]
+\end{theorem}
+\begin{proof}
+$\log N_j/L_j$ increases by the support recurrence and is bounded by
+$\log2$ by the ambient number of words. Its limit is strictly positive.
+Fix a stage of length $L=L_j$. Divide a word into $m$ macroblocks of width
+$b=tL$, $t\ge2$. For each of the $L$ phases select $t-1$ entire
+aligned length-$L$ blocks in each macroblock. Let $S_i$ impose
+membership in $E_j$ on those blocks and allow arbitrary remaining
+letters. Because $L$ divides $b$, fixed-phase slices belong to
+$S_i^{\otimes m}$ even when the boundary blocks join adjacent
+macroblocks. Indeed the selected full blocks already carry the
+required tensor factors before any contractions at the two ends.
+Thus $H_{mb}\subset\sum_i S_i^{\otimes m}$. By Lemma~\ref{surv}, each
+local projection obeys $a=N_j^{-(t-1)\theta}$. Lemma~\ref{phase} with
+$K=K_{mb}$ gives an upper bound $a^{1/b}$ on the radius upon taking
+$(mb)$-th roots and passing to $m\to\infty$. The sum over $h$ has
+only a polynomial prefactor at fixed stage and $t$. The degree weight
+contributes a factor tending to one. Pass first to $t\to\infty$,
+then $j\to\infty$.
+
+Conversely choose a unit wedge basis vector $v\in E_j$ and a word $w$
+in its support. Since $v\in H_{L_j}$ it defines a dual functional on
+the quotient. With $1/p+1/p'=1$,
+\[
+ \|[e_w]\|_{L_j,p}\ge |v_w|/\|v\|_{p'}=N_j^{-1/p'} .
+\]
+Using the subsequence of degrees $L_j\to\infty$ gives the opposite bound.
+\end{proof}
+\begin{corollary}\label{gap}
+Put $c(k)=-\sum_{i=0}^{k-1}\log(1-i/k^2)$. Then
+\[
+ \beta=\log2-\sum_{j\ge1}\frac{c(k_j)}{L_j}.
+\]
+Under the explicit multiplier inequality on manuscript page 3,
+\[
+ 0<\rho_{g,2}-1/\sqrt2<2^{-522}.
+\]
+\end{corollary}
+\begin{proof}
+Set $h_j=\log(q_j)/L_j$. The inequalities
+$k^k\le\binom{k^2}{k}\le(ek)^k$ imply
+$h_{j-1}/2\le h_j\le h_{j-1}/2+1/B_j$. Since $B_j\to\infty$ and
+$h_j\le\log2$, we have $h_j\to0$. Multiplying the recurrences for
+$q_j$ and $N_j$ gives
+\[
+ \frac{\log(q_jN_j)}{L_j} =
+ \frac{\log(q_{j-1}N_{j-1})}{L_{j-1}} - \frac{c(k_j)}{L_j},
+\]
+as $\binom{k^2}{k}k!=(k^2)^k\prod_{i<k}(1-i/k^2)$ and
+$k^2=q_{j-1}^{r}$. Telescope and take limits. By
+$-\log(1-u)\le u/(1-u)$, one has $0<c(k)\le k(k-1)/(2(k^2-k+1))<1/2$.
+The lengths at least double. Thus $0<\delta=\log2-\beta<1/L_1$ and the
+tail after stage $j$ is below $1/L_{j+1}$. In the paper the explicit
+bound $m_1\ge1^6 2^4(1+1)^3=128$ gives
+$L_1=8m_1\,2^{4m_1}\ge2^{522}$. The mean value theorem gives
+$0<2^{-1/2}(e^{\delta/2}-1)<\delta$.
+\end{proof}
+
+The unweighted free coefficient $\ell^1$ quotient gives radius one.
+With Hilbert fibers, removing the degree weight leaves a strictly
+smaller radius. Evaluation of unweighted $\ell^1$ words at the Hilbert
+generators therefore defines a compact map: truncation in degree has
+finite rank, and the error is bounded by the supremum of the omitted
+word norms, which tends to zero. Its image is dense. The open mapping
+theorem excludes a surjection onto the infinite-dimensional augmentation
+ideal. The qualitative positivity claim in manuscript Corollary 1.2
+also has a short direct proof, since
+$\sum_{|w|=n}\|P_ne_w\|_2^2=\dim H_n\ge1$.
+\section{A chain of completions}
+For $p<q$ the identity on polynomials extends to a contractive, injective,
+dense homomorphism $A_{g,p}\to A_{g,q}$ by the coordinate norm
+inequalities, uniqueness of coefficients, and density of truncations.
+Its range is proper. A bounded inverse would preserve the joint radius
+of the same two generators, contrary to Theorem~\ref{radius}. The
+result concerns the distinguished generators. Isomorphisms with an
+arbitrary change of generators are a separate question.
+
+For the specific harmonic weight, the proof of radicality transfers to
+all these norms conditional on the submitted bucket-vanishing and cost
+lemmas. The finite sums annihilated in manuscript Theorem 4.5 are
+identities modulo $K_n$, independent of the norm. For an infinite
+sequence use its degree-$n$ truncation to apply the identity at output
+degree $n$. Given any $C>0$, the same cutoff $T$ and same estimates for
+the surviving tuples therefore give, for large $m$,
+\[
+       \|a^m\|_{g,p}\le e^{-Cm+g(mT)}\|a\|_{g,p}^m
+       \qquad(a_0=0).
+\]
+Only submultiplicativity of quotient products and absolute summability
+are used after the vanishing step. Taking roots proves quasinilpotence.
+In each degree choose a minimal-norm representative, which exists by
+finite-dimensionality. Splitting by the last letter gives two
+representatives whose individual norms are bounded by the original norm.
+Monotonicity of $g$ makes the two coefficient sequences summable, giving
+exact generation of the augmentation ideal. First letters give the
+right-handed identity. Thus the transfer supplies a family of local
+counterexamples on the same graded core. The submitted Lean theorem
+concerns the original witness.
+\section{A positive finite-generation theorem}
+\begin{theorem}\label{positive}
+Let $D$ be a finite-dimensional subspace of a unital complex Banach
+algebra $A$. Suppose $A=D+\sum_{i=1}^s A x_i$ algebraically, $s\ge1$.
+Choose $C>0$ such that every $a$ has a representation
+$d+\sum b_ix_i$ with $\sum_i\|b_i\|\le C\|a\|$. If $A$ is
+infinite-dimensional then $\max_{|w|=n}\|x_w\|\ge C^{-n}$ at every
+$n\ge1$. In particular, joint radius zero of the tuple forces finite
+dimension. If the strict reverse inequality holds at one $n$, then
+$\dim A\le(\dim D)\sum_{j=0}^{n-1}s^j$.
+\end{theorem}
+\begin{proof}
+Open mapping for $D\oplus_1 A^s\to A$ supplies $C$ and pointwise
+lifts. Divide each coefficient recursively on the left. After $n$
+steps $a$ is a sum of an element of $D_n=\spn\{dx_w: |w|<n,\ d\in D\}$
+and a remainder $\sum_{|w|=n} b_w x_w$, with
+$\sum\|b_w\|\le C^n\|a\|$. The sum runs over formal words, allowing
+coincident products. If the finite-dimensional $D_n$ is proper, the
+quotient map onto $A/D_n$ has norm one. Its norm is bounded by
+$C^n\max\|x_w\|$ by the remainder estimate, proving the assertion.
+\end{proof}
+A two-sided ideal $I$ of finite codimension for which every containing
+maximal left ideal is finitely generated is itself finitely generated as
+a left ideal by Dales--Żelazko \cite[Lemmas 2.8--2.9]{dz}. For a closed
+such $I$, if every finite subset of $I$ has joint radius zero then
+Theorem~\ref{positive} applied to a generating tuple and a complement
+gives finite dimension. The case $I=0$ is immediate.
+
+In particular, if $A=\C1+J$ with radical $J=Ax$ then
+$A\cong\C[t]/(t^m)$ for some $m\ge1$. Indeed $x$ is quasinilpotent,
+so the strict inequality holds for some $n$. Division now shows $A$ is
+spanned by powers of $x$. Its minimal polynomial has only the root
+zero. Two left generators in the submitted example are therefore minimal.
+Shul'man asked about the joint quasinilpotence of finite subsets of a
+radical algebra in 1994 \cite[Question 15]{sh}.
+\section{Verification and attribution}
+The exterior tower, harmonic weight and original disproof are due to
+faddat and collaborators \cite{sub}. This note gives a norm calculation
+on that tower and a separate positive criterion. Priority for these
+deductions is undetermined. The full spectral formula has a written
+proof. The $2^{-522}$ bound refers to the explicit sufficient multiplier
+rule in the PDF. The tail estimate in terms of the actual $L_1$ applies
+to choices with the same tower recurrences and length growth.
+
+Our finite tests enumerate antisymmetric supports, overlapping singlet
+windows and a phase estimate for nonorthogonal subspaces. In the small
+example $E=\spn(e_{01}-e_{10})$ the squared maximum word projection
+is $2/3$ in degree three, $7/12$ in degree four and $97/2112$ in
+degree twelve. Rational orthogonalization and bordered Gram determinants
+agree on all $8190$ word coordinates in degrees one through twelve.
+These computations test finite instances. The large tower parameters
+are handled by the proofs.
+
+The accompanying referee report identifies the exact statement and the
+bibliographic corrections. It derives the closed unit disk spectrum of
+an explicit element in $\mathcal O_2\widehat\otimes_\pi A_g$. The
+companion research note studies the growth and matrix nilpotence of the
+graded polynomial core. The repository records the scope of local Lean
+checks separately from the mathematical and numerical arguments.
+
+\begin{thebibliography}{9}
+\bibitem{dz} H.\ G.\ Dales and W.\ Żelazko.
+Generators of maximal left ideals in Banach algebras.
+\emph{Studia Math.} 212 (2012), 173--193.
+\href{https://doi.org/10.4064/sm212-2-5}{doi:10.4064/sm212-2-5}.
+\bibitem{sub} faddat, OpenAI Astra, Gemini 4 Neon and Hydrogen
+collaborators. \emph{A Counterexample to the Dales--Żelazko Conjecture}.
+Supplied manuscript, 8 December 2026.
+\href{https://github.com/lefttosolve2/open-math-agents/pull/227766}{Submission 227766},
+\href{https://lefttosolve.com/r/65731}{receipt 65731}.
+\bibitem{sh} V.\ S.\ Shul'man. \emph{Banach Center Publ.}
+30 (1994), 313--325. See Questions 13--15 on p.\ 324.
+\href{https://doi.org/10.4064/-30-1-313-325}{doi:10.4064/-30-1-313-325}.
+\end{thebibliography}
+\end{document}

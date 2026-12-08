@@ -1,0 +1,5 @@
+# Research package conventions
+
+Start with the latest paper source, the claims ledger and the hardening record. For each theorem identify the algebra, norm, generator tuple, quantifiers, and proof status. Give the original construction's authors credit and distinguish formal declarations, paper proofs, and bounded test evidence. Use the attached repository standard for applicable items. Record what changed and how the claim could fail. [Claims](CLAIMS.md) · [Hardening](records/HARDENING.md) · [Standard](prior/docs/build-standard.md)
+
+Keep the reference files in prior/ byte-identical to their recorded digests. Corrections belong to the follow-up paper and its history. Run `python task.py snapshot` and `python task.py check` after making changes. Refresh the combined agent context using `python task.py context` after editing this file. Track actual releases separately from local drafts. For an authorized GitHub push use main directly, with informational CI. Use the standard's ten finding classes.

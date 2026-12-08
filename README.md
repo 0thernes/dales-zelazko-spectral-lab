@@ -1,0 +1,37 @@
+# Spectral tests for the Dales–Żelazko exterior tower
+
+This 0thernes research package studies finite-dimensional tests for an infinite-dimensional complex Banach algebra. Its starting point is the exterior-tower counterexample submitted by faddat, OpenAI Astra, Gemini 4 Neon and the Hydrogen collaborators. The follow-up proves results about that tower, its graded word spaces, and a related class of algebras for which the positive Dales–Żelazko implication holds. [Working paper](paper/main.pdf) · [Original submission](https://github.com/lefttosolve2/open-math-agents/pull/227766)
+
+**A disk with nilpotent matrix images.** For the binary lamplighter coefficient algebra, a tensor T has spectrum a closed disk of radius √2 ρ > 1. Every unital complex algebra homomorphism into d × d matrices sends T to a matrix whose dth power vanishes. Continuous finite-dimensional representations separate the entire completed tensor algebra. The paper exhibits periodic matrices with inverse norms that grow exponentially with matrix size at each fixed point of the punctured open disk. For the submitted weight the inverse norms also diverge on the circle and are uniformly bounded outside the closed disk. [Spectrum](paper/lamplighter.tex) · [Representations](paper/representations.tex)
+
+**A positive theorem.** Suppose A is infinite-dimensional and B is a closed complex subalgebra with the same identity. Assume right multiplication by each commutator in B is compact on A. If all character fibers A/(A ker χ) have finite complex dimension, some maximal left ideal of A fails finite generation. When r elements generate A as a right B-module the proof produces such an ideal with codimension at most r. Commutative B automatically satisfy the compactness hypothesis. [Character-fiber theorem](paper/nilpotence.tex)
+
+**The first relations.** For first-stage packet width B, the binary words through length 4B−2 are linearly independent. At the first relation degree 4B−1, the relation space has dimension 4·5^(B−1) and consists of tensors symmetric within each site residue class. For B=3, a finite-stage model has rank 1,948 in dimension 2,048. All 1,948 signed basis witnesses can be reconstructed from their packet labels and exterior bits. [Paper proof](paper/radius.tex) · [Integer witnesses](records/first-rank.json)
+
+## Contents
+
+| Read or run | Purpose |
+| --- | --- |
+| [Paper](paper/main.pdf) · [LaTeX](paper/main.tex) | Lamplighter tensor spectrum, nilpotence tests and precise hypotheses |
+| [Referee report on the supplied manuscript](prior/audit/referee.md) | Page-by-page audit, correction to the claim about a free-word lift, and evidence for the submitted disproof |
+| [Earlier radius analysis](prior/paper/tower.pdf) · [source](prior/paper/tower.tex) | Previous derivation of the coordinate quotient radii for the same construction |
+| [Later same-day antecedent](records/concurrent-tower.tex) | Updated version of the earlier paper including support entropy and positive moments |
+| [Positive finite-generation theorem](prior/research/positive.md) | A quantitative additional condition sufficient to force finite dimension |
+| [Reading guide](docs/reading-guide.md) | Which norm, ideal, and representation each proof uses |
+| [Current check](tools/check.py) · [replication instructions](REPLICATION.md) | Run the exact calculations and verify the reference snapshot |
+| [Claims ledger](CLAIMS.md) · [limitations and roles](LIMITATIONS.md) | Evidence levels, falsifiers, research credit, review and priority status |
+| [Release review](records/release-review.md) · [Hardening record](records/HARDENING.md) · [file index](records/file-index.tsv) · [source manifest](records/prior.sha256) | Recorded inspections, failures and exact files preserved from the earlier lab |
+| [Source notices](NOTICE.md) · [licenses](LICENSE) · [changelog](CHANGELOG.md) | Attribution, reuse terms and draft history |
+
+## Quickstart
+
+Use CPython 3.12.10 from the project root. The first command checks every file in the frozen reference snapshot. The second runs the current exact finite calculations. Both return a nonzero exit status on detection of a mismatch.
+
+```sh
+python task.py snapshot
+python task.py check
+```
+
+For a reader coming from the conjecture, the significant distinction is between algebraic generation of a left ideal and absolute summability of coefficients in a free-word expansion. The latter would require a stronger surjectivity statement. The quantitative correction depends on which norm is used in each homogeneous fiber.
+
+This is a research working paper. The ledger records the status of the paper proofs, upstream formal evidence and exact finite checks. External specialist review of the follow-up results is outstanding.

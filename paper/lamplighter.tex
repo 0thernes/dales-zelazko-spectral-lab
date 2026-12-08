@@ -1,0 +1,58 @@
+\section{A disk spectrum with nilpotent periodic images}
+\label{sec:lamp}
+Let $X=\{-1,1\}^{\mathbb Z}$, $D=C(X)$, and let $\mathcal B=D\rtimes\mathbb Z$ be the crossed product by the bilateral shift. Choose the sign convention $U z_i U^*=z_{i+1}$ for the implementing unitary and coordinate functions $z_i(s)=s_i$. This is the group $C^*$-algebra of the binary lamplighter group $(\bigoplus_{\mathbb Z}\mathbb Z/2)\rtimes\mathbb Z$ by Fourier transform on its abelian normal subgroup \cite{ac}. The group is amenable, being an extension of abelian groups. The full and reduced crossed products agree. We only use the isometric copy of $D$, the unitary $U$, and explicit covariant representations.
+
+Set $v_0=U$, $v_1=z_0U$, and define the pencil
+\[
+T=v_0\otimes x_0+v_1\otimes x_1\ \in\ \mathcal B\widehat\otimes_\pi A_g,\qquad R=\sqrt{2}\,\rho .
+\]
+\begin{theorem}\label{thm:disk}
+The spectrum of $T$ is the closed disk of radius $R>1$. Every unital finite-dimensional $*$-representation $\pi$ of $\mathcal B$ gives a nilpotent element $T_\pi=(\pi\otimes 1)T$. More generally, for arbitrary $C_0,C_1\in M_d(\mathbb C)$,
+\[
+ (C_0\otimes x_0+C_1\otimes x_1)^{2L_j-1}=0
+ \quad\text{whenever } k_j\ge2d .
+\]
+There is a sequence of cyclic periodic representations $\pi_n$ on $\mathbb C^n$ such that, for every $\lambda\ne0$ and every $n\ge1$,
+\[
+\|(\lambda1-T_{\pi_n})^{-1}\|_\pi
+ \ \ge\ |\lambda|^{-1}e^{g(n)}(R/|\lambda|)^n .
+\]
+For this same sequence, the resolvents are uniformly bounded in $n$ exactly when $|\lambda|>R$. At $\lambda=0$ the finite images are singular. Matrix coefficients carry operator norm, and the tensor norms are projective.
+\end{theorem}
+
+\begin{proof}
+Write $\chi_w(s)=\prod_{j=0}^{n-1}s_j^{w_{j+1}}$. Multiplication in the crossed product gives $v_w=\chi_w U^n$. Define the vector-valued Walsh transform
+\[
+F_n(s)=\sum_{|w|=n}\chi_w(s)P_ne_w
+       =P_n\bigotimes_{j=0}^{n-1}(e_0+s_j e_1).
+\]
+Let $Q$ be the normalized two-by-two Hadamard unitary. The exterior construction is equivariant under a common unitary on the letters, so $P_n$ commutes with $Q^{\otimes n}$ by Section~\ref{sec:cutoff}. Encoding $s_j=+1$ as 0 and $s_j=-1$ as 1 gives
+\[
+\|F_n(s)\|_2=2^{n/2}\|P_ne_{\operatorname{bits}(s)}\|_2,\qquad
+M_n:=\sup_s\|F_n(s)\|_2=2^{n/2}b_n.
+\]
+This argument requires the same Hadamard on every letter. The coordinate signs vary through its input basis word.
+
+The coefficient space $DU^n$ is isometric to $C(X)$. Evaluation $fU^n\mapsto f(s)$ is contractive there and extends with the same norm to $\mathcal B$ by Hahn--Banach. Slicing the first tensor factor by this functional gives $F_n(s)$ in degree $n$. Conversely expand $F_n$ in an orthonormal basis $h_1,\ldots,h_{d_n}$ of $H_n$; its coordinate functions $f_i$ have $\|f_i\|_\infty\le M_n$. This gives the particular decomposition $T^n=\sum_i f_iU^n\otimes h_i$. Hence
+\begin{equation}\label{eq:power-squeeze}
+ e^{g(n)}M_n\le\|T^n\|_\pi\le e^{g(n)}d_n M_n.
+\end{equation}
+Taking $n$th roots, using $d_n^{1/n}\to1$ and $g(n)/n\to0$, proves $r(T)=R$. For $0<|\lambda|<R$, a right inverse $Y$ of $\lambda1-T$ would have degree-$n$ coefficient $\lambda^{-n-1}T^n$ by induction, starting with degree zero. The projections onto the $A_g$ degrees extend contractively to the projective tensor product. These forced coefficients have unbounded norms, contradicting the existence of $Y$. At $\lambda=0$ the augmentation excludes a right inverse. Closedness of the spectrum supplies the boundary.
+
+For the matrix assertion, evaluate a coordinate word $w$ as the ordered matrix product $C_w$ and extend evaluation linearly on each tensor degree. Multiplication of tensors goes to multiplication of matrices. A complete $E_j$ block therefore evaluates to a linear combination of standard polynomials
+\[
+ s_{k_j}(D_1,\ldots,D_{k_j})
+ =\sum_{\sigma\in S_{k_j}}\operatorname{sgn}(\sigma)
+       D_{\sigma(1)}\cdots D_{\sigma(k_j)}
+\]
+in $d\times d$ packet matrices. The Amitsur--Levitzki theorem gives $s_{2d}=0$ on these matrices. Grouping the summands of $s_{h+1}$ by their first index propagates the identity from $h$ to $h+1$. Thus each entire block evaluates to zero when $k_j\ge2d$. Every window of length $n=2L_j-1$ contains an entire aligned block. By fixing the outer coordinates in a slice of a pure block tensor, the resulting evaluation is a sum of products containing the zero block evaluation. Pure block tensors span all aligned block powers. Hence evaluation annihilates $H_n^{[j]}$, and therefore $H_n$. To translate this to the pencil, the wedge and window spaces are defined over the reals in the binary basis, so $P_n$ has a real symmetric matrix. The coordinate indexed by $u$ of $\sum_w C_w\otimes P_n e_w$ is consequently the evaluation of $P_n e_u$, which vanishes. This proves the uniform bound. The restriction to the pencil's homogeneous degree-one letters makes this an application of the classical identity to the tower. The prior workspace's stable nil theorem covers arbitrary positive-degree polynomial matrices with a different bound. See S.~A.~Amitsur and J.~Levitzki, \emph{Minimal identities for algebras}, Proc. Amer. Math. Soc. 1 (1950), 449--463. \href{https://doi.org/10.1090/S0002-9939-1950-0036751-9}{Publisher}.
+
+Lastly, fix $n$ and extend a word attaining $b_n$ periodically with period dividing $n$. Use its sign sequence $s$ to represent $z_j$ diagonally on $\mathbb C^n$ with values $s_{j+i}$ for $i$ modulo $n$, and let $U$ shift the standard basis from $i$ to $i-1$. These matrices satisfy covariance. The $(0,0)$ matrix coefficient of the degree-$n$ word sum is $F_n(s)$ since $U^n=1$. The inverse at $\lambda\ne0$ is a finite Neumann polynomial. Projecting onto degree $n$ and taking the indicated matrix coefficient lower bounds its norm by $|\lambda|^{-n-1}e^{g(n)}M_n$. Submultiplicativity gives $b_n\ge\rho^n$, proving the estimate.
+
+The choices of maximizing words are independent of $\lambda$. For $0<|\lambda|<R$ the estimate diverges exponentially. At $|\lambda|=R$ it gives $e^{g(n)}/R$. The weight in the submitted construction has slope at least $1/j$ before $T_j=2L_j$, hence $g(T_j)\ge T_j/j\to\infty$. Monotonicity gives $g(n)\to\infty$. This is the point where the boundary estimate uses more than $g(n)/n\to0$. For $|\lambda|>R$, applying the contraction $\pi_n\otimes1$ to the ambient resolvent bounds each finite resolvent by the same ambient norm.
+\end{proof}
+
+\paragraph{The full periodic family separates the coefficient algebra.}
+For each $N$ include the $N$-dimensional cyclic representations associated with \emph{all} $2^N$ sign strings; the maximizing sequence used in the theorem is a subfamily. Average their normalized matrix traces with equal weights. On each cylinder polynomial $fU^k$ with $0<|k|<N$, its shift matrix has zero diagonal. For $k=0$ the average equals the Bernoulli integral of $f$ once the finitely many coordinate indices on which $f$ depends are distinct modulo $N$. These trace states thus converge on a dense subalgebra, and by contractivity on all of $\mathcal B$, to Bernoulli integration after the coefficient-at-zero conditional expectation. This limit is faithful because the expectation on the reduced crossed product is faithful and the Bernoulli measure has full support. An element killed by the entire periodic family consequently has zero limiting trace on its positive square and must vanish. This separation statement concerns the coefficient $C^*$-algebra.
+
+Since dropping degree zero is a contractive projection onto $J_g$, the map from $\mathcal B\widehat\otimes_\pi J_g$ into $\mathcal B\widehat\otimes_\pi A_g$ is isometric. The former algebra contains $T$ of positive spectral radius. This gives a specific amenable group coefficient algebra for which tensoring with a radical Banach algebra fails to preserve radicality (Shul'man, Question 14). With $v_i\otimes1$ commuting with each $1\otimes x_j$ and $1\otimes J_g$ a closed radical subalgebra, the disk also gives an instance for his Question 13 \cite{shulman,st}. The finite matrices above use the period as their dimension; their nilpotence exponents need not be uniformly bounded. Resolvent growth quantifies why their individual spectra do not determine the disk.

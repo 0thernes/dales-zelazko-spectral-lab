@@ -1,0 +1,8 @@
+Finite-phase scalar bound. Local kernel elaboration with existing compiled Mathlib dependencies.
+Source SHA-256 072787d75e436a7a815ff3688451961d77a2fa04d446882ca8c264d6d03b1477
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Command (from the repository root): lean -DwarningAsError=true lean/PhaseBound.lean
+'ExteriorTower.finite_phase_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorTower.finite_phase_polynomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0

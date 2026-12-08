@@ -1,0 +1,9 @@
+# Dales–Żelazko research repository
+
+> Referee analysis, proofs under stated hypotheses and reproducible finite checks concerning the Dales–Żelazko conjecture.
+
+## Project
+
+- [Research index](README.md)
+- [Working instructions](AGENTS.md)
+- [Standards and audit evidence](audit/standards.md)

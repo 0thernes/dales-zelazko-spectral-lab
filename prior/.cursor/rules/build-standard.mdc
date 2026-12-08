@@ -1,0 +1,6 @@
+---
+description: Repository instructions and build standard
+alwaysApply: true
+---
+
+Follow [AGENTS.md](../../AGENTS.md) and its [build standard](../../docs/build-standard.md).
