@@ -1,17 +1,17 @@
 id	item	scope	disposition	evidence_or_reason
-A01	README with a one-line purpose	always	Open	README.md directs readers to the proofs, code, status, license and limits. Clean-copy rendering check pending.
+A01	README with a one-line purpose	always	Verified	Repository index, deliverables and working-paper status visible in the public checkout.
 A02	Badge ribbon	public repos	Open	Public sharing authorized. Add badges only for verified hosted checks.
-A03	Quickstart that works from a clean clone	always	Open	R13 ran both README commands outside the copied tree. A true clean clone requires a recorded revision.
+A03	Quickstart that works from a clean clone	always	Verified	Clean public checkout of 2746243ab1 reproduced all snapshot and exact finite checks.
 A04	Usage examples	always	Open	REPLICATION.md gives usage and a negative integrity test is recorded in HARDENING.md. Full example census pending.
 A05	Demo media	projects with visible output (UI, CLI, visualization)	Open	The PDF is readable output. A tested CLI demonstration is open.
-A06	LICENSE	always	Open	LICENSE and NOTICE.md state scope and exclusions. Terms for public distribution of all inherited files remain open.
-A07	CHANGELOG	always	Open	CHANGELOG.md and VERSION identify the first draft. A release tag is outstanding.
-A08	Semantic version, tags and a single version source	always	Open	VERSION and CITATION.cff agree on 0.1.0. No release tag or DOI exists.
-A09	Automated tests that pass	always	Open	HARDENING.md R04–R06 list actual tests. A fresh clone run and full package report remain open.
-A10	Informational CI	always	Open	.github/workflows/check.yml is informational CI. Hosted execution pending.
-A11	Releases	anything users download or depend on	Open	PDF exists as a local draft. A public release package and tag are pending.
-A12	.gitignore	always	Open	.gitignore covers generated scratch and Python/TeX caches. Post-build tracked cleanliness pending.
-A13	.gitattributes and .editorconfig	always	Open	.gitattributes and .editorconfig declare LF plus a byte-preserved prior tree. Index-check after first commit pending.
+A06	LICENSE	always	Verified	LICENSE, LICENSES and NOTICE scope original code, documentation, archived inputs and third-party credit. Public sharing authorized.
+A07	CHANGELOG	always	Verified	CHANGELOG and VERSION identify this public working paper as 0.1.0.
+A08	Semantic version, tags and a single version source	always	Recorded	VERSION and CITATION.cff agree on 0.1.0. The public version tag identifies the distributed revision.
+A09	Automated tests that pass	always	Verified	Three exact JSON reports reproduced in a clean public clone. Fourteen C++ group counts also matched.
+A10	Informational CI	always	Recorded	Read-only informational workflow on push. The 26.04 setup failure and runner correction are recorded in the release review.
+A11	Releases	anything users download or depend on	Recorded	The public release page provides the paper and source for the 0.1.0 working paper.
+A12	.gitignore	always	Verified	Clean public checkout remained clean after the documented Python and C++ checks.
+A13	.gitattributes and .editorconfig	always	Verified	Fresh checkout reproduced every archived hash, including CRLF source files. Archival Git rules have an inert transport name.
 A14	CONTRIBUTING guide	public repos	Open	Public sharing authorized. CONTRIBUTING guidance and its reader-facing check need evidence.
 A15	CODE_OF_CONDUCT	public repos with any outside interaction	Open	Outside interaction expected in the public repository. Conduct guidance and publication check pending.
 A16	SECURITY.md	public repos	Open	Public sharing authorized. Establish and verify a private reporting route with the owner.
@@ -44,7 +44,7 @@ A42	Maintenance status	public repos	Open	Working-paper status appears in README.
 A43	examples/ directory	libraries, APIs, frameworks, CLIs	Open	Inline CLI examples appear in REPLICATION.md. Standalone runnable example set remains open.
 A44	FAQ and glossary	projects with users beyond the author or with domain-specific terms	Open	docs/reading-guide.md defines domain terms. Reader testing and a question index remain open.
 A45	Privacy and personal-data handling	only projects that collect, store, process or log personal data (including analytics, telemetry and AI prompts with user content)	N/A	The verifier has no behavioral telemetry, personal accounts or prompt logging; bibliographic contributor credits identify sources.
-B01	Reproducible build from a clean clone	always	Open	R13 replicated both README commands in a clean copied directory. A fresh clone of a frozen public revision is separate.
+B01	Reproducible build from a clean clone	always	Verified	Fresh public clone checks and PDF source rebuild recorded in release-review.md.
 B02	Pinned toolchains and lockfiles	always	Open	Python, Rust, Lean and CI pin details appear in the records and sources. Hosted runner image and TeX pinning remain open.
 B03	Determinism checks	anything with randomness, concurrency, or time-dependent output	N/A	Finite mathematical checks are deterministic and sequential. Environment-dependent build timestamps are kept separate.
 B04	CLAIMS.md ledger	always	Open	CLAIMS.md tags upstream, prior and follow-up evidence and gives falsifiers. Whole-text audit remains open.
@@ -80,10 +80,10 @@ B33	ML evaluation on held-out data	only projects that train, fine-tune or select
 B34	AI hallucination and regression evals	only projects that call or ship generative AI	N/A	No generative model is called by the delivered runtime.
 B35	Security scanning, report-only, with optional SBOM	always; SBOM only for distributed binaries or when a downstream user asks	Open	R15 documents a targeted working-tree scan including PDFs. A broader scan and hosted confirmation remain open.
 B36	Threat model	anything that handles untrusted input, secrets, money, personal data, network traffic or AI tool use	Open	Lean sources have explicit pins and recorded scope; threat model for public distribution remains open.
-B37	Release hashes and checksums	anything released or downloaded	Open	records/prior.sha256 fixes the inherited data. Final package hash and release verification depend on a frozen delivery.
+B37	Release hashes and checksums	anything released or downloaded	Verified	The paper hash and all distributed source bytes are indexed in records/file-index.tsv; a public checkout passed all 78 entries.
 B38	Build provenance and attestations	released artifacts and published results	Open	Public distribution authorized. Tagged releases and attested builds require separate evidence.
-B39	Data checksums and dataset versioning	projects that use or publish datasets, benchmark data or experiment results	Open	R03, R06 verify the antecedent files and exact finite output. Freeze versioned evidence for a public release.
-B40	Audit trail	always	Open	HARDENING.md connects concrete commands to observations. Final public revision and independent timestamps remain open.
+B39	Data checksums and dataset versioning	projects that use or publish datasets, benchmark data or experiment results	Verified	Versioned finite computational records have individual SHA-256 hashes and reproducing commands.
+B40	Audit trail	always	Recorded	Release review, dated Lean receipt, public Git history, hosted workflow and release tag identify the public evidence.
 B41	Limitations and real-vs-metaphor	always	Open	LIMITATIONS.md and CLAIMS.md document assumptions and claim status. Editorial sign-off pending.
 B42	What would prove us wrong	always	Open	CLAIMS.md identifies per-result falsifiers, including checking both sides of exact cutoffs. Independent adversarial review pending.
 B43	Replication protocol	always	Open	REPLICATION.md documents replay steps. A new person using only the instructions has not attested success.
