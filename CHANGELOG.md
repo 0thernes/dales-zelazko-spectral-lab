@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.4.0 · finite-size corrections and exact recovery degrees · 2026-12-08
+
+- Proved that the two scaled rounding identities first hold at degrees 13 and 21 and hold at every subsequent degree. Verified all 252 small-degree endpoint signs and the large-degree tail.
+- Added an independent scalar boundary-equation verifier, byte-for-byte CI builds of both papers, and tests binding the three recorded Lean replays to their source files.
 - Added the companion paper on the finite bidiagonal chain, an integer certificate of both degree-4,094 correction terms, and a derivation of the first relative correction to the open Ising gap.
 
 ## 0.3.0 · real coefficients and sharp matrix estimates · 2026-12-08

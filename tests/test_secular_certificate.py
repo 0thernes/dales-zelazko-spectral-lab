@@ -37,6 +37,21 @@ class SecularCertificateTests(unittest.TestCase):
             certify(24, 2)
         self.assertEqual(final_pivot_sign(2, Fraction(1, 4), 128), 0)
 
+    def test_sharp_rounding_cutoffs_below_the_analytic_tail(self):
+        # Past this finite range the uniform Cauchy bound proves both results.
+        for degree in range(1, 64):
+            power = 1 << (degree + 2)
+            first = (degree + 2) * (2 * degree - 1)
+            center = power - 2 * degree - Fraction(first, power)
+            half_width = Fraction(1, 2 * power)
+            for cutoff, thresholds in (
+                (13, (center - half_width, center + half_width)),
+                (21, correction_thresholds(degree)),
+            ):
+                with self.subTest(degree=degree, cutoff=cutoff):
+                    signs = tuple(exact_minor_sign(degree, t) for t in thresholds)
+                    self.assertEqual(signs, (1, 1) if degree < cutoff else (-1, 1))
+
     def test_degree_4094_exact_endpoints(self):
         p = 2**4096
         k = p - 8188

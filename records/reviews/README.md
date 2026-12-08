@@ -1,6 +1,6 @@
 # Cycle 1 review index
 
-Each numbered report below records an in-team inspection of the entire pinned repository with a different technical question and falsification attempt. The first three reviews examined de2f5f0. The next three examined 70bfb7d after its 21 additions to the tracked file set. Reviews 0007–0009 examined the public v0.2.0 tag at 8971c3c. The targeted follow-up work and the number of mathematical test cases carry separate counts.
+Each numbered report below records an in-team inspection of the entire pinned repository with a different technical question and falsification attempt. The first three reviews examined de2f5f0. The next three examined 70bfb7d after its 21 additions to the tracked file set. Reviews 0007–0009 examined the public v0.2.0 tag at 8971c3c. Reviews 0010–0012 examined the 112 tracked files at public v0.3.0 (e214114), with additional checks on the companion draft. The targeted follow-up work and the number of mathematical test cases carry separate counts.
 
 | Review | Baseline | Material and outcome |
 | --- | --- | --- |
@@ -13,6 +13,9 @@ Each numbered report below records an in-team inspection of the entire pinned re
 | [0007 · Real and complex scalars](c1-0007.md) | 8971c3c | Checked the full 104-path tag and both PDFs, derived the sharp real-field extension, and tested scalar descent on exact vectors with noncommuting coefficient actions. |
 | [0008 · Finite disk geometry](c1-0008.md) | 8971c3c | Checked all 104 paths and both PDFs. Reproduced the full-degree interval with binary integer enclosures, challenged radiality with a nonradial nilpotent control, and exposed an incorrect complex norm helper. |
 | [0009 · Public evidence and independent integer certificate](c1-0009.md) | 8971c3c | Compared all tagged public files and the distributed PDF, varied precision, rounding context and locale, and independently determined both full-degree endpoint signs via integer symmetric functions. |
+| [0010 · Source and artifact correspondence](c1-0010.md) | e214114 | Audited the 112-file tree, extracted both PDFs and tested stale-document and stale-Lean-receipt mutations. |
+| [0011 · Independent scalar boundary equation](c1-0011.md) | e214114 | Reviewed the pinned package and challenged the two correction terms through a scalar root enclosure and four deliberately wrong intervals. |
+| [0012 · Attribution and the open Ising gap](c1-0012.md) | e214114 | Checked the provenance chain, classical edge equation, fixed-field remainder and four independent rational-field determinant brackets. |
 
 ## Disposition
 
@@ -22,4 +25,6 @@ The second group led to an explicit subexponential upper bound in Euclidean matr
 
 The third group led to a Hermitian norm regression, explicit decimal-context settings, a real form of the positive theorem, and proofs of the geometry and rounding results. The ledger gives each result its proof scope.
 
-One [scoped mathematical review](sharpness.md) separately challenged the sharp bounds and examples. Additional kernel replays, finite cases and file hashes supply their own evidence. Nine indexed whole-package passes have been recorded in cycle 1 (target 1,000). Cycles 2 and 3 have yet to begin. The paper remains open to independent specialist review.
+The fourth group exposed missing bindings between derived artifacts and their sources. CI now rebuilds both papers and checks all three historical Lean source digests. A second arithmetic route to the degree-4,094 interval uses the scalar boundary equation. [Root checker](../../tools/secular_root_check.py) · [Receipt checks](../../tests/test_lean_receipts.py)
+
+One [scoped mathematical review](sharpness.md) separately challenged the sharp bounds and examples. Additional kernel replays, finite cases and file hashes supply their own evidence. Twelve indexed whole-package passes have been recorded in cycle 1 (target 1,000). Cycles 2 and 3 have yet to begin. The paper remains open to independent specialist review.

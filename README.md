@@ -14,7 +14,7 @@ The codimension bound improves from $r$ to $\lfloor\sqrt r\rfloor$ when the coef
 
 The real-field extension gives sharp bounds of $2r$ over a commutative coefficient algebra and $2\lfloor\sqrt r\rfloor$ over a central one. Every finite weighted matrix above has an exactly disk-shaped pseudospectrum. A second-moment calculation for the **unweighted** free prefix locates its squared resolvent norm $L$ just below an integer: $0<2^{4096}-8188-L<2^{-4066}$. [Real theorem](paper/real.tex) · [Rounding proof](paper/rounding.tex) · [Lean scope](lean/FreeChainMoment.lean)
 
-The [companion paper](paper/secular-series.pdf) resolves two further corrections at degree 4,094. An [integer verifier](tools/secular_certificate.py) brackets the squared norm in an interval of width $2^{-8192}$. The same boundary equation gives the [first finite-size correction to the open Ising gap](docs/ising-gap.md), including the factor of system size in the relative error at fixed transverse field.
+The [companion paper](paper/secular-series.pdf) resolves two further corrections at degree 4,094 and proves that rounding recovers them exactly from degrees 13 and 21 onward, respectively. An [integer verifier](tools/secular_certificate.py) brackets the squared norm in an interval of width $2^{-8192}$. The same boundary equation gives the [first finite-size correction to the open Ising gap](docs/ising-gap.md), including the factor of system size in the relative error at fixed transverse field.
 
 ## Contents
 

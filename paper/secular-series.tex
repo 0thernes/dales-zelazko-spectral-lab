@@ -126,6 +126,59 @@ than $2^{66}/P^3$. Thus $|P(K-L)-A|<B/P+2^{66}/P^2<1/2$,
 and $|P^2(K-L)-AP-B|<2^{66}/P<1/2$.
 \end{proof}
 
+\section{The first degrees of exact recovery}
+\begin{theorem}
+For every integer $n\ge1$, with $A,B$ defined by Theorem~\ref{th:main},
+\begin{align*}
+ \operatorname{nint}\bigl(P(K-L)\bigr)=A
+   &\quad\Longleftrightarrow\quad n\ge13,\\
+ \operatorname{nint}\bigl(P^2(K-L)-AP\bigr)=B
+   &\quad\Longleftrightarrow\quad n\ge21 .
+\end{align*}
+\end{theorem}
+\begin{proof}
+For $n\ge64$, $5D/P<1/2$. Hence
+$P^2|E_n|\le22(5D)^4/P<1/2$. For the last inequality it suffices
+to check $44(5\cdot132)^4<2^{66}$ at $n=64$. As $n$ increases,
+the ratio of successive values of $D^4/P$ is at most
+$(134/132)^4/2<1$. Since $0<B<D^3$, we also have
+\[
+ |P(K-L)-A|\le B/P+P|E_n|<(D^3+1/2)/P<1/2 .
+\]
+The final inequality follows at $n=64$ from $2\cdot132^3+1<2^{66}$
+and persists by the same ratio bound.
+
+For $1\le n\le63$, use the two pairs of thresholds
+\[
+ T_{1,\pm}=K-\frac{A}{P}\pm\frac1{2P},\qquad
+ T_{2,\pm}=K-\frac{A}{P}-\frac{B}{P^2}\pm\frac1{2P^2}.
+\]
+Recovery at order $j$ means $T_{j,-}<L<T_{j,+}$. All thresholds are
+positive. For each threshold $T=p/q$ in lowest terms, use exact
+integer determinants of $pS^*S-qI$. Initialize $d_0=1$, $d_1=3p-q$
+and, for $1\le i\le n$, compute
+\[
+ d_{i+1}=(h_i p-q)d_i-2p^2d_{i-1},\qquad
+ h_i=\begin{cases}3&i<n,\\1&i=n.\end{cases}
+\]
+At all 252 thresholds, $d_1,\ldots,d_n>0$. The signs of $d_{n+1}$
+at the lower and upper thresholds, in that order, are as follows.
+\[
+\begin{array}{c|cc}
+ n & (T_{1,-},T_{1,+}) & (T_{2,-},T_{2,+})\\ \hline
+ 1,\ldots,12 &(+,+)&(+,+)\\
+ 13,\ldots,20 &(-,+)&(+,+)\\
+ 21,\ldots,63 &(-,+)&(-,+)
+\end{array}
+\]
+The positive leading minors give $L<T$ for a positive final sign
+and $L>T$ for a negative final sign. Thus each $(+,+)$ places $L$
+strictly below the proposed rounding interval. Each $(-,+)$ certifies
+the claimed nearest integer. A half-integer value of either scaled
+quantity would make $L$ a rational noninteger, which the algebraic
+integer argument below excludes.
+\end{proof}
+
 \section{Antecedents and two clarifications}
 The open-chain boundary equation predates this calculation. In
 Pfeuty's transverse-field Ising chain, equations (3.13)--(3.16)

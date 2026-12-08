@@ -26,7 +26,7 @@ $$
 
 Since $0<s<2\epsilon$, Taylor's formula gives $(1+s)^{2N+1}=1+O(N\epsilon)$ uniformly on this interval. Thus $s=(1-g^2)\epsilon+O_g(N\epsilon^2)$. Expand $(1+s)^N=1+Ns+O(N^2s^2)$ and multiply by $1-gz=1-g^2-g^2s$. Division by $1-g^2$ proves the stated correction. In both expansions the usual Taylor remainder is uniform on the interval because $(1+2\epsilon)^{2N+1}\to1$.
 
-For a finite check using $g=1/2$, exact leading-minor signs bracketed the coefficient $(\Delta_N/[2(1-g^2)g^N]-1)/g^{2N}$ between 11.75000008204369 and 11.75000008204370 at $N=16$. The first correction predicts 11.75. At $N=24$ the corresponding interval is (17.75000000000283, 17.75000000000284) and the prediction is 17.75. These brackets use the reversed-site leading minors of the shifted Gram matrix, with first diagonal $g^2-x$ and remaining diagonals $1+g^2-x$. All signs were evaluated after clearing positive denominators.
+For a finite check using $g=1/2$, exact leading-minor signs bracketed the coefficient $(\Delta_N/[2(1-g^2)g^N]-1)/g^{2N}$ between 11.75000008204369 and 11.75000008204370 at $N=16$. The first correction predicts 11.75. At $N=24$ the corresponding interval is (17.75000000000283, 17.75000000000284) and the prediction is 17.75. These brackets use the reversed-site leading minors of the shifted Gram matrix, with first diagonal $g^2-x$ and remaining diagonals $1+g^2-x$. All signs were evaluated after clearing positive denominators. [Exact regression cases](../tests/test_ising_gap.py)
 
 ## Comparison with the literature
 
