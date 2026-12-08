@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added the companion paper on the finite bidiagonal chain, an integer certificate of both degree-4,094 correction terms, and a derivation of the first relative correction to the open Ising gap.
+
 ## 0.3.0 · real coefficients and sharp matrix estimates · 2026-12-08
 
 - Established optimal real codimension bounds under the compact-commutator and central hypotheses, including examples with every prescribed minimum generator count.

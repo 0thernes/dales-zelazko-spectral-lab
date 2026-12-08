@@ -1,13 +1,19 @@
 #!/usr/bin/env bash
-# With no arguments, check the committed PDF. To produce release bytes, pass
-# --output followed by a destination path. Both operations build in scratch.
+# By default, compare both PDFs against clean deterministic builds.
+# --output preserves the original single-paper export interface.
 set -euo pipefail
-if [[ $# -eq 0 ]]; then
-  output=
-elif [[ $# -eq 2 && $1 == --output && -n $2 ]]; then
+mode=check
+output=
+papers=(main secular-series)
+if [[ $# -eq 2 && -n $2 ]]; then
   output=$(realpath -m -- "$2")
-else
-  echo "Usage: bash tools/check-paper.sh [--output PATH]" >&2
+  case $1 in
+    --output) mode=file; papers=(main) ;;
+    --output-dir) mode=directory; mkdir -p -- "$output" ;;
+    *) echo "Unknown option: $1" >&2; exit 2 ;;
+  esac
+elif [[ $# -ne 0 ]]; then
+  echo "Usage: bash tools/check-paper.sh [--output FILE | --output-dir DIRECTORY]" >&2
   exit 2
 fi
 if [[ $(uname -s) != Linux || $(uname -m) != x86_64 ]]; then
@@ -47,21 +53,23 @@ bundle_id=$(curl "${curl_opts[@]}" --max-filesize 64 \
 export SOURCE_DATE_EPOCH=1796688000 TZ=UTC LC_ALL=C
 mkdir "$work/source" "$work/output"
 cp -a "$root/paper/." "$work/source/"
-rm -f -- "$work/source/main.pdf"
-(
-  cd "$work/source"
+rm -f -- "$work/source/main.pdf" "$work/source/secular-series.pdf"
+cd "$work/source"
+for paper in "${papers[@]}"; do
   "$work/tectonic" --untrusted -Z deterministic-mode --bundle "$bundle" \
-    --outdir "$work/output" main.tex
-)
-actual="$work/output/main.pdf"
-sha256sum "$actual"
-if [[ -n $output ]]; then
-  cp -- "$actual" "$output"
-  printf 'Wrote canonical PDF to %s\n' "$output"
-elif ! cmp -s -- "$actual" "$root/paper/main.pdf"; then
-  echo "The committed paper/main.pdf differs from the canonical build." >&2
-  sha256sum "$root/paper/main.pdf" >&2
-  exit 1
-else
-  echo "The committed paper/main.pdf matches the rebuilt bytes."
-fi
+    --outdir "$work/output" "$paper.tex"
+  actual="$work/output/$paper.pdf"
+  sha256sum "$actual"
+  case $mode in
+    file) cp -- "$actual" "$output" ;;
+    directory) cp -- "$actual" "$output/$paper.pdf" ;;
+    check)
+      if ! cmp -s -- "$actual" "$root/paper/$paper.pdf"; then
+        echo "The committed paper/$paper.pdf differs from the canonical build." >&2
+        sha256sum "$root/paper/$paper.pdf" >&2
+        exit 1
+      fi
+      echo "The committed paper/$paper.pdf matches the rebuilt bytes."
+      ;;
+  esac
+done

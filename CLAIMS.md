@@ -32,3 +32,7 @@ The index records whose result is being discussed and which kind of evidence bea
 ## Provenance and priority
 
 The exterior tower and its radical completion originate in the submitted paper. The exact coordinate-radius result and finite-codimension theorem belong to the frozen earlier analysis. The follow-up develops additional consequences of the same construction. Publication priority and outside review of these follow-up proofs remain open.
+
+## Finite-size companion
+
+The companion derives a convergent coefficient formula, an explicit tail bound and two degree-4,094 corrections. Independent integer pivot enclosures test the two endpoints. The open-chain relative correction holds for each fixed field strictly between zero and one. These are paper proofs with finite checks. The classical boundary equation and leading gap are credited in both accounts. [Paper](paper/secular-series.pdf) · [Exact endpoints](tools/secular_certificate.py) · [Ising proof and prior art](docs/ising-gap.md)

@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
+\hypersetup{pdftitle={Two finite-size corrections for a bidiagonal resolvent},pdfauthor={0thernes research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_2}
+\title{Two finite-size corrections for a bidiagonal resolvent}
+\author{Working paper prepared for the 0thernes research project}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the forward shift on a chain of length $n+1$, we study the squared
+Euclidean operator norm of $(I-\sqrt2 J)^{-1}$. The finite-chain
+characteristic equation gives a convergent power series with explicit
+coefficients and a uniform tail bound. At degree 4094 its first two
+corrections can be recovered individually by rounding rescaled
+differences of the exact norm. The singular value and boundary equation
+are classical. The calculation here extracts the corrections to the
+inverse square and certifies their accuracy at this finite degree.
+\end{abstract}
+
+\section{The expansion}
+Write $Je_j=e_{j+1}$ for $0\le j<n$ and $Je_n=0$ on $\mathbb C^{n+1}$.
+Put $S=I-\sqrt2 J$, $L=\norm{S^{-1}}^2$, $D=2n+4$,
+$P=2^{n+2}$ and $K=P-2n$. The norm is the operator norm for the
+ordinary Euclidean inner product. In the accompanying exterior-tower
+construction, this chain models the unweighted free prefix through
+degree 4094. Here the matrix $S$ itself exists at every degree.
+\begin{theorem}\label{th:main}
+For every $n\ge4$,
+\begin{align}
+ L &= K-\frac{A}{P}-\frac{B}{P^2}+E_n,\label{eq:main}\\
+ A &=\frac{D(D-5)}2,\qquad
+ B=\frac{(D-1)(2D^2-13D+12)}3,\nonumber\\
+ |E_n|&\le\frac{11(5D)^4}{P^3(1-5D/P)}.\label{eq:bound}
+\end{align}
+In particular $2^n(K-L)/n^2\longrightarrow 1/2$.
+\end{theorem}
+The bound applies when $5D<P$, which holds first at $n=4$ and
+persists because $P$ doubles when $D$ increases by two. It is
+designed to resolve fixed corrections at long chain lengths.
+
+\section{The exact root}
+Set $m=n+1$. The matrix $S^*S-xI$ has off-diagonal entries $-\sqrt2$,
+diagonal $3-x$ on the first $m-1$ sites, and last diagonal $1-x$.
+For distinct roots $a,b$ of $z^2-(3-x)z+2=0$, the leading determinant
+of size $j<m$ is $(a^{j+1}-b^{j+1})/(a-b)$. Applying the final
+diagonal correction gives
+\[
+ \det(S^*S-xI)=\frac{(a-2)a^m-(b-2)b^m}{a-b}.
+\]
+Set $a=2(1-u)$ and $b=(1-u)^{-1}$. Then
+$x=u(1-2u)/(1-u)$. Substitution into the determinant shows that its
+vanishing is equivalent near $u=0$ to
+\begin{equation}
+ u=t\phi(u),\qquad
+ \phi(u)=\frac{1-2u}{(1-u)^{D-1}},\qquad t=P^{-1}.
+ \label{eq:root}
+\end{equation}
+We first let $t$ vary as a complex parameter. On $|u|=1/D$,
+\[
+ |\phi(u)|\le(1+2/D)(1-1/D)^{-(D-1)}
+ < (1+2/D)e <5 .
+\]
+For $|t|\le 1/(5D)$, Rouch\'e's theorem applied to $u-t\phi(u)$
+gives one root in the disk, counted with multiplicity. It is simple.
+The implicit function theorem and uniqueness therefore give a single
+analytic branch $u(t)$ there with $u(0)=0$. The strict boundary
+inequality also gives analyticity in a neighborhood of the closed
+parameter disk. For real $0<t\le1/(5D)$ this branch is real by
+conjugation and positive by \eqref{eq:root}. At the physical
+$t=P^{-1}$, we have $0<x<u<1/D<3-2\sqrt2$. On the leading
+$m-1$ sites the constant tridiagonal matrix is bounded below by
+$(3-2\sqrt2)I$, by $2|vw|\le |v|^2+|w|^2$. Principal interlacing
+permits at most one eigenvalue below this bound. Thus $x$ is
+the least eigenvalue of $S^*S$ and $L=1/x$.
+
+\section{The coefficients and their error}
+With $H(z)=(1-z)^D/(1-2z)^2$, the preceding substitutions give the
+exact identity
+\[
+  L=t^{-1}F(t),\qquad F(t)=H(u(t)),\qquad t=P^{-1}.
+\]
+For $F(t)=1+\sum_{k\ge1}c_k t^k$, the
+Lagrange--B\"urmann coefficient formula gives
+\begin{equation}
+ c_k=\frac1k[z^{k-1}]
+ \frac{\bigl(4-D+(2D-4)z\bigr)(1-2z)^{k-3}}
+ {(1-z)^{(k-1)(D-1)}}.\label{eq:coeff}
+\end{equation}
+Indeed $kc_k=[z^{k-1}]H'(z)\phi(z)^k$. At orders one, two and
+three this reads
+\begin{align*}
+ c_1&=4-D=-2n,\\
+ 2c_2&=(4-D)(D+1)+(2D-4)=-2A,\\
+ 3c_3&=(4-D)\binom{2D-1}{2}+(2D-4)(2D-2)=-3B .
+\end{align*}
+For $|t|\le1/(5D)$, the bound $|u(t)|<1/D$ implies
+\[
+ |F(t)|\le\frac{(1+1/D)^D}{(1-2/D)^2}<11 .
+\]
+Cauchy's estimate gives $|c_k|\le11(5D)^k$. Upon dividing by $t$,
+the discarded terms with $k\ge4$ have total absolute value at most
+$11(5D)^4t^3/(1-5Dt)$ for $0<t<1/(5D)$. This proves
+\eqref{eq:main}--\eqref{eq:bound}. Finally,
+$A=2n^2+3n-2$, $B=O(n^3)$ and $D=O(n)$. Substitution gives
+the limit in Theorem~\ref{th:main}.
+
+\section{Recovering integers at degree 4094}
+\begin{corollary}
+Put $n=4094$, $P=2^{4096}$ and $K=P-8188$. Write $\operatorname{nint}$
+for the nearest integer when it is unique. Then
+\begin{align*}
+ \operatorname{nint}\bigl(P(K-L)\bigr)&=33\,533\,952,\\
+ \operatorname{nint}\bigl(P^2(K-L)-33\,533\,952P\bigr)&=366\,168\,399\,868.
+\end{align*}
+\end{corollary}
+\begin{proof}
+Here $D=8192$. Substitution in the formulas gives the two quoted
+integers $A$ and $B$. Since $5D/P<1/2$ and
+$22(5D)^4<2^{66}$, the absolute error in $L$ after both terms is less
+than $2^{66}/P^3$. Thus $|P(K-L)-A|<B/P+2^{66}/P^2<1/2$,
+and $|P^2(K-L)-AP-B|<2^{66}/P<1/2$.
+\end{proof}
+
+\section{Antecedents and two clarifications}
+The open-chain boundary equation predates this calculation. In
+Pfeuty's transverse-field Ising chain, equations (3.13)--(3.16)
+give its hyperbolic root with coupling $\sqrt2$ and chain length
+$m$ in the present normalization \cite{pfeuty}. In the dimer
+chain of Delplace, Ullmo and Montambaux, take the intracell
+hopping $t'=1$, intercell hopping $t_{\rm hop}=\sqrt2$, and
+$M=m$. Their equations (21)--(23) give
+$x=3-2\sqrt2\cosh v$ and
+$\sinh((m+1)v)=\sqrt2\sinh(mv)$ for the edge-state energy squared
+and its boundary condition \cite{delplace}. Indeed
+$a=\sqrt2 e^v$, $b=\sqrt2 e^{-v}$ recover our determinant.
+Lang and B\"uchler derive a leading finite-size approximation for
+the edge-state splitting in Supplementary Sec.~V.C,
+(S47)--(S48) \cite{lang}. Our calculation uses this known finite-chain
+structure to derive the inverse-square coefficients in
+\eqref{eq:coeff} and the explicit remainder \eqref{eq:bound}.
+Priority for the asymptotic expansion itself has not been established.
+
+The rounding argument in the main working paper compares $L$ with
+specific half-integer thresholds. One can exclude all half-integer
+ties at once. The determinant recurrence shows that the characteristic
+polynomial of $S^*S$ is monic integral and has constant term
+$(-1)^m$, since $\det S=1$. Its reciprocal eigenvalues, including
+$L$, are algebraic integers. Any rational algebraic integer is integral.
+
+In the main paper's matrix-algebra sharpness argument, the
+decomposition $S_0=\bigoplus_i E_{ii}S_0$ of a module $S_0$ is a
+direct sum of underlying vector spaces. Matrix units $E_{ji}$ send
+$E_{ii}S_0$ into $E_{jj}S_0$. Individual summands need not be
+submodules for the full matrix algebra.
+
+\begin{thebibliography}{9}
+\bibitem{pfeuty}
+P. Pfeuty, The one-dimensional Ising model with a transverse field,
+\emph{Ann. Phys.} \textbf{57} (1970), 79--90.
+\href{https://doi.org/10.1016/0003-4916(70)90270-8}{doi:10.1016/0003-4916(70)90270-8}.
+\bibitem{delplace}
+P. Delplace, D. Ullmo and G. Montambaux, Zak phase and the
+existence of edge states in graphene, \emph{Phys. Rev. B}
+\textbf{84} (2011), 195452.
+\href{https://doi.org/10.1103/PhysRevB.84.195452}{doi:10.1103/PhysRevB.84.195452}.
+\bibitem{lang}
+N. Lang and H. P. B\"uchler, Topological networks for quantum
+communication between distant qubits, \emph{npj Quantum Inf.}
+\textbf{3} (2017), 47.
+\href{https://arxiv.org/pdf/1705.06901\#page=22}{arXiv:1705.06901, supplementary Sec.~V.C}.
+\end{thebibliography}
+\end{document}

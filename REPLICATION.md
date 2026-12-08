@@ -89,3 +89,7 @@ python -B task.py inventory
 ~~~
 
 For independent review, report the checked commit, toolchain versions, observed output and the exact theorem or file a discrepancy affects.
+
+## Finite-size companion
+
+Run `python -B tools/secular_certificate.py` from the checkout. At degree 4,094 the two signs must be −1 and +1 at 16,512 bits. The checker uses integer arithmetic with outward rounding. A loss of sign resolution exits with an error. The bundled regression tests also exercise a candidate interval that fails at a smaller degree. The companion is standalone LaTeX. Its released native Tectonic 0.17.0 PDF has SHA-256 `7dbec2b083194ac9ef64fae163a4054fbd4331af1cf2efeb81beabbc7970c299`. [Source](paper/secular-series.tex) · [PDF](paper/secular-series.pdf)
