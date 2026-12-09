@@ -5,4 +5,6 @@
 - [AI and contributor roles](LIMITATIONS.md)
 - [Authoring instructions](AGENTS.md)
 - [Research paper source](paper/main.tex)
+- [Finite-size recovery paper](paper/secular-series.tex)
+- [Ising crossover and spectral pairing](paper/critical-gap.tex)
 - [Full local authoring guidance](llms-full.txt)

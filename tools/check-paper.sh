@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# By default, compare both PDFs against clean deterministic builds.
+# By default, compare each standalone paper with its clean deterministic build.
 # --output preserves the original single-paper export interface.
 set -euo pipefail
 mode=check
 output=
-papers=(main secular-series)
+papers=()
 if [[ $# -eq 2 && -n $2 ]]; then
   output=$(realpath -m -- "$2")
   case $1 in
@@ -22,6 +22,23 @@ if [[ $(uname -s) != Linux || $(uname -m) != x86_64 ]]; then
 fi
 
 root=$(cd "$(dirname "$0")/.." && pwd)
+if [[ $mode != file ]]; then
+  # Included TeX sections have no document class. Each standalone source has
+  # exactly one same-name published PDF, and every published PDF has a source.
+  for source in "$root"/paper/*.tex; do
+    if grep -Eq '^[[:space:]]*\\documentclass[[:space:]]*(\[|\{)' "$source"; then
+      paper=${source##*/}
+      papers+=("${paper%.tex}")
+      [[ -f ${source%.tex}.pdf ]] || { echo "Missing PDF for $source" >&2; exit 1; }
+    fi
+  done
+  [[ ${#papers[@]} -gt 0 ]] || { echo "No standalone papers" >&2; exit 1; }
+  for pdf in "$root"/paper/*.pdf; do
+    stem=${pdf%.pdf}
+    [[ -f $stem.tex ]] && grep -Eq '^[[:space:]]*\\documentclass[[:space:]]*(\[|\{)' "$stem.tex" ||
+      { echo "Missing standalone source for $pdf" >&2; exit 1; }
+  done
+fi
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 release=https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0
@@ -53,7 +70,7 @@ bundle_id=$(curl "${curl_opts[@]}" --max-filesize 64 \
 export SOURCE_DATE_EPOCH=1796688000 TZ=UTC LC_ALL=C
 mkdir "$work/source" "$work/output"
 cp -a "$root/paper/." "$work/source/"
-rm -f -- "$work/source/main.pdf" "$work/source/secular-series.pdf"
+rm -f -- "$work/source/"*.pdf
 cd "$work/source"
 for paper in "${papers[@]}"; do
   "$work/tectonic" --untrusted -Z deterministic-mode --bundle "$bundle" \

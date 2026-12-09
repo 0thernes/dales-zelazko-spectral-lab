@@ -10,13 +10,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Build both papers from source
+      - name: Build all standalone papers from source
         run: bash tools/check-paper.sh --output-dir "$RUNNER_TEMP/papers"
       - name: Compare the committed PDFs with their rebuilds
         id: compare
         run: |
-          cmp "$RUNNER_TEMP/papers/main.pdf" paper/main.pdf
-          cmp "$RUNNER_TEMP/papers/secular-series.pdf" paper/secular-series.pdf
+          for paper in paper/*.pdf; do
+            cmp "$RUNNER_TEMP/papers/${paper##*/}" "$paper"
+          done
       - name: Retain canonical PDFs when the comparison fails
         if: failure() && steps.compare.outcome == 'failure'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

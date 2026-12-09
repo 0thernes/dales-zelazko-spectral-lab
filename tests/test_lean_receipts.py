@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RECEIPTS = {
     "FiniteCodimension.lean": "finite-codimension-lean.log",
     "TwoSidedTransfer.lean": "two-sided-lean.log",
+    "RecoveryCutoffs.lean": "recovery-cutoffs-lean.log",
     "FreeChainMoment.lean": "free-chain-lean.log",
 }
 UTC_SECOND = r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z"

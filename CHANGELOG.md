@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.5.0 · finite-size ordering at the open-chain crossover · 2026-12-08
+
+- Proved all-size monotonicity of the normalized gap at fixed scaled field. Obtained its common tangent, exact finite-size curvature and compact-uniform deficit through the threshold.
+- At the threshold, constructed a raising operator that pairs all spin energies and factors the scaled characteristic polynomial as $Q(t)Q(t-2)$ over the integers.
+- Added a rational gap oracle and a Rust calculation of the first two energies in the full spin space. Cross-checks cover six chain sizes.
+- Kernel-checked the four determinant signs at each of the 63 finite degrees in the earlier recovery theorem with stock Lean and replayed the axiom-free declaration.
+- Qualified the uniform exterior resolvent bound by its size and spectral-parameter quantifiers. Added three indexed whole-package reviews of v0.4.0.
+
 ## 0.4.0 · finite-size corrections and exact recovery degrees · 2026-12-08
 
 - Proved that the two scaled rounding identities first hold at degrees 13 and 21 and hold at every subsequent degree. Verified all 252 small-degree endpoint signs and the large-degree tail.

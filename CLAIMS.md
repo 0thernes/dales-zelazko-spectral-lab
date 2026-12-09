@@ -36,3 +36,11 @@ The exterior tower and its radical completion originate in the submitted paper. 
 ## Finite-size companion
 
 The companion derives a convergent coefficient formula, an explicit tail bound and two degree-4,094 corrections. Independent integer pivot enclosures test the two endpoints. The open-chain relative correction holds for each fixed field strictly between zero and one. These are paper proofs with finite checks. The classical boundary equation and leading gap are credited in both accounts. [Paper](paper/secular-series.pdf) · [Exact endpoints](tools/secular_certificate.py) · [Ising proof and prior art](docs/ising-gap.md)
+
+## Ordering through the finite-chain threshold
+
+At fixed real $a=(2N+1)(1-g)/(1+g)$, compare all chain sizes $N$ for which $2N+1>|a|$. The normalized physical gap $(2N+1)\Delta_N/[2(1+g)]$ increases strictly to the continuum value except at $a=1$, where it is one for every size. All sizes share the same tangent at that point. The curvature depends on size, and the normalized deficit admits an expansion uniform on each fixed compact interval of $a$. The sign of the size derivative, selection of the lowest eigenvalue, and the normalization in which the field changes with size are essential hypotheses. The paper credits the classical secular equation, the half-site shift and the continuum crossover. [Proof and prior art](paper/critical-gap.pdf) · [Exact Gram checks](tools/critical_gap.py) · [Independent spin-space calculation](native/spin-gap/src/main.rs)
+
+At the field $g=N/(N+1)$ the full $2^N$-dimensional spin spectrum splits into two equal halves separated by $2/(N+1)$, counting multiplicities. This follows from the explicit linear singular mode and its Majorana raising operator. The characteristic polynomial of the integer matrix $(N+1)H$ is $Q(t)Q(t-2)$ for a monic integer polynomial $Q$. Identifying the first excitation also requires selecting the least singular mode. [Appendix](paper/critical-gap.tex) · [Full-spin polynomial check](native/spin-gap/src/main.rs) · [Exact operator checks](native/threshold_pairing.c)
+
+The Lean declaration for the earlier rounding theorem checks the scaled leading and final minors at its 252 finite endpoints. The paper supplies the matrix interpretation and the tail for degrees 64 and higher. [Declaration](lean/RecoveryCutoffs.lean) · [Replay](records/recovery-cutoffs-lean.log)

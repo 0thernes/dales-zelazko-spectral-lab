@@ -26,7 +26,35 @@ jobs:
       - name: Compare address- and UB-checked C++ group enumeration to the formula
         if: runner.os == 'Linux'
         run: python tools/compare_languages.py --sanitize
+      - name: Compare the full spin Hamiltonian with the exact Gram matrix
+        if: runner.os == 'Linux'
+        run: |
+          cargo test --locked --release --manifest-path native/spin-gap/Cargo.toml
+          cargo build --locked --release --manifest-path native/spin-gap/Cargo.toml
+          python tools/compare_spin_gap.py native/spin-gap/target/release/spin-gap
+      - name: Check the integer raising operator on all supported spin spaces
+        if: runner.os == 'Linux'
+        run: |
+          cc -std=c17 -O2 -Wall -Wextra -Wpedantic -Werror -fsanitize=undefined -fno-sanitize-recover=all native/threshold_pairing.c -o "$RUNNER_TEMP/threshold_pairing"
+          for n in {1..12}; do "$RUNNER_TEMP/threshold_pairing" "$n"; done
+          if "$RUNNER_TEMP/threshold_pairing" 8 --flip-v1; then exit 1; fi
       - name: Verify the release inventory against this checkout
         run: |
           python task.py inventory
           git diff --exit-code -- records/file-index.tsv
+  recovery-kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Replay the 252 finite recovery signs in the pinned Lean kernel
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --silent --show-error --retry 3 \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check --status
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          python3 tools/replay_cutoffs.py --lean "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"

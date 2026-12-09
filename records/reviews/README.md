@@ -1,6 +1,6 @@
 # Cycle 1 review index
 
-Each numbered report below records an in-team inspection of the entire pinned repository with a different technical question and falsification attempt. The first three reviews examined de2f5f0. The next three examined 70bfb7d after its 21 additions to the tracked file set. Reviews 0007–0009 examined the public v0.2.0 tag at 8971c3c. Reviews 0010–0012 examined the 112 tracked files at public v0.3.0 (e214114), with additional checks on the companion draft. The targeted follow-up work and the number of mathematical test cases carry separate counts.
+Each numbered report below records an in-team inspection of the entire pinned repository with a different technical question and falsification attempt. The first three reviews examined de2f5f0. The next three examined 70bfb7d after its 21 additions to the tracked file set. Reviews 0007–0009 examined the public v0.2.0 tag at 8971c3c. Reviews 0010–0012 examined the 112 tracked files at public v0.3.0 (e214114), with additional checks on the companion draft. Reviews 0013–0015 examined all 123 files at v0.4.0 (e676aea). The targeted follow-up work and the number of mathematical test cases carry separate counts.
 
 | Review | Baseline | Material and outcome |
 | --- | --- | --- |
@@ -16,6 +16,9 @@ Each numbered report below records an in-team inspection of the entire pinned re
 | [0010 · Source and artifact correspondence](c1-0010.md) | e214114 | Audited the 112-file tree, extracted both PDFs and tested stale-document and stale-Lean-receipt mutations. |
 | [0011 · Independent scalar boundary equation](c1-0011.md) | e214114 | Reviewed the pinned package and challenged the two correction terms through a scalar root enclosure and four deliberately wrong intervals. |
 | [0012 · Attribution and the open Ising gap](c1-0012.md) | e214114 | Checked the provenance chain, classical edge equation, fixed-field remainder and four independent rational-field determinant brackets. |
+| [0013 · Uniformity and changing parameters](c1-0013.md) | e676aea | Read all 123 paths and 33 PDF pages. Constructed moving spectral points and moving fields that falsify stronger uniformity claims. |
+| [0014 · Signed eigenvalue comparisons](c1-0014.md) | e676aea | Audited the finite verifiers and discriminated the least Gram eigenvalue from higher roots, including threshold and normalization mutations. |
+| [0015 · Finite-chain antecedents and crossover](c1-0015.md) | e676aea | Traced the smooth crossover and field coordinate to prior work. Derived the exact moving-threshold gap and compared it with the fixed-field expansion. |
 
 ## Disposition
 
@@ -27,4 +30,4 @@ The third group led to a Hermitian norm regression, explicit decimal-context set
 
 The fourth group exposed missing bindings between derived artifacts and their sources. CI now rebuilds both papers and checks all three historical Lean source digests. A second arithmetic route to the degree-4,094 interval uses the scalar boundary equation. [Root checker](../../tools/secular_root_check.py) · [Receipt checks](../../tests/test_lean_receipts.py)
 
-One [scoped mathematical review](sharpness.md) separately challenged the sharp bounds and examples. Additional kernel replays, finite cases and file hashes supply their own evidence. Twelve indexed whole-package passes have been recorded in cycle 1 (target 1,000). Cycles 2 and 3 have yet to begin. The paper remains open to independent specialist review.
+One [scoped mathematical review](sharpness.md) separately challenged the sharp bounds and examples. Additional kernel replays, finite cases and file hashes supply their own evidence. Fifteen indexed whole-package passes have been recorded in cycle 1 (target 1,000). Cycles 2 and 3 have yet to begin. The paper remains open to independent specialist review.

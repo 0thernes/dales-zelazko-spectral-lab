@@ -93,3 +93,38 @@ For independent review, report the checked commit, toolchain versions, observed 
 ## Finite-size companion
 
 Run `python -B tools/secular_certificate.py` from the checkout. At degree 4,094 the two signs must be −1 and +1 at 16,512 bits. The checker uses integer arithmetic with outward rounding. A loss of sign resolution exits with an error. The bundled regression tests also exercise a candidate interval that fails at a smaller degree. The standalone scalar verifier `python -B tools/secular_root_check.py` checks the same endpoints through the boundary equation and rejects four deliberately shifted or rescaled intervals. The companion is standalone LaTeX. The deterministic Tectonic 0.17.0 build uses the same bundle and epoch as the main paper. Its PDF has SHA-256 `4e80a964938a1d0dff8294252d1ab18c97ba1fd6161f2b7449217e50fcaaace7`. [Source](paper/secular-series.tex) · [PDF](paper/secular-series.pdf)
+
+## Open Ising crossover
+
+The Python oracle compares a rational candidate gap with the lowest eigenvalue using exact integer principal minors. The argument after the site count is the scaled field $a$, and the returned bounds are for $Y_N=(2N+1)\Delta_N/[2(1+g)]$. The negative-field example uses the argument delimiter because the negative argument is written as a fraction.
+
+~~~sh
+python -B tools/critical_gap.py 24 5/4 --places 12
+python -B tools/critical_gap.py --places 12 -- 24 -1/2
+~~~
+
+The Rust verifier takes the physical transverse field $g=p/q$. It builds the full $2^N$ spin Hamiltonian, recovers its characteristic polynomial over the integers, and encloses the first two energies with multiplicities. The default run demonstrates three fields. The explicit example checks the threshold at six sites in a 64-dimensional spin space, where the physical gap is exactly $2/7$. Rust supports one through six sites. The normalized Python oracle uses the bidiagonal reduction and also handles larger sizes. [Source and limits](native/spin-gap/src/main.rs)
+
+~~~sh
+cargo test --locked --release --manifest-path native/spin-gap/Cargo.toml
+cargo build --locked --release --manifest-path native/spin-gap/Cargo.toml
+cargo run --locked --release --manifest-path native/spin-gap/Cargo.toml -- 6 6 7 32
+python -B tools/compare_spin_gap.py native/spin-gap/target/release/spin-gap
+~~~
+
+On Windows, use the executable name ending in .exe. The comparison requires both full-spin bounds to have the correct signs when independently tested against the Gram matrix, with a separate equality branch for exact roots.
+
+The standalone C17 checker applies the integer spin Hamiltonian and the explicit threshold raising operator to every basis state at a chosen length through 12. It checks the commutator, the square of the raising operator, and the anticommutator with its transpose. A wrong sign in the first raising coefficient can be injected with the final argument `--flip-v1`; this must produce a nonzero residual and a failure exit.
+
+~~~sh
+cc -std=c17 -O2 -Wall -Wextra -Wpedantic -Werror native/threshold_pairing.c -o threshold_pairing
+./threshold_pairing 12
+~~~
+
+The optional Matplotlib figure uses rational brackets at 603 finite-chain points. Its right panel divides out the common quadratic zero at $a=1$ and plots the analytic limiting values there. Generate it with `python -B tools/plot_critical_gap.py`. [Figure](docs/critical-gap.png) · [Paper](paper/critical-gap.pdf)
+
+## Kernel replay of the finite recovery cutoffs
+
+Stock Lean 4.33.1 suffices for this declaration. Run `python -B tools/replay_cutoffs.py` with Lean or its elan proxy on PATH, or pass `--lean` with the compiler path. The program verifies the revision, elaborates the exact 252-endpoint proposition, checks its axiom report and invokes the matching standalone kernel checker. Changing the lower endpoint sign cutoff from 13 to 14, or from 21 to 20, made kernel reduction reject the corresponding altered statement in local negative controls. The hosted Linux job verifies the downloaded toolchain archive against its published SHA-256. [Source](lean/RecoveryCutoffs.lean) · [Windows replay](records/recovery-cutoffs-lean.log)
+
+The three standalone papers can be rebuilt with `bash tools/check-paper.sh`. The script checks each published PDF against its typeset source, including the crossover paper. The tagged releases provide downloadable PDF assets.

@@ -1,0 +1,319 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
+\hypersetup{pdftitle={Monotone finite-size crossover of the open Ising gap},pdfauthor={0thernes research project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\smin}{\sigma_{\min}}
+\title{Monotone finite-size crossover of the open Ising gap}
+\author{Working paper prepared for the 0thernes research project}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The smallest singular value of a finite bidiagonal matrix gives the
+open-chain Ising excitation gap. We use a field coordinate that fixes
+the change from a real to an imaginary wave number at the same point
+for every chain length. At each fixed coordinate the normalized gap
+increases strictly to its known scaling limit, except at the threshold,
+where all sizes agree. We compute the finite-size curvature at that
+point, the leading positive deficit uniformly on compact field intervals,
+and the next correction. A single signed squared wave number covers
+both spectral branches.
+\end{abstract}
+
+\section{A finite-size order at a fixed field coordinate}
+Let $J_Ne_j=e_{j+1}$ for $1\le j<N$ and $J_Ne_N=0$ on
+$\mathbb C^N$. For an open transverse-field Ising chain at zero
+longitudinal field, use the normalization
+$\Delta_N(g)=2\smin(gI-J_N)$ with $g>0$. Define
+\[
+ M=2N+1,\qquad s=M^{-2},\qquad a=M\frac{1-g}{1+g},\qquad
+ Y_N(a)=\frac{M}{1+g}\smin(gI-J_N).
+\]
+Holding $a$ fixed thus sets $g=(M-a)/(M+a)$ at each admissible
+size $M>|a|$. The finite-chain threshold $g=N/(N+1)$ is exactly $a=1$.
+
+For $z\in(-\pi^2,\infty)$ put
+\[
+ H(z)=\sqrt z\coth\sqrt z,\qquad F(z)=\frac{\sqrt z}{\sinh\sqrt z}.
+\]
+At zero both values are 1. For $z=-x^2$ with $0<x<\pi$, the same
+formulas mean $x\cot x$ and $x/\sin x$. These are real analytic on
+the entire interval. The expansion of the logarithmic derivative of the
+sine product gives
+\[
+ H(z)=1+2\sum_{j=1}^\infty\frac{z}{z+\pi^2j^2}.
+\]
+Termwise differentiation on compact subintervals gives $H'>0$ and
+$H''<0$. The endpoint limits are $-\infty$ and $+\infty$, so write
+$z=H^{-1}(a)$ and $Y_\infty(a)=F(z)$ for every real $a$.
+
+\begin{theorem}\label{th:order}
+At every fixed real $a\ne1$ the sequence $Y_N(a)$ increases strictly
+over all admissible integers $N\ge1$ and satisfies
+$Y_N(a)<Y_\infty(a)$, with limit $Y_\infty(a)$.
+At $a=1$, $Y_N(1)=Y_\infty(1)=1$ for every $N$.
+\end{theorem}
+The limit is the continuum crossover function in the mass coordinate
+with its sign reversed \cite{oshikawa}. The theorem concerns the
+ordering of the finite lattice values at the stated normalization.
+
+\section{One branch and the derivative in size}
+\begin{lemma}\label{lem:mode}
+For $0\le s\le1/9$ and $|a|<1/\sqrt s$ (all real $a$ when $s=0$),
+there is a unique $u\in(-\pi^2,\infty)$ with
+\[
+ a=\frac{H(u)}{H(su)}.
+\]
+Put $v=su$ and $Y(s,a)=F(u)/F(v)$. This gives $Y_N(a)$ at
+$s=(2N+1)^{-2}$, and $Y(0,a)=Y_\infty(a)$.
+\end{lemma}
+\begin{proof}
+Here $H(v)>0$ because $v>-\pi^2/9$. We claim that
+$D=H(v)H'(u)-sH(u)H'(v)>0$. This is immediate at $s=0$ or
+$H(u)\le0$. At $u=0$ it follows from $H'(0)=1/3$.
+For $H(u)>0$, $u\ne0$, use
+\[
+ 2u\frac{d}{du}\log\frac{H(u)}{H(su)}
+   =B(v)-B(u),\qquad B(w)=\frac{2\sqrt w}{\sinh(2\sqrt w)}.
+\]
+For $u>0$, $x/\sinh x$ decreases on $(0,\infty)$, giving $B(v)>B(u)$.
+For $-\pi^2/4<u<0$, $x/\sin x$ increases on $(0,\pi)$, giving
+$B(v)<B(u)$. Both signs yield the claim. The ratio $H(u)/H(su)$
+increases from $-\infty$ to $1/\sqrt s$ for $s>0$, and to infinity
+for $s=0$. This proves existence and uniqueness.
+
+At a physical size, let $x=\sqrt u$, taking $x=i\sqrt{-u}$ for
+$u<0$, and $k=2x/M$. For $u\ne0$ the defining relation gives
+\[
+ g=\frac{\sinh(Nk)}{\sinh((N+1)k)}.
+\]
+This identity also holds at $u=0$ by taking the limit. The vector
+with entries $\sinh(jk)/k$, $1\le j\le N$, has $j$ as its limiting
+entry at $k=0$. Its entries are strictly positive: in the
+trigonometric case $2j\sqrt{-u}/M<\pi$. The interior recurrence of
+$(gI-J_N)^*(gI-J_N)$ gives the eigenvalue $1+g^2-2g\cosh k$,
+and $g\sinh((N+1)k)=\sinh(Nk)$ is the last-row condition.
+Subtracting the Gram matrix from $(1+g^2)I$ gives a nonnegative
+irreducible tridiagonal matrix for $N\ge2$, so positivity identifies
+the least Gram eigenvalue. The one-site case is immediate.
+The boundary identity factors its positive square root as
+$\sinh k/\sinh((N+1)k)$. Since
+$1+g=2\sinh x\cosh(x/M)/\sinh((N+1)k)$, this gives
+$Y_N=M\sinh(x/M)/\sinh x=F(u)/F(v)$, including the removable limits.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:order}]
+Differentiate at fixed $a$. From $H(u)=aH(v)$,
+$u_s=uH(u)H'(v)/D$ and $v_s=uH(v)H'(u)/D$.
+Substitution in $\partial_s\log(F(u)/F(v))$ and the identities
+\[
+ 2wF'(w)/F(w)=1-H(w),\qquad 2wH'(w)=w+H(w)-H(w)^2
+\]
+give
+\begin{equation}
+ 2D\,\partial_s\log Y=u\,[H'(u)-H'(v)] .\label{eq:sign}
+\end{equation}
+Every apparent singularity at $w=0$ is removable. Since $H'$ decreases
+strictly and $v=su$ with $s<1$, the right-hand side is negative for
+$u\ne0$. The exceptional root $u=0$ occurs exactly at $a=1$,
+where $Y=1$. The admissible interval in $s$ connects each physical
+size to zero. Decreasing $s$ therefore increases the gap and proves
+the strict inequality and limit. At the critical field $g=1$,
+$a=0$ gives the useful check $Y_N(0)=M\sin(\pi/(2M))$.
+The finite critical sine is given in the free-boundary spectrum of
+Izmailian and Hu \cite[eq.~(35)]{izmailian}.
+\end{proof}
+
+\begin{corollary}
+Every physical curve satisfies $Y_N(a)\ge(3-a)/2$. For $N>1$,
+equality occurs exactly at $a=1$.
+\end{corollary}
+\begin{proof}
+For $|a|<3$ the one-site value is exactly $Y_1(a)=(3-a)/2$,
+so Theorem~\ref{th:order} applies. For $a\ge3$ the gap is positive.
+For $a\le-3$, one has $g>1$ and $\smin(gI-J_N)>g-1$.
+Indeed equality in the reverse triangle inequality for a minimizing
+unit vector would require $J_Nv=v$, impossible for a nilpotent shift.
+Hence $Y_N(a)>-a\ge(3-a)/2$ in this last range.
+\end{proof}
+
+\section{Threshold curvature and uniform corrections}
+\begin{theorem}\label{th:def}
+For each compact interval $K\subset\mathbb R$, uniformly in $a\in K$
+as $s\downarrow0$,
+\[
+ Y_\infty(a)-Y(s,a)
+ =s(a-1)^2\bigl(C(a)+O_K(s)\bigr).
+\]
+With $z=H^{-1}(a)$ the coefficient is
+\[
+ C(a)=\frac{F(z)z(1/H'(z)-3)}{6(a-1)^2},\qquad C(1)=\frac35.
+\]
+It is continuous and strictly positive on $\mathbb R$.
+For each $0\le s\le1/9$, the expansion at $a=1$ is
+\begin{equation}
+ Y(s,a)=1-\frac{a-1}{2}
+       +\frac{3(1-9s)}{40(1-s)}(a-1)^2+O((a-1)^3).
+ \label{eq:curve}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The analytic implicit function theorem applies since $D>0$. A finite
+cover of $K$ gives an analytic neighborhood of its points with
+uniformly bounded derivatives through each fixed order for small $s$.
+At $s=0$, \eqref{eq:sign} gives
+$-Y_s(0,a)=F(z)z(1/H'(z)-3)/6$. Its sign off $a=1$ follows from
+$H'(0)=1/3$ and strict concavity of $H$.
+For the threshold itself expand
+$H(u)=1+u/3-u^2/45+O(u^3)$ and
+$F(u)=1-u/6+7u^2/360+O(u^3)$. In $a=H(u)/H(su)$ and
+$Y=F(u)/F(su)$ the linear coefficients in $u$ are $(1-s)/3$
+and $-(1-s)/6$. Their quadratic coefficients are
+$-(1-s)(1+6s)/45$ and $(1-s)(7-3s)/360$, respectively.
+Eliminating $u$ gives \eqref{eq:curve}. In particular $Y(s,1)$
+and $Y_a(s,1)$ are independent of $s$. Hence the analytic difference
+$Y(0,a)-Y(s,a)$ contains the factors $s$ and $(a-1)^2$ jointly near
+the threshold. The quadratic coefficient of the difference is
+$3s/(5(1-s))$, which gives $C(1)=3/5$. Taylor's theorem on compact
+sets gives the claimed uniform remainder, including at the threshold.
+\end{proof}
+
+The same implicit equation gives the next correction without
+separating real and imaginary wave numbers. All unmarked functions
+and derivatives below are evaluated at $z=H^{-1}(a)$. Define
+\[
+ d=\frac{az}{3H'},\qquad
+ e=\frac{a(d/3-z^2/45)-H''d^2/2}{H'} .
+\]
+Expanding $H(u)=aH(su)$ gives $u=z+sd+s^2e+O_K(s^3)$.
+Using $1/F(v)=1+v/6+v^2/120+O(v^3)$ in the gap formula now gives
+\begin{align*}
+ Y(s,a)&=F+s(F'd+Fz/6)\\
+ &\quad+s^2\left(F'e+\tfrac12 F''d^2+F'dz/6
+                 +F(d/6+z^2/120)\right)+O_K(s^3).
+\end{align*}
+Thus the normalized gap has a compact-uniform expansion in even
+powers of $M^{-1}$. At $a=0$ its first two correction coefficients
+are $-\pi^3/48$ and $\pi^5/3840$, as the exact sine formula confirms.
+
+\section{Relation to earlier work}
+Pfeuty's open-chain secular equation and its imaginary root give the
+finite spectral input \cite[eqs.~(3.13)--(3.16)]{pfeuty}.
+The finite ratio used to define our field coordinate also has an
+antecedent. On the trigonometric branch write $w=\sqrt{-u}/M$.
+Then $\tan(Mw)/\tan w=M/a=(1+g)/(1-g)$ wherever these ratios
+are finite. Leumer, Marganska, Muralidharan and Grifoni obtain the
+same tangent-ratio quantization rule for the dimerized finite Kitaev
+chain: their site count is $2N$, their $kd$ is $w$, and their signed
+coupling ratio is $M/a$ \cite[eqs.~(36)--(37) and (B28)]{leumer}.
+The analytic form $H(u)=aH(su)$ also covers the limiting cases.
+Campostrini, Pelissetto and Vicari treat finite-size gap corrections
+in the open Ising chain. They derive the effective length $N+1/2$,
+an even-power symmetry in their scaling equation, and the leading
+crossover with a second-order correction in the scaled gap
+\cite[Sec.~III, eqs.~(97)--(111)]{cpv}.
+Oshikawa's continuum calculation gives the real-to-imaginary root
+transition and the limiting normalized gap
+\cite[Sec.~II, eqs.~(41)--(50)]{oshikawa}.
+The results here compare all admissible finite sizes in the exact
+coordinate $a$, determine their common tangent and curvature at the
+threshold, and give explicit compact-uniform corrections. These
+comparisons concern this normalization and a field that varies with
+size. The fixed-field ordered-chain asymptotic concerns a different
+limit. Priority among other possible treatments remains open.
+
+\appendix
+\section{A threshold mode and the full spin characteristic polynomial}
+Let $X_j,Y_j,Z_j$ denote the Pauli matrices on site $j$ of
+$(\mathbb C^2)^{\otimes N}$. Use the spin Hamiltonian
+\[
+ \mathcal H=-g\sum_{j=1}^N Z_j-\sum_{j=1}^{N-1}X_jX_{j+1}.
+\]
+Free-fermion diagonalization gives an occupation mode for each singular
+value of $T=gI-J_N$ \cite[Sec.~II]{pfeuty}. At the threshold the lowest
+mode has linear coefficients, and its shift has an arithmetic consequence.
+
+\begin{theorem}
+At $g=N/(N+1)$, the characteristic polynomial of $(N+1)\mathcal H$
+has the form $Q(t)Q(t-2)$, where $Q\in\mathbb Z[t]$ is monic of degree
+$2^{N-1}$. The two factors represent reducing subspaces of equal
+dimension whose energy levels pair with multiplicity at separation
+$2/(N+1)$ in the original spin Hamiltonian.
+\end{theorem}
+\begin{proof}
+Set $v_j=j$, $u_j=N+1-j$ and $\sigma=1/(N+1)$. Direct substitution
+gives $Tv=\sigma u$ and $T^{\mathsf T}u=\sigma v$ with
+$\|u\|=\|v\|$. These equations give the least singular value by the
+positive-vector argument in Lemma~\ref{lem:mode}. For $N\ge2$ this
+is the unique positive field for which $v_j=j$ is a right singular
+vector. In fact the first $N-1$ rows of $T^{\mathsf T}T v$ give
+the squared singular value $(1-g)^2$, while the last row requires
+$Ng^2-(N-1)g=N(1-g)^2$, or $(N+1)g=N$.
+
+Write $A_j=(\prod_{k<j}Z_k)X_j$ and $B_j=(\prod_{k<j}Z_k)Y_j$.
+These $2N$ self-adjoint matrices square to $I$ and anticommute
+pairwise. Since $iA_jB_j=-Z_j$ and $-iA_{j+1}B_j=-X_jX_{j+1}$,
+we have $\mathcal H=i\sum_{j,k}T_{jk}A_jB_k$. Put
+\[
+ A=\sum_j u_j A_j/\|u\|,\qquad B=\sum_j v_j B_j/\|v\|,
+ \qquad R=(A-iB)/2 .
+\]
+The singular-vector equations yield $[\mathcal H,A]=-2i\sigma B$
+and $[\mathcal H,B]=2i\sigma A$. Therefore
+\[
+ R^2=0,\qquad R^*R+RR^*=I,\qquad [\mathcal H,R]=2\sigma R .
+\]
+The complementary projections $R^*R$ and $RR^*$ commute with
+$\mathcal H$. The map $R$ is unitary from the range of the first
+onto the range of the second, adding $2\sigma$ to each energy.
+In the scaling $(N+1)\mathcal H$ this shift is 2. Its characteristic
+polynomial is therefore $Q(t)Q(t-2)$ with $Q$ the monic characteristic
+polynomial on the first subspace.
+
+The scaled spin matrix has integer entries in the spin basis.
+Write $Q(t)=t^d+c_1t^{d-1}+\cdots+c_d$, $d=2^{N-1}$.
+For $1\le j\le d$, the coefficient of $t^{2d-j}$ in the product
+is $2c_j$ plus an integer polynomial in $c_1,\ldots,c_{j-1}$.
+Induction gives $c_j\in\mathbb Q$. The roots of $Q$ are eigenvalues
+of an integer matrix, hence algebraic integers. Their elementary
+symmetric functions $c_j$ up to sign are consequently rational
+algebraic integers and belong to $\mathbb Z$.
+\end{proof}
+
+Pairing specifies a partner above the lowest level. To identify the
+first excitation among all levels, take a real singular value
+decomposition of $T$. The corresponding orthogonal changes of Majorana
+generators give $\mathcal H=\sum_k \sigma_k iA'_k B'_k$ as a sum of
+commuting self-adjoint involutions weighted by positive $\sigma_k$.
+Each $A'_k$ flips precisely its own involution sign, so every joint sign
+pattern occurs. Thus the first excitation costs $2\min_k\sigma_k$,
+which here equals $2/(N+1)$. At $N=1$ the scaled characteristic
+polynomial is $(t+1)(t-1)$, fixing the translation convention.
+The accompanying exact spin-basis checker tests the factorization
+and the ordering independently for small chains.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{pfeuty} P. Pfeuty, The one-dimensional Ising model with a
+transverse field, \emph{Ann. Phys.} \textbf{57} (1970), 79--90.
+\href{https://doi.org/10.1016/0003-4916(70)90270-8}{Publisher}.
+\bibitem{cpv} M. Campostrini, A. Pelissetto and E. Vicari, Finite-size
+scaling at quantum transitions, \emph{Phys. Rev. B} \textbf{89}
+(2014), 094516.
+\href{https://doi.org/10.1103/PhysRevB.89.094516}{Publisher}.
+\bibitem{oshikawa} M. Oshikawa, Universal finite-size gap scaling of the
+quantum Ising chain (2019), \href{https://arxiv.org/abs/1910.06353}{arXiv:1910.06353}.
+\bibitem{leumer} N. Leumer, M. Marganska, B. Muralidharan and M. Grifoni,
+Exact eigenvectors and eigenvalues of the finite Kitaev chain and its
+topological properties, \emph{J. Phys.: Condens. Matter} \textbf{32}
+(2020), 445502. \href{https://doi.org/10.1088/1361-648X/ab8bf9}{Publisher}.
+\bibitem{izmailian} N. Sh. Izmailian and C.-K. Hu, Boundary conditions and
+amplitude ratios for finite-size corrections of a one-dimensional quantum
+spin model, \emph{Nucl. Phys. B} \textbf{808} (2009), 613--624.
+\href{https://doi.org/10.1016/j.nuclphysb.2008.09.009}{Publisher}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,75 @@
+"""Elaborate and kernel-replay the finite recovery table with stock Lean 4."""
+
+import argparse
+import hashlib
+import os
+import shutil
+import subprocess
+import tempfile
+from datetime import UTC, datetime
+from pathlib import Path
+
+SOURCE = Path(__file__).resolve().parents[1] / "lean" / "RecoveryCutoffs.lean"
+REVISION = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+THEOREM = "ExteriorTower.RecoveryCutoffs.initial_recovery_signs"
+
+
+def timestamp():
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lean", default="lean", help="Lean executable or elan proxy")
+    args = parser.parse_args()
+    env = dict(
+        os.environ, ELAN_TOOLCHAIN="leanprover/lean4:v4.33.1", LEAN_NUM_THREADS="1"
+    )
+    lean = shutil.which(args.lean)
+    if lean is None:
+        parser.error(f"cannot find the Lean executable {args.lean!r}")
+    with tempfile.TemporaryDirectory(prefix="recovery-cutoffs-") as directory:
+        work = Path(directory).resolve()
+        env["LEAN_PATH"] = str(work)
+
+        def run(*command):
+            result = subprocess.run(
+                command,
+                cwd=work,
+                env=env,
+                check=False,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                encoding="utf-8",
+            )
+            if result.returncode:
+                raise RuntimeError(f"{Path(command[0]).name} failed:\n{result.stdout}")
+            return result.stdout.strip()
+
+        revision = run(lean, "--githash")
+        if revision != REVISION:
+            parser.error(f"expected Lean revision {REVISION}, got {revision}")
+        prefix = Path(run(lean, "--print-prefix"))
+        checker = (
+            prefix / "bin" / ("leanchecker.exe" if os.name == "nt" else "leanchecker")
+        )
+        copy = work / SOURCE.name
+        shutil.copyfile(SOURCE, copy)
+        print("start", timestamp(), flush=True)
+        print(run(lean, "--version"))
+        print(revision)
+        print(f"{hashlib.sha256(copy.read_bytes()).hexdigest()}  {copy.name}")
+        output = run(lean, "-j1", "-R", ".", "-o", "RecoveryCutoffs.olean", copy.name)
+        if output != f"'{THEOREM}' does not depend on any axioms":
+            raise RuntimeError(f"unexpected axiom report:\n{output}")
+        print(output, flush=True)
+        replay = run(str(checker), "-v", "RecoveryCutoffs")
+        if replay != "replaying RecoveryCutoffs":
+            raise RuntimeError(f"unexpected kernel replay output:\n{replay}")
+        print(replay)
+        print("kernel replay finished", timestamp())
+
+
+if __name__ == "__main__":
+    main()

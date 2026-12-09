@@ -8,7 +8,7 @@ $$
 +O_g(N^2g^{4N}).
 $$
 
-In particular, the relative error divided by $Ng^{2N}$ tends to $1-g^2$. The subscript on the remainder allows its constant to depend on the fixed field. The proof does not give a bound uniform up to the critical point $g=1$.
+In particular, the relative error divided by $Ng^{2N}$ tends to $1-g^2$. The subscript on the remainder allows its constant to depend on the fixed field. The proof does not give a bound uniform up to the critical point $g=1$. A separate theorem orders the finite normalized gaps across that transition at fixed scaled field and bounds the deficit uniformly on compact scaled-field intervals. [Crossover paper](../paper/critical-gap.pdf)
 
 ## Proof
 
