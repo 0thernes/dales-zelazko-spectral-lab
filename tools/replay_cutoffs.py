@@ -28,6 +28,8 @@ def main():
     lean = shutil.which(args.lean)
     if lean is None:
         parser.error(f"cannot find the Lean executable {args.lean!r}")
+    # Temporary replay changes cwd. Preserve the selected proxy name across that change.
+    lean = os.path.abspath(lean)
     with tempfile.TemporaryDirectory(prefix="recovery-cutoffs-") as directory:
         work = Path(directory).resolve()
         env["LEAN_PATH"] = str(work)

@@ -1,6 +1,6 @@
 # Cycle 1 review index
 
-Each numbered report below records an in-team inspection of the entire pinned repository with a different technical question and falsification attempt. The first three reviews examined de2f5f0. The next three examined 70bfb7d after its 21 additions to the tracked file set. Reviews 0007–0009 examined the public v0.2.0 tag at 8971c3c. Reviews 0010–0012 examined the 112 tracked files at public v0.3.0 (e214114), with additional checks on the companion draft. Reviews 0013–0015 examined all 123 files at v0.4.0 (e676aea). The targeted follow-up work and the number of mathematical test cases carry separate counts.
+Each numbered report below records an in-team inspection of the entire pinned repository with a different technical question and falsification attempt. The first three reviews examined de2f5f0. The next three examined 70bfb7d after its 21 additions to the tracked file set. Reviews 0007–0009 examined the public v0.2.0 tag at 8971c3c. Reviews 0010–0012 examined the 112 tracked files at public v0.3.0 (e214114), with additional checks on the companion draft. Reviews 0013–0015 examined all 123 files at v0.4.0 (e676aea). Reviews 0016–0018 examined all 140 files at 3c08fb2. Reviews 0019–0021 examined all 146 files at 0392ca1. The targeted follow-up work and the number of mathematical test cases carry separate counts.
 
 | Review | Baseline | Material and outcome |
 | --- | --- | --- |
@@ -22,6 +22,9 @@ Each numbered report below records an in-team inspection of the entire pinned re
 | [0016 · Threshold spectral partners](c1-0016.md) | 3c08fb2 | Checked interleaved energy pairs and the distinction between pairing and adjacency. |
 | [0017 · Formal endpoints](c1-0017.md) | 3c08fb2 | Independently computed the minor signs and challenged the theorem with altered endpoints and index ranges. |
 | [0018 · Absolute spin energies](c1-0018.md) | 3c08fb2 | Found that incorrect absolute energies could pass the comparison. Added exact spin-parity inertia and malformed-report controls. |
+| [0019 · Tor and the matrix corner](c1-0019.md) | 0392ca1 | Checked 36 finite left- and right-module cases and exhibited a Banach syzygy with nonclosed radical product. |
+| [0020 · Which compiler replayed the proof?](c1-0020.md) | 0392ca1 | Replayed against a conflicting toolchain and stale objects, detected a relative-path failure and retested the fix. |
+| [0021 · Growth of new relations](c1-0021.md) | 0392ca1 | Checked the tower multipliers and the new stage interval against a separate rational nullspace calculation. |
 
 ## Disposition
 
@@ -33,4 +36,4 @@ The third group led to a Hermitian norm regression, explicit decimal-context set
 
 The fourth group exposed missing bindings between derived artifacts and their sources. CI now rebuilds both papers and checks all three historical Lean source digests. A second arithmetic route to the degree-4,094 interval uses the scalar boundary equation. [Root checker](../../tools/secular_root_check.py) · [Receipt checks](../../tests/test_lean_receipts.py)
 
-One [scoped mathematical review](sharpness.md) separately challenged the sharp bounds and examples. Additional kernel replays, finite cases and file hashes supply their own evidence. Eighteen indexed whole-package passes have been recorded in cycle 1 (target 1,000). Cycles 2 and 3 have yet to begin. The paper remains open to independent specialist review.
+One [scoped mathematical review](sharpness.md) separately challenged the sharp bounds and examples. Additional kernel replays, finite cases and file hashes supply their own evidence. Twenty-one indexed whole-package passes have been recorded in cycle 1 (target 1,000). Cycles 2 and 3 have yet to begin. The paper remains open to independent specialist review.

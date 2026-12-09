@@ -60,4 +60,5 @@ jobs:
             https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
           printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check --status
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
-          python3 tools/replay_cutoffs.py --lean "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          compiler=$(realpath --relative-to="$PWD" "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean")
+          python3 tools/replay_cutoffs.py --lean "$compiler"

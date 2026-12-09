@@ -21,9 +21,15 @@ many relations are needed to present this ideal as a module over the
 completed algebra. The answer is the cardinality of the continuum,
 on either side. Finite stages of the exterior tower have exponential
 growth, although the limiting homogeneous dimensions have subexponential
-growth. This forces new relations in unbounded degrees. A quotient of
-the completed module of relations is the weighted $\ell^1$ sum of those
-finite-dimensional spaces. Every maximal left ideal of the $m$ by $m$
+growth. We locate a new relation at every stage in an interval of
+$3L-2$ degrees ending at $4B-1$, where $L$ is the current block
+length and $B$ the next packet width. At the endpoint we exhibit as
+many independent relations modulo the current stage as there are
+packet labels. A quotient of the completed module of relations is
+the weighted $\ell^1$ sum of the spaces of new relations over all
+degrees. Their dimensions have subexponential growth, yet along one
+sequence of degrees $n$ they exceed $2^{Cn/\log_2 n}$ for every fixed
+$C>0$ eventually. Every maximal left ideal of the $m$ by $m$
 matrix algebra then has codimension $m$ and requires exactly two generators.
 For every finite generating tuple its module of relations requires continuum
 many generators. The corresponding statements hold on the right.
@@ -97,6 +103,7 @@ Define the space of \emph{new relations of degree $n$} by
 \]
 Juxtaposition here means tensor product of the indicated subspaces
 in their prescribed order. Each quotient has its Hilbert quotient norm.
+A primitive relation has nonzero class in $R_n$.
 \begin{corollary}\label{c:layers}
 $R_n\ne0$ for unbounded $n$. With $B=B_1$, the first such $n$ is
 $4B-1$, where $\dim R_{4B-1}=4\cdot5^{B-1}$.
@@ -111,6 +118,171 @@ after reordering tensor factors, with
 $(\operatorname{Sym}^4 V)^{\otimes(B-1)}\otimes\operatorname{Sym}^3 V$.
 Its full dimension survives in $R_n$.
 \end{proof}
+
+\section{Where each new exterior power forces relations}
+\label{sec:relation-localization}
+Fix $j\ge0$ and write $W=E_j$, $L=L_j$, $q=\dim W$,
+$r=r_{j+1}$, $B=rL$, and $k=k_{j+1}$, so that $q^r=k^2$.
+Write $I_n^{[j]}=(H_n^{[j]})^\perp\subseteq I_n$.
+Define $D=(4r-3)L+1$ and $T=4rL-1$.
+\begin{theorem}\label{t:relation-localization}
+For $n\le D$ one has $H_n=H_n^{[j]}$. At $T$ one has
+$\dim(I_T/I_T^{[j]})\ge k^2$. In particular,
+\[
+ \sum_{m=D+1}^{T}(T-m+1)2^{T-m}\dim R_m\ \ge\ k^2 .
+\]
+Thus at least one degree in $(D,T]$ contains a primitive relation.
+This interval contains $3L-2$ integers. When $j=0$ it consists of
+the single degree $4B_1-1$.
+\end{theorem}
+\begin{proof}
+First, $E_i^{\otimes2}\subseteq H_{2L_i}$ for every $i$.
+Indeed any packet basis vector of $E_i^{\otimes r_{i+1}}$ can be
+completed to $k_{i+1}$ distinct packet basis vectors. Contracting
+the last $k_{i+1}-1$ slots of their wedge against the ordered
+coordinate duals leaves the first vector up to a nonzero factor.
+Further suffix contractions can retain any two initial $E_i$ blocks,
+or just one. Composing the one-block extraction at later stages
+preserves this two-block slice at every later stage; the earlier
+stages already contain $E_i^{\otimes2}$ in their aligned powers.
+All functionals on blocks extend to the ambient binary tensor spaces.
+Any further contiguous contraction of a vector in $H_m$ belongs to
+the relevant shorter $H_n$, by composing the contractions at each
+stage. This is the two-block survival argument of \cite[Section 4]{disk}.
+
+Now regard $W$ as one letter space and $F=W^{\otimes r}$ as a
+packet. Both the initial and the final $2r-1$ whole $W$-sites of
+$E_{j+1}=\bigwedge^k F$ have full slice span $W^{\otimes(2r-1)}$.
+To see this for the initial sites, prescribe a packet basis word
+$a$ and an $(r-1)$-letter prefix $v$. Complete $v$ to $b$ by giving
+it a last letter different from the last letter of $a$; this uses
+$q\ge2$. Complete the distinct labels $a,b$ to a wedge and contract
+its remaining slots. Contract the last letter of
+$a\otimes b-b\otimes a$ against the dual of the last letter of $b$.
+This leaves $a\otimes v$ up to a nonzero scalar. Reversing all
+$W$-sites permutes the packets and reverses each packet internally.
+Both operations preserve $\bigwedge^k F$, giving the final-site assertion.
+Use the end of the first $E_{j+1}$ block and the beginning of the
+next, inside the surviving $E_{j+1}^{\otimes2}$. This gives
+$W^{\otimes(4r-2)}\subseteq H_{(4r-2)L}$.
+
+A binary window of positive length $n\le D$ meets at most
+$\lceil(n+L-1)/L\rceil\le4r-2$ aligned $W$ blocks in any phase.
+Every generating slice for $H_n^{[j]}$ therefore lies in $H_n$:
+expand in simple tensors of the blocks and coordinate functionals
+on the discarded letters, contract unused blocks, and pad to
+$4r-2$ blocks if necessary. The reverse inclusion is by definition.
+Degree zero is immediate.
+
+For the defect at $T$, use a basis of $W$ with pairwise disjoint
+binary word supports. Such bases exist by induction: tensor products
+preserve disjoint supports, and the expansions of wedges formed
+from different unordered sets of packet labels have disjoint support.
+Choose one binary word with nonzero coefficient in each basis vector.
+For each ordered $r$-tuple $\alpha$ of basis indices let $b_\alpha$
+be the associated packet tensor in $W^{\otimes r}$ and let $w_\alpha$
+be the length-$B$ concatenation of its chosen words. Let $u_\alpha$
+be the length-$T$ prefix of $w_\alpha^4$.
+
+Every binary window of length $4B-1$ in aligned $E_{j+1}$ blocks
+contains two neighboring complete $B$-packets in a common block.
+If the window meets just one block, at most $2B-2$ letters can lie
+in partial packets. If it meets exactly two, the longer piece has at
+least $2B$ letters and starts or ends at their common packet boundary.
+If it meets three or more, it contains an entire intermediate block
+of $k\ge2$ packets. The two packets of $u_\alpha$ at the resulting sites
+agree by $B$-periodicity, so their swap fixes the coordinate tensor
+and negates the exterior block. Thus $e_{u_\alpha}$ annihilates
+every such window and belongs to $I_T$.
+
+To test these relations modulo $I_T^{[j]}$, contract the last binary
+letter of $b_\alpha^{\otimes4}$ against the dual of the final letter
+of $w_\alpha$. The resulting $h_\alpha$ belongs to $H_T^{[j]}$.
+Its coefficient at $u_\alpha$ is the fourth power of the nonzero
+coefficient of $w_\alpha$ in $b_\alpha$. Its coefficient at
+$u_\beta$ is zero for $\beta\ne\alpha$, already on the first whole
+packet by disjoint supports. This tests the coordinate functionals
+on the stage window space, with $h_\alpha\in H_T^{[j]}$.
+The test requires no membership of $e_{u_\alpha}$ in that space.
+The resulting diagonal pairing shows that the $q^r=k^2$ classes
+of $e_{u_\alpha}$ are independent in $I_T/I_T^{[j]}$.
+
+Finally choose homogeneous lifts of a basis of each $R_m$ in $I_m$.
+Induction using $I_m/(VI_{m-1}+I_{m-1}V)=R_m$ shows that their
+two-sided multiples span $I$. The lifts through $D$ already lie
+in the two-sided ideal $I^{[j]}$. Each remaining lift of degree $m$
+has at most $(T-m+1)2^{T-m}$ two-sided word multiples in degree $T$,
+by counting placements and binary contexts. Passing to $I_T/I_T^{[j]}$
+gives the asserted inequality.
+\end{proof}
+
+\begin{corollary}\label{c:large-layers}
+Write $b_n=\dim R_n$ and let $\log_2^*n$ be the least number of
+successive base-two logarithms needed to reach a value at most one.
+For the multipliers in the submitted construction,
+\[
+ \limsup_{n\to\infty} b_n^{1/n}=1,\qquad
+ b_n\ \ge\ 2^{\,n/(8\cdot2^{\log_2^*n})}
+ \quad\text{at arbitrarily large degrees }n .
+\]
+Along a single such sequence, $b_n>2^{Cn/\log_2 n}$ eventually for
+every fixed $C>0$, and hence $b_n>2^{n^\alpha}$ eventually for each
+fixed $\alpha<1$.
+\end{corollary}
+\begin{proof}
+Fix a stage $j$ as in Theorem~\ref{t:relation-localization}. Put
+$w=T-D=3L-2$. The sum of the coefficients in its inequality is
+\[
+ \sum_{t=0}^{w-1}(t+1)2^t=(w-1)2^w+1\le2^{4L},
+\]
+using $3L\le 2^{L+2}$. Some $n\in(D,T]$ therefore satisfies
+$\log_2 b_n\ge r\log_2 q-4L$.
+The submitted multiplier rule \cite[Section 2.1, eq.~(1)]{sub}
+requires $m_{j+1}\ge L^6 2^{4L}(j+2)^3$, so
+$r=8m_{j+1}\ge8L$ and $\log_2 r\ge4L$. In particular,
+$L_{j+1}=krL\ge2^{L_j}$. Starting at $L_0=1$, comparison with
+the iterates of $x\mapsto2^x$ from one gives both $L_j\ge2^j$
+and $j\le\log_2^* n$, since $n\ge L_j$.
+
+Every factor $(k^2-i)/(k-i)$, $0\le i<k$, is at least $k$.
+Hence $q_{j+1}=\binom{k^2}{k}\ge k^k$. Since
+$\log_2 k=(r/2)\log_2 q$, division by $L_{j+1}=krL$ shows that
+$(\log_2 q_{j+1})/L_{j+1}\ge(\log_2 q_j)/(2L_j)$.
+Induction gives $\log_2 q\ge L/2^j$. Using $r\ge8L\ge8\cdot2^j$
+and $n<4rL$ now gives
+\[
+ \log_2 b_n \ge rL/2^j-4L
+       \ge rL/2^{j+1}\ge n/(8\cdot2^j)
+       \ge n/(8\cdot2^{\log_2^*n}).
+\]
+These selected degrees tend to infinity with the stage. To see the
+stated consequences directly, $n\ge r$ and $n<4rL\le r\log_2 n$
+also give
+\[
+ \frac{\log_2 b_n}{n/\log_2 n}
+ \ \ge\ \log_2 q_j-4L/r\ \ge\ \log_2 q_j-\tfrac12 .
+\]
+Here $q_j\to\infty$ since $k_j\to\infty$ and $q_j\ge k_j^{k_j}$.
+Finally, the surjection $V^n/(I_{n-1}V)\to V^n/I_n$ has kernel
+$I_n/(I_{n-1}V)$, which surjects onto $R_n$. Thus
+$b_n\le 2d_{n-1}-d_n\le2d_{n-1}$ at all degrees. Lemma~\ref{l:growth}
+gives the upper root limit, and the nonzero layers give the matching
+lower limit superior.
+\end{proof}
+
+\paragraph{A small finite model.}
+Take $L=2$, $W=\operatorname{span}\{e_{00},e_{11}\}$,
+$r=k=2$, and $E'=\bigwedge^2(W^{\otimes2})$. Compare windows in
+powers of $W$ with those in powers of $E'$. These two stages use
+smaller parameters than the submitted tower. Exact ranks agree
+through $D=11$, with both ranks equal to 126 there. At degree 12 the
+ranks are 190 and 184. Thus a defect can occur at the first degree
+allowed by the interval. At $T=15$ they are 510 and 420, giving
+a defect of 90 against the lower bound $q^r=4$. After quotienting
+also by multiples of earlier relations, the relative new dimensions
+in degrees 12 through 15 are $6,2,12,0$. All 90 endpoint defects
+therefore follow from lower degrees modulo the $W$-window ideal.
+The reproducible finite computation is in \path{tools/coarse_windows.py}.
 
 \section{Relations with coefficients in the Banach algebra}
 Let $w_n=\exp(g(n))$ be the nondecreasing submultiplicative weight
@@ -192,6 +364,12 @@ elements. The countable product of the finite-dimensional complex
 coefficient spaces has cardinality at most
 $(2^{\aleph_0})^{\aleph_0}=2^{\aleph_0}$, giving the matching upper bound.
 The right case follows from the same quotient.
+
+For this canonical kernel $K$, the smallest size of a family with
+norm-dense $A$-linear span is $\aleph_0$. The subspace $K\subset A^2$
+is separable. The image of any finite family's $A$-span in
+\eqref{e:isometry} is a finite-dimensional scalar subspace, hence
+closed and proper in the infinite-dimensional quotient.
 
 For completeness, if $A^d\to J$ had a finitely generated kernel
 $K'$ for some finite $d$, pulling back the two surjections to $J$
@@ -278,7 +456,6 @@ theorem establishes the counterexample to the Dales--Żelazko conjecture \cite{s
 These AI-assisted paper deductions leave the general finite-presentation
 question undetermined and await independent review.
 
-\clearpage
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{2pt}
 \bibitem{dz} H.\ G. Dales and W.\ Żelazko, \emph{Generators of maximal

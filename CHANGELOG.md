@@ -5,11 +5,12 @@
 ## 0.5.0 · relations in the counterexample and finite-size ordering at the open-chain crossover · 2026-12-08
 
 - Proved that the submitted radical has two generators on either side and its first relation module needs continuum many. Extended failure of finite presentation to every maximal one-sided ideal in every matrix amplification.
+- Located primitive homogeneous relations at every stage of the tower and derived a lower bound for peak dimensions. A two-stage rank census computes the first defect and distinguishes inherited relations from new ones.
 - Proved all-size monotonicity of the normalized gap at fixed scaled field. Obtained its common tangent, exact finite-size curvature and compact-uniform deficit through the threshold.
 - At the threshold, constructed a raising operator that pairs all spin energies and factors the scaled characteristic polynomial as $Q(t)Q(t-2)$ over the integers.
 - Added a rational gap oracle and a Rust calculation of the first two energies in the full spin space. Cross-checks cover six chain sizes.
 - Kernel-checked the four determinant signs at each of the 63 finite degrees in the earlier recovery theorem with stock Lean and checked the rational interpretation of the endpoints. Both declarations replay without axioms.
-- Qualified the uniform exterior resolvent bound by its size and spectral-parameter quantifiers. Recorded three whole-package reviews of v0.4.0 and three of the next revision. Hardened checks for absolute spin energies, formal endpoints and compiler receipts.
+- Qualified the uniform exterior resolvent bound by its size and spectral-parameter quantifiers. Recorded nine whole-package reviews across three pinned revisions. Hardened checks for absolute spin energies, formal endpoints and compiler receipts.
 
 ## 0.4.0 · finite-size corrections and exact recovery degrees · 2026-12-08
 

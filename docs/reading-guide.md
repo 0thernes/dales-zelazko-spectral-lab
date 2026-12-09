@@ -16,3 +16,7 @@ The manuscript supplies the graded tower and its completion. The follow-up paper
 ## Archived navigation
 
 The research-index link in the frozen `prior/llms.txt` refers to the earlier checkout's README. Use the current [research index](../README.md) or the archived [manuscript audit](../prior/audit/referee.md) in this package.
+
+## Relations between generators
+
+Read the relation-module paper for the distinction between two generators of the maximal ideal and the relations needed to present that ideal. At the algebraic graded level, a new relation in degree $n$ survives after quotienting by the left and right letter multiples of earlier relations. In the Banach module, infinite summable coefficient sequences give rise to continuum many linearly independent vectors in the relation quotient over the complex numbers. The algebraic Tor calculation uses $K/JK$. The weighted sequence space is identified with $K/\overline{JK}$. [Relation-module paper](../paper/coherence.pdf) · [Worked finite model](../tools/coarse_windows.py)
