@@ -2,9 +2,13 @@ cff-version: 1.2.0
 message: "Cite this research package by its title, project identity, version and file digest. Credit the source manuscript separately."
 title: "Spectral tests for the Dales–Żelazko exterior tower"
 type: software
-version: "0.5.0"
+version: "0.6.0"
 authors:
   - name: "0thernes"
+contact:
+  - given-names: "Alexander"
+    family-names: "Donahue"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
 abstract: "A research and verification package for a follow-up investigation of the Dales–Żelazko exterior tower. Human and AI contributions are documented in LIMITATIONS.md."
 repository-code: "https://github.com/0thernes/dales-zelazko-spectral-lab"
 date-released: 2026-12-08

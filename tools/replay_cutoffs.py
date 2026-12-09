@@ -10,7 +10,10 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parents[1] / "lean" / "RecoveryCutoffs.lean"
-REVISION = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+REVISIONS = {
+    "4.33.1": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "4.36.0": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+}
 THEOREMS = ("initial_threshold_meanings", "initial_recovery_signs")
 
 
@@ -21,9 +24,13 @@ def timestamp():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lean", default="lean", help="Lean executable or elan proxy")
+    parser.add_argument(
+        "--toolchain", choices=REVISIONS, default="4.36.0",
+        help="released compiler to verify (default: 4.36.0)",
+    )
     args = parser.parse_args()
     env = dict(
-        os.environ, ELAN_TOOLCHAIN="leanprover/lean4:v4.33.1", LEAN_NUM_THREADS="1"
+        os.environ, ELAN_TOOLCHAIN=f"leanprover/lean4:v{args.toolchain}", LEAN_NUM_THREADS="1"
     )
     lean = shutil.which(args.lean)
     if lean is None:
@@ -50,8 +57,9 @@ def main():
             return result.stdout.strip()
 
         revision = run(lean, "--githash")
-        if revision != REVISION:
-            parser.error(f"expected Lean revision {REVISION}, got {revision}")
+        expected_revision = REVISIONS[args.toolchain]
+        if revision != expected_revision:
+            parser.error(f"expected Lean revision {expected_revision}, got {revision}")
         prefix = Path(run(lean, "--print-prefix"))
         # leanchecker locates its child compiler through PATH even with an absolute invocation.
         env["PATH"] = str(prefix / "bin") + os.pathsep + env.get("PATH", "")

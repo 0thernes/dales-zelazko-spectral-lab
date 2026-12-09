@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.6.0 · higher relations and release provenance · 2026-12-08
+
+- Computed the first nonzero third Betti number and proved that the residue field has infinite projective dimension over both the algebraic graded core and its Banach completion. Constructed an exponentially growing family of detected classes in every homological degree.
+- Added an exact checker for periodic bar cycles and a native Zig orbit calculation for overlapping relation windows.
+- Recorded the Software Heritage visit for v0.5.0 and attached the versioned inventory and detached OpenTimestamps receipt to that release.
+- Replayed the recovery table in the Lean 4.36.0 kernel and recorded a second receipt. A hosted matrix replays the table on 4.33.1 and 4.36.0, and a test rejects substituting one version's receipt for the other's.
+
 ## 0.5.0 · relations in the counterexample and finite-size ordering at the open-chain crossover · 2026-12-08
 
 - Proved that the submitted radical has two generators on either side and its first relation module needs continuum many. Extended failure of finite presentation to every maximal one-sided ideal in every matrix amplification.

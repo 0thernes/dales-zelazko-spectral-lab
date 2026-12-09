@@ -8,17 +8,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RECEIPTS = {
-    "FiniteCodimension.lean": "finite-codimension-lean.log",
-    "TwoSidedTransfer.lean": "two-sided-lean.log",
-    "RecoveryCutoffs.lean": "recovery-cutoffs-lean.log",
-    "FreeChainMoment.lean": "free-chain-lean.log",
+    "finite-codimension-lean.log": ("FiniteCodimension.lean", "4.33.1"),
+    "two-sided-lean.log": ("TwoSidedTransfer.lean", "4.33.1"),
+    "recovery-cutoffs-lean.log": ("RecoveryCutoffs.lean", "4.33.1"),
+    "recovery-cutoffs-4.36.0-lean.log": ("RecoveryCutoffs.lean", "4.36.0"),
+    "free-chain-lean.log": ("FreeChainMoment.lean", "4.33.1"),
 }
-LEAN_REVISION = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+LEAN_REVISIONS = {
+    "4.33.1": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "4.36.0": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+}
 MATHLIB_REVISION = "0df444a360eaa60ab8c11dca51a86af692955474"
 UTC_SECOND = r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z"
-BANNER = re.compile(
-    rf"Lean \(version 4\.33\.1, [A-Za-z0-9_]+(?:-[A-Za-z0-9_]+)+, commit {LEAN_REVISION}, Release\)"
-)
 STANDARD_AXIOMS = "propext, Classical.choice, Quot.sound"
 AXIOM_REPORTS = {
     "FiniteCodimension.lean": (
@@ -61,16 +62,17 @@ def expected_axioms(source):
 
 
 def check_bindings(sources, logs):
-    if set(sources) != set(RECEIPTS):
+    expected_sources = {source for source, _ in RECEIPTS.values()}
+    if set(sources) != expected_sources:
         raise ValueError(
-            f"unexpected Lean source set: {sorted(set(sources) ^ set(RECEIPTS))}"
+            f"unexpected Lean source set: {sorted(set(sources) ^ expected_sources)}"
         )
-    expected_logs = set(RECEIPTS.values())
+    expected_logs = set(RECEIPTS)
     if set(logs) != expected_logs:
         raise ValueError(
             f"unexpected Lean receipt set: {sorted(set(logs) ^ expected_logs)}"
         )
-    for source, receipt in RECEIPTS.items():
+    for receipt, (source, version) in RECEIPTS.items():
         lines = logs[receipt].splitlines()
         if len(lines) < 7:
             raise ValueError(f"{receipt}: incomplete transcript")
@@ -78,10 +80,12 @@ def check_bindings(sources, logs):
         finished = timestamp(lines[-1], "kernel replay finished")
         if finished < started:
             raise ValueError(f"{receipt}: replay finished before it started")
-        if not BANNER.fullmatch(lines[1]):
+        compiler = LEAN_REVISIONS[version]
+        banner = rf"Lean \(version {re.escape(version)}, [A-Za-z0-9_]+(?:-[A-Za-z0-9_]+)+, commit {compiler}, Release\)"
+        if not re.fullmatch(banner, lines[1]):
             raise ValueError(f"{receipt}: unexpected Lean version or build")
         revision = (
-            LEAN_REVISION if source == "RecoveryCutoffs.lean" else MATHLIB_REVISION
+            compiler if source == "RecoveryCutoffs.lean" else MATHLIB_REVISION
         )
         if lines[2] != revision:
             raise ValueError(f"{receipt}: unexpected dependency revision")
@@ -126,7 +130,7 @@ class LeanReceiptTests(unittest.TestCase):
 
     def test_conflicting_hashes_and_unfinished_replays(self):
         source = "FreeChainMoment.lean"
-        name = RECEIPTS[source]
+        name = "free-chain-lean.log"
         log = self.logs[name]
         binding = f"{hashlib.sha256(self.sources[source]).hexdigest()}  {source}"
         for corrupt in (
@@ -148,7 +152,7 @@ class LeanReceiptTests(unittest.TestCase):
                 check_bindings(self.sources, logs)
 
     def test_toolchain_axioms_and_timestamps_are_bound(self):
-        for source, name in RECEIPTS.items():
+        for name, (_, version) in RECEIPTS.items():
             lines = self.logs[name].splitlines()
             wrong_axiom = lines[4].replace(
                 "does not depend on any axioms", "depends on axioms: [sorryAx]"
@@ -159,7 +163,7 @@ class LeanReceiptTests(unittest.TestCase):
                 "no compiler banner": lines[:1] + lines[2:],
                 "wrong compiler": [
                     lines[0],
-                    lines[1].replace(LEAN_REVISION, "0" * 40),
+                    lines[1].replace(LEAN_REVISIONS[version], "0" * 40),
                     *lines[2:],
                 ],
                 "no revision": lines[:2] + lines[3:],
@@ -188,7 +192,7 @@ class LeanReceiptTests(unittest.TestCase):
             }
             for case, altered in cases.items():
                 with (
-                    self.subTest(source=source, case=case),
+                    self.subTest(receipt=name, case=case),
                     self.assertRaises(ValueError),
                 ):
                     check_bindings(
@@ -196,9 +200,16 @@ class LeanReceiptTests(unittest.TestCase):
                     )
 
     def test_wrapped_dependency_list_can_be_replayed_on_one_line(self):
-        name = RECEIPTS["TwoSidedTransfer.lean"]
+        name = "two-sided-lean.log"
         log = self.logs[name].replace(
             "[propext,\n Classical.choice,\n Quot.sound]",
             "[propext, Classical.choice, Quot.sound]",
         )
         check_bindings(self.sources, {**self.logs, name: log})
+
+    def test_recovery_versions_cannot_supply_each_others_receipts(self):
+        earlier = "recovery-cutoffs-lean.log"
+        later = "recovery-cutoffs-4.36.0-lean.log"
+        for target, other in ((earlier, later), (later, earlier)):
+            with self.subTest(target=target), self.assertRaisesRegex(ValueError, "version or build"):
+                check_bindings(self.sources, {**self.logs, target: self.logs[other]})

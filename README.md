@@ -4,6 +4,8 @@ This 0thernes research package studies finite-dimensional tests for an infinite-
 
 **Two generators and continuum many relations.** The unique maximal ideal of the submitted algebra needs just two generators on either side. The module of relations between them needs as many algebraic generators as there are real numbers. New homogeneous relations occur in unbounded degrees, and a quotient of the completed relation module retains an independent family of continuum size. In every matrix algebra over this example, each maximal left ideal still needs exactly two generators. Every finite choice of generators has a relation module requiring continuum many generators. The same holds on the right. In the original graded tower the proof locates a narrow band containing a new relation at each stage. The numbers of new relations in individual degrees have subexponential upper growth, yet along a subsequence they exceed $2^{n^\alpha}$ for every fixed $0<\alpha<1$. [Working paper](paper/coherence.pdf) · [Proof source](paper/coherence.tex)
 
+**Relations in every homological degree.** The residue field of the submitted Banach algebra has infinite projective dimension on either side. For the graded algebra, the first relations between its defining relations occur in internal degree $4B$, where their dimension is exactly $5^B$. The paper constructs classes that survive completion, with exponentially growing dimension as the homological degree increases. At the same third homological degree, growth as a function of word length is subexponential. [Higher syzygies](paper/higher-syzygies.pdf) · [Exact bar-complex checks](tools/higher_bar.py) · [Zig orbit census](native/third_overlap.zig)
+
 **A disk with nilpotent matrix images.** For the binary lamplighter coefficient algebra, a tensor T has spectrum a closed disk of radius √2 ρ > 1. Every unital complex algebra homomorphism into d × d matrices sends T to a matrix whose dth power vanishes. Continuous finite-dimensional representations separate the entire completed tensor algebra. The paper exhibits periodic coefficient representations whose tensor-valued inverse norms grow at least exponentially with the period at each fixed point of the punctured open disk. For the submitted weight the inverse norms also diverge on the circle and are bounded uniformly in matrix size at each fixed point outside the closed disk. [Spectrum](paper/lamplighter.tex) · [Representations](paper/representations.tex)
 
 **A positive theorem.** Suppose A is infinite-dimensional and B is a closed complex subalgebra with the same identity. Assume right multiplication by each commutator in B is compact on A. If all character fibers A/(A ker χ) have finite complex dimension, some maximal left ideal of A fails finite generation. When r elements generate A as a right B-module the proof produces such an ideal with codimension at most r. Commutative B automatically satisfy the compactness hypothesis. [Character-fiber theorem](paper/nilpotence.tex)
@@ -25,6 +27,7 @@ The [companion paper](paper/secular-series.pdf) resolves two further corrections
 | Read or run | Purpose |
 | --- | --- |
 | [Two generators and continuum many relations](paper/coherence.pdf) | Failure of finite presentation in the submitted algebra and all its matrix amplifications |
+| [Higher syzygies](paper/higher-syzygies.pdf) | The first third Betti number, detected classes in every homological degree, and infinite projective dimension |
 | [Paper](paper/main.pdf) · [LaTeX](paper/main.tex) | Lamplighter tensor spectrum, nilpotence tests and precise hypotheses |
 | [Referee report on the supplied manuscript](prior/audit/referee.md) | Page-by-page audit, correction to the claim about a free-word lift, and evidence for the submitted disproof |
 | [Earlier radius analysis](prior/paper/tower.pdf) · [source](prior/paper/tower.tex) | Previous derivation of the coordinate quotient radii for the same construction |
@@ -34,6 +37,7 @@ The [companion paper](paper/secular-series.pdf) resolves two further corrections
 | [Current check](tools/check.py) · [replication instructions](REPLICATION.md) | Run the exact calculations and verify the reference snapshot |
 | [Claims ledger](CLAIMS.md) · [limitations and roles](LIMITATIONS.md) | Evidence levels, falsifiers, research credit, review and priority status |
 | [Release review](records/release-review.md) · [Hardening record](records/HARDENING.md) · [file index](records/file-index.tsv) · [source manifest](records/prior.sha256) | Recorded inspections, failures and exact files preserved from the earlier lab |
+| [Release provenance](docs/provenance.md) | Software Heritage custody, OpenTimestamps receipt, project ORCID and DOI status |
 | [Source notices](NOTICE.md) · [licenses](LICENSE) · [changelog](CHANGELOG.md) | Attribution, reuse terms and draft history |
 
 ## Quickstart

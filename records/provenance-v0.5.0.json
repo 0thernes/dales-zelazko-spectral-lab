@@ -1,0 +1,26 @@
+{
+  "release": "v0.5.0",
+  "repository": "https://github.com/0thernes/dales-zelazko-spectral-lab",
+  "software_heritage": {
+    "task_status": "succeeded",
+    "visit_status": "full",
+    "visit_date": "2026-12-09T00:49:28.671000+00:00",
+    "request": "https://archive.softwareheritage.org/api/1/origin/save/2743082/",
+    "snapshot": "swh:1:snp:ed8ca87e17f62458bb282b224a496bd88667020b",
+    "tag": "swh:1:rel:f101b488f2366f024a1174c0e160fb1975a27281",
+    "revision": "swh:1:rev:258fe0491aa3a14389a3875763f17332bb1e88b8",
+    "directory": "swh:1:dir:8315888ef2ed807cae78e26ad25b0b88a2b7bddf"
+  },
+  "opentimestamps": {
+    "manifest_path": "records/file-index.tsv",
+    "manifest_sha256": "5ab9524d9f890a356a231aa09bebe34d84945b613b14e4c2fcf70720ffc500cf",
+    "original_receipt_sha256": "a99844f4f59f16d593835f34011d0ed96eb8bc3d3c3f77e1cea5f5ccb61eb805",
+    "original_attestations": [
+      "https://alice.btc.calendar.opentimestamps.org",
+      "https://bob.btc.calendar.opentimestamps.org",
+      "https://finney.calendar.eternitywall.com",
+      "https://btc.calendar.catallaxy.com"
+    ],
+    "receipt": "https://github.com/0thernes/dales-zelazko-spectral-lab/releases/download/v0.5.0/dales-zelazko-spectral-lab-v0.5.0-inventory.tsv.ots"
+  }
+}

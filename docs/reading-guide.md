@@ -20,3 +20,7 @@ The research-index link in the frozen `prior/llms.txt` refers to the earlier che
 ## Relations between generators
 
 Read the relation-module paper for the distinction between two generators of the maximal ideal and the relations needed to present that ideal. At the algebraic graded level, a new relation in degree $n$ survives after quotienting by the left and right letter multiples of earlier relations. In the Banach module, infinite summable coefficient sequences give rise to continuum many linearly independent vectors in the relation quotient over the complex numbers. The algebraic Tor calculation uses $K/JK$. The weighted sequence space is identified with $K/\overline{JK}$. [Relation-module paper](../paper/coherence.pdf) · [Worked finite model](../tools/coarse_windows.py)
+
+## Relations between relations
+
+Read the higher-syzygies paper for the next layer. The first syzygies between the defining relations occur in internal degree $4B$ and form a space of dimension $5^B$, where $B$ is the first packet width. Detected bar cycles give classes in every homological degree. The exact checker compares globally periodic tensors with those that match only at block boundaries. The Zig program counts the orbits of the overlapping relation windows. These are paper proofs with finite controls. [Higher-syzygies paper](../paper/higher-syzygies.pdf) · [Bar checks](../tools/higher_bar.py)

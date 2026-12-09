@@ -6,6 +6,7 @@
 - [Authoring instructions](AGENTS.md)
 - [Research paper source](paper/main.tex)
 - [Two generators and continuum many relations](paper/coherence.tex)
+- [Higher syzygies and infinite projective dimension](paper/higher-syzygies.tex)
 - [Finite-size recovery paper](paper/secular-series.tex)
 - [Ising crossover and spectral pairing](paper/critical-gap.tex)
 - [Full local authoring guidance](llms-full.txt)

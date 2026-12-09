@@ -1,0 +1,352 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Higher syzygies of an exterior-tower Banach algebra},pdfauthor={0thernes research project}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\HH}{\mathcal H}
+\title{Higher syzygies of an exterior-tower Banach algebra}
+\author{Working paper prepared for the 0thernes research project}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $R$ be the algebraic graded core of the exterior-tower counterexample
+to the Dales--Żelazko conjecture, and let $A$ be its weighted completion.
+If $B$ is the first packet width, the first nonzero third Betti number
+of the residue field over $R$ is exactly $5^B$, in internal degree $4B$.
+The third Betti numbers have subexponential growth, yet on a subsequence
+their logarithms are bounded below by a constant times
+$n/2^{\log_2^*n}$. Tensors periodic within successive blocks give
+a split subspace of algebraic Tor in every homological degree over
+both $R$ and $A$. Its dimension grows exponentially with the
+homological index, with base $\sqrt{8\cdot5^{B-2}}$.
+In addition, each graded Tor group of $R$ injects
+into algebraic Tor of $A$. The residue field has infinite projective
+dimension on both sides of both algebras.
+\end{abstract}
+
+\section{The first third syzygies}
+Use the binary Hilbert-space tower of faddat and collaborators \cite{sub}.
+Write $V=\C^2$, $V^n=V^{\otimes n}$, and
+$R=\mathrm T(V)/I=\bigoplus_{n\ge0} R_n$, where $I=\bigoplus I_n$
+is its homogeneous ideal of relations and $R_0=\C$. Write $h_n=\dim R_n$.
+The unital Banach algebra $A$ consists of sequences in the $R_n$
+whose weighted Hilbert norms are summable. Multiplication is convolution
+of homogeneous products. In both algebras the coefficient in degree zero
+is the augmentation. Set $k=\C$ with the resulting left and right actions.
+In $\Tor^R_i(k,k)_n$, $i$ is the homological degree and $n$ the internal
+degree, or total number of letters. The second and third Betti numbers
+are respectively $b_n=\dim\Tor^R_2(k,k)_n$ and $c_n=\dim\Tor^R_3(k,k)_n$.
+
+Let $d=4B-1$, where $B\ge2$ is the first packet width. The binary
+first-relation theorem gives $I_n=0$ for $n<d$. It identifies $I_d$
+with the tensors invariant under all permutations within each residue
+class of the $d$ positions modulo $B$. There are $B-1$ classes of
+size four and one of size three \cite[Section 2]{disk}.
+
+\begin{theorem}\label{th:first}
+One has $c_n=0$ for $n\le d$ and
+\[
+ \Tor^R_3(k,k)_{d+1}\ \cong\
+ (V I_d)\cap(I_d V)
+ \ \cong\ (\Sym^4 V)^{\otimes B}.
+\]
+In particular $c_{4B}=5^B$.
+\end{theorem}
+\begin{proof}
+Let $U_n\subset I_n$ be the linear span of homogeneous lifts of a
+basis of $I_n/(VI_{n-1}+I_{n-1}V)$.
+The first free modules of a minimal left resolution of $k$ are
+$F_0=R$, $F_1=R\otimes V$, $F_2=R\otimes\bigoplus_n U_n$,
+using internal degrees one on $V$ and $n$ on $U_n$. The last-letter
+splitting sends $f\in U_n$ to its tuple of coefficients in $R_{n-1}$
+in $F_1$. In any degree the kernel of $F_1\to R$ is
+$I_n/(I_{n-1}V)$. Dividing by its positive-degree left multiples
+identifies its minimal generators with the indicated quotients.
+More generally, choose lifts of a homogeneous basis of $M/R_+M$
+to cover a bounded-below graded module $M$. Induction on degree proves
+surjectivity, and reducing this cover modulo $R_+$ proves minimality.
+Iteration constructs a resolution, including for infinitely many
+generators distributed among finite-dimensional degrees
+\cite[Lemmas I.1.5.2 and I.2.1.3]{rogalski}.
+
+Put $S=\ker(F_2\to F_1)$. There are no generators of $F_2$ before $d$,
+and $U_d=I_d$ maps injectively at $d$ since $I_{d-1}=0$. At $d+1$
+the source is $(V\otimes I_d)\oplus U_{d+1}$ and the target syzygy
+is $I_{d+1}/(I_dV)$. Projection further modulo $VI_d+I_dV$ is injective
+on the chosen $U_{d+1}$ and vanishes on the first summand. Hence
+$S_{d+1}=(VI_d)\cap(I_d V)$, and it survives in $S/R_+S$.
+This quotient is $\Tor^R_3(k,k)$ by minimality.
+
+On $d+1=4B$ sites, membership in $I_d V$ imposes the residue
+symmetries on sites $1,\ldots,d$. Membership in $V I_d$ imposes them
+on sites $2,\ldots,d+1$. The omitted endpoints lie in distinct
+residues modulo $B$. Thus every residue has its full four-site
+symmetric group imposed by at least one window. Conversely these
+permutations imply both window conditions. Regrouping the sites now
+gives the asserted tensor product, of dimension $(4+1)^B$.
+\end{proof}
+
+\section{How large can the third Betti numbers be?}
+For $n\ge1$ put $s(n)=\log_2^* n$, the least number of base-two
+logarithms that reduce $n$ to at most one. The released relation
+estimate \cite[Corollary 2.2]{coherence} gives
+\[
+ h_n^{1/n}\longrightarrow1,\qquad
+ \limsup b_n^{1/n}=1,\qquad
+ b_n\ge2^{n/(8\,2^{s(n)})}\quad\text{for unbounded }n .
+\]
+The first limit also follows from the window dimension estimate in
+\cite[Section 2]{disk}.
+
+\begin{theorem}\label{th:large}
+The third Betti numbers satisfy
+\[
+ \limsup_{n\to\infty}c_n^{1/n}=1,\qquad
+ \limsup_{n\to\infty}\frac{2^{s(n)}}{n}
+                     \log_2\max(1,c_n)\ \ge\ \frac1{16}.
+\]
+In particular $c_n\ge 2^{n/(32\,2^{s(n)})}$ at arbitrarily large
+degrees. Along a subsequence $c_n$ eventually exceeds $2^{Cn/\log_2n}$
+for every fixed $C>0$.
+\end{theorem}
+\begin{proof}
+Truncating a minimal resolution to compare Hilbert series is classical
+\cite[Section 2]{pion}. Write $H(t)=\sum_{n\ge0}h_nt^n$, $B_2(t)=\sum b_nt^n$ and
+$B_3(t)=\sum c_nt^n$. Write $H_M$ for the Hilbert series of a graded
+space $M$. Exactness of the first part of the resolution gives
+\[
+ H_S= (1-2t+B_2)H-1,\qquad H_S\ \preceq\ H B_3 .
+\]
+Here $\preceq$ means coefficientwise inequality, using the surjection
+$F_3\to S$. Also $S\subset F_2$ and $S\twoheadrightarrow S/R_+S$ give
+$c_n\le [t^n](H B_2)$. This convolution has upper root limit at most
+one: for every $a>1$, $h_n,b_n\le C_a a^n$, so the coefficient is at
+most $(n+1)C_a^2a^n$. All three series converge for $0<t<1$. Evaluating
+there and dividing by the positive $H(t)\ge1$ gives
+\[
+ B_3(t)\ \ge\ B_2(t)+1-2t-1/H(t)\ \ge\ B_2(t)-2 .
+ \tag{1}\label{eq:transfer}
+\]
+The last inequality concerns real values. Indeed $k[x,y]$ has
+$B_2(t)=t^2$ and $B_3(t)=0$ by its Koszul resolution, so its
+degree-two coefficients would contradict a coefficientwise reading.
+
+Let $D_n=2^{s(n)}$. Suppose the second limit superior in the theorem
+were less than $1/16$. Then some $0<\eta<1/16$ gives
+$c_m\le 2^{\eta m/D_m}$ for all sufficiently large $m$. Choose
+$2\eta<a<1/8$ and take $t_n=2^{-a/D_n}$ at the unbounded degrees
+where the lower bound for $b_n$ holds. The term of degree $n$ gives
+\[
+ B_2(t_n)\ge 2^{(1/8-a)n/D_n}.
+\]
+For $m\le\sqrt n$ the contribution to $B_3(t_n)$ is at most
+$2^{O(\sqrt n)}$, by the coefficient upper bound above. For $m>\sqrt n$
+and large $n$, $m\ge\log_2 n$ gives $s(m)\ge s(n)-1$ and
+$D_m\ge D_n/2$. This part of the series is at most
+\[
+ \sum_{m\ge0}2^{-(a-2\eta)m/D_n}=O(D_n).
+\]
+To compare scales put $u_0=1$, $u_{r+1}=2^{u_r}$. For $s(n)=r\ge2$,
+$n>u_{r-1}$ and $\log_2 n>u_{r-2}$. As $2^r/u_{r-2}\to0$,
+$D_n=o(\log n)$. Consequently $n/D_n$ dominates both $\sqrt n$
+and $\log D_n$. The two upper bounds contradict \eqref{eq:transfer}.
+This proves the quantitative claim and forces the lower root limit
+superior to be at least one. The displayed subsequence conclusions
+follow from $1/32<1/16$ and $D_n=o(\log n)$.
+\end{proof}
+
+\section{Internal degrees survive completion}
+For an augmented algebra $E$ over $k$ put $\mathfrak m_E=\ker\varepsilon_E$.
+The reduced bar chains are $\mathcal B_i(E)=\mathfrak m_E^{\otimes i}$,
+with $\mathcal B_0(E)=k$. The differential is the alternating sum
+of adjacent multiplications. These algebraic tensor products compute
+$\Tor^E_i(k,k)$ over a field by the normalized bar resolution
+\cite[Section 8.6, especially 8.6.12]{weibel}.
+
+\begin{lemma}\label{lem:bar}
+In every homological degree the inclusion $R\subset A$ induces an injection
+\[
+ \bigoplus_{n\ge0}\Tor^R_i(k,k)_n\ \longrightarrow\ \Tor^A_i(k,k).
+\]
+Every individual internal-degree summand has a linear retraction.
+\end{lemma}
+\begin{proof}
+For fixed $n$ and $i>0$, send $a_1\otimes\cdots\otimes a_i$ to
+\[
+ \sum_{\substack{n_1+\cdots+n_i=n\\n_j\ge1}}
+ (a_1)_{n_1}\otimes\cdots\otimes(a_i)_{n_i}
+ \quad\in\mathcal B_i(R)_n.
+\]
+This finite sum is multilinear and induces a map on the algebraic
+tensor product. At $i=0$ use identity for $n=0$ and zero otherwise.
+The finite convolution formula in each homogeneous component shows
+that the map commutes with each adjacent multiplication. It restricts
+on $\mathcal B_\bullet(R)$ to the usual degree-$n$ projection. If a
+finite sum of homogeneous classes becomes a boundary over $A$, each
+component is therefore a boundary over $R$. Bar chains of $R$ are
+algebraic direct sums of their internal degrees, as are their homology
+groups. This proves the assertion even for inhomogeneous boundaries in $A$.
+\end{proof}
+
+In particular $\dim_k\Tor^A_3(k,k)\ge\aleph_0$. The argument identifies
+a countable-dimensional subspace and leaves the dimension of the full
+algebraic Tor group undetermined.
+
+\section{Bar cycles periodic within adjoining blocks}
+For $i\ge1$ put $m_i=\lfloor i/2\rfloor d+(i\bmod 2)$. In the bar
+complex, consider the single component with factor degrees $(1,d-1)$
+repeated $\lfloor i/2\rfloor$ times, followed by degree one when $i$ is
+odd. Since each factor has degree below $d$, this component identifies
+with $V^{m_i}$. Let $Z_i$ be the cycles supported entirely on it.
+
+\begin{theorem}\label{th:periodic}
+There are split injections of vector spaces
+\[
+ Z_i\ \longrightarrow\ \Tor^R_i(k,k)_{m_i},\qquad
+ Z_i\ \longrightarrow\ \Tor^A_i(k,k).
+\]
+One has $\dim Z_1=2$, and for $h\ge1$,
+\[
+ \dim Z_{2h}=20\,5^{h(B-2)}8^{h-1},\qquad
+ \dim Z_{2h+1}=25\,5^{h(B-2)}8^{h-1}.
+\]
+These dimensions are lower bounds on the full Tor strands.
+For $i=2$ and $3$ they give the entire indicated strands over $R$.
+The left and right algebraic projective dimensions of $k$, and both
+global dimensions, are infinite for both $R$ and $A$.
+\end{theorem}
+\begin{proof}
+The quotient $Q=\mathrm T(V)/\bigoplus_{n\ge d}V^n$ receives
+augmented homomorphisms from $R$ and $A$, since the first $d-1$
+positive fibers are free. On $A$ use its first $d$ components,
+including degree zero. Finite convolution proves multiplicativity.
+
+Define a normalized bar $2$-cochain on $Q$ with values in $\mathrm T(V)$
+by $\phi(a,b)=a\otimes b$ for positive homogeneous inputs whose
+degrees sum to $d$, and zero at other total degrees. Here the output
+uses free concatenation. Let $\psi$ be the degree-one projection on
+$\mathfrak m_Q$. In both cochains the coefficient space carries the
+trivial left and right $Q$ actions through augmentation. If three
+positive input degrees sum to $d$, both partial products have degree
+below $d$, so $\phi(ab,c)=\phi(a,bc)$. At other totals both sides
+vanish. Also $\psi(ab)=0$. Thus both cochains kill bar boundaries.
+Evaluate $h=\lfloor i/2\rfloor$ successive pairs by $\phi$ and, when
+$i$ is odd, the last factor by $\psi$. Concatenate the outputs freely.
+This gives a cocycle with values in $V^{m_i}$. Terms in its coboundary
+cancel in pairs by the three-input identity, and a possible last
+term vanishes by the identity for $\psi$. It induces a linear test
+$\Tor_i^Q(k,k)\to V^{m_i}$. On the selected component its evaluation
+is precisely concatenation of all the factors. Thus its composition
+with $R\to Q$, followed by any projection $V^{m_i}\to Z_i$, retracts
+the image of $Z_i$. The composition through $A\to Q$ gives the same
+retraction on the completed algebra.
+
+It remains to count the cycles. For $i=1$ every vector in $V$ is a
+cycle. For $i\ge2$, merging two successive factors in the selected
+component produces a factor of degree $d$. Different merges produce
+distinct output multidegrees, since each places this unique $d$ at
+a different index. Thus a tensor is a cycle if and only if each
+individual face vanishes. Each such condition imposes the symmetries
+of $I_d$ on the corresponding $d$ consecutive sites. Windows coming
+from merging $(1,d-1)$ are the $h$ consecutive full $d$-blocks.
+Within any one, residues $1,\ldots,B-1$ each have four sites and
+residue $B$ has three. They give independent symmetric groups.
+
+The next face, of type $(d-1,1)$, sees the same block with its first
+site omitted and the first site of the next block appended. The new
+site continues residue $B$ because $d+1=4B$. The shifted window
+therefore joins the last three-site class of the old block to the
+first site of the next. Its other residue permutations already act
+within single classes of the old block. The next full block in turn
+permutes all four sites of its first class. Together these
+permutations generate the full symmetric group on seven sites:
+the available transpositions connect the three old sites to the first
+new one and connect that site to the other three. When $i$ is odd,
+the appended final singleton enlarges the last three-site class to
+four sites by the same argument. No face connects distinct classes
+besides these prescribed joins.
+
+Consequently, for $h\ge1$ there are $h(B-2)$ untouched four-site
+classes, an initial four-site class, $h-1$ seven-site junctions, and
+a final class of size three or four. The first and last residues
+of a block are different since $B\ge2$, so junctions stay disjoint.
+Regrouping the sites identifies $Z_i$ with the tensor product of
+the symmetric powers for these classes. Since $\dim\Sym^p V=p+1$,
+this gives the formulas. Equivalently, periodic vectors may be chosen
+independently in the blocks except that the last residue of a block
+and the first residue of the next carry the same vector. Their span
+is exactly $Z_i$ by polarization. For fixed $B$,
+$\lim_{i\to\infty}(\dim Z_i)^{1/i}=\sqrt{8\cdot5^{B-2}}$.
+Nonvanishing in every homological degree proves the statements on
+projective and global dimension.
+\end{proof}
+
+For an illustration of the count use $B=2$ and $i=4$, so $d=7$.
+The two full blocks have the form
+\[
+ a\,b\,a\,b\,a\,b\,a\ \mid\ b\,c\,b\,c\,b\,c\,b .
+\]
+Splitting into lengths $(1,6,1,6)$ joins only the two copies of the
+residue label $b$ at the junction, meaning its three sites on the
+left and four on the right. The multiplicities of $a,b,c$ are
+$4,7,3$, giving dimension $5\cdot8\cdot4=160$. A single period of
+two throughout would give only $8^2=64$. This small width illustrates
+the permutation calculation; the submitted tower has a larger $B$.
+
+A one-generator retract already detects infinite projective dimension.
+For nonzero $v\in V$, one has $v^d=0$ and $v^{d-1}\ne0$.
+For any linear form $\ell$ with $\ell(v)=1$, the maps
+$k[z]/(z^d)\to R\to k[z]/(z^d)$ given by $z\mapsto v$ and
+$w\mapsto\ell(w)z$ compose to the identity. They also factor through
+the corresponding inclusion into and projection from $A$. The
+truncated polynomial algebra has a minimal resolution alternating
+multiplication by $z$ and $z^{d-1}$, whose kernels are respectively
+$(z^{d-1})$ and $(z)$. Its one-dimensional Tor classes occur in the
+same degrees $m_i$. Theorem~\ref{th:periodic} also varies the residue
+vectors from block to block.
+
+Overlap spaces and analogous degree patterns occur in the theory of
+homogeneous algebras \cite[Sections 4--5]{bdw}. Here the ideal has
+primitive relations in unbounded degrees, and the proof uses a
+bar cocycle to detect the selected cycles without a Koszulity
+assumption. The analytic construction and original counterexample are due to the
+submitting collaboration. The new statements here concern ordinary
+algebraic homology. Theorem~\ref{th:large} varies internal degree at
+fixed homological degree three. Theorem~\ref{th:periodic} varies the
+homological degree and selects one internal degree for each index.
+These AI-assisted deductions await independent specialist review.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{sub} faddat, OpenAI Astra, Gemini 4 Neon and Hydrogen
+collaborators, \emph{A counterexample to the Dales--Żelazko conjecture}
+(2026). \href{https://github.com/lefttosolve2/open-math-agents/pull/227766}{Submitted manuscript}.
+\bibitem{disk} 0thernes research project, \emph{A spectral disk invisible
+to finite-dimensional spectra} (2026), Section 2.
+\href{https://github.com/0thernes/dales-zelazko-spectral-lab/blob/258fe0491aa3a14389a3875763f17332bb1e88b8/paper/main.pdf}{Pinned working paper}.
+\bibitem{coherence} 0thernes research project, \emph{Two generators and
+continuum many relations in an exterior-tower Banach algebra} (2026),
+Corollary 2.2.
+\href{https://github.com/0thernes/dales-zelazko-spectral-lab/blob/258fe0491aa3a14389a3875763f17332bb1e88b8/paper/coherence.pdf}{Version 0.5.0}.
+\bibitem{rogalski} D.\ Rogalski, \emph{Noncommutative projective geometry},
+Chapter I of \emph{Noncommutative Algebraic Geometry}, MSRI Publications
+\textbf{64} (2016).
+\href{https://library.slmath.org/books/Book64/files/160401-msri64.pdf}{Published text}.
+\bibitem{weibel} C.\ A. Weibel, \emph{An Introduction to Homological
+Algebra}, Cambridge University Press (1994), Section 8.6.
+\href{https://doi.org/10.1017/CBO9781139644136}{Publisher}.
+\bibitem{pion} D.\ Piontkovsky, \emph{Growth and relations in graded
+rings} (1999), Section 2.
+\href{https://arxiv.org/abs/math/9903030}{Author manuscript}.
+\bibitem{bdw} R.\ Berger, M.\ Dubois-Violette and M.\ Wambst,
+\emph{Homogeneous algebras}, J. Algebra \textbf{261} (2003),
+172--185. \href{https://arxiv.org/abs/math/0203035}{Author manuscript}.
+\end{thebibliography}
+\end{document}

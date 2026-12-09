@@ -1,0 +1,8 @@
+start 2026-12-09T03:13:50Z
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+978ca5376204a24e65eb19ee0871825d783e637c8505f1df1d5ddc50e762d89e  RecoveryCutoffs.lean
+'ExteriorTower.RecoveryCutoffs.initial_threshold_meanings' does not depend on any axioms
+'ExteriorTower.RecoveryCutoffs.initial_recovery_signs' does not depend on any axioms
+replaying RecoveryCutoffs
+kernel replay finished 2026-12-09T03:14:13Z

@@ -1,6 +1,6 @@
 # Cycle 1 review index
 
-Each numbered report below records an in-team inspection of the entire pinned repository with a different technical question and falsification attempt. The first three reviews examined de2f5f0. The next three examined 70bfb7d after its 21 additions to the tracked file set. Reviews 0007–0009 examined the public v0.2.0 tag at 8971c3c. Reviews 0010–0012 examined the 112 tracked files at public v0.3.0 (e214114), with additional checks on the companion draft. Reviews 0013–0015 examined all 123 files at v0.4.0 (e676aea). Reviews 0016–0018 examined all 140 files at 3c08fb2. Reviews 0019–0021 examined all 146 files at 0392ca1. The targeted follow-up work and the number of mathematical test cases carry separate counts.
+Each numbered report below records an in-team inspection of the entire pinned repository with a different technical question and falsification attempt. The first three reviews examined de2f5f0. The next three examined 70bfb7d after its 21 additions to the tracked file set. Reviews 0007–0009 examined the public v0.2.0 tag at 8971c3c. Reviews 0010–0012 examined the 112 tracked files at public v0.3.0 (e214114), with additional checks on the companion draft. Reviews 0013–0015 examined all 123 files at v0.4.0 (e676aea). Reviews 0016–0018 examined all 140 files at 3c08fb2. Reviews 0019–0021 examined all 146 files at 0392ca1. Reviews 0022–0024 examined the v0.6.0 working tree above 258fe04. The targeted follow-up work and the number of mathematical test cases carry separate counts.
 
 | Review | Baseline | Material and outcome |
 | --- | --- | --- |
@@ -25,6 +25,9 @@ Each numbered report below records an in-team inspection of the entire pinned re
 | [0019 · Tor and the matrix corner](c1-0019.md) | 0392ca1 | Checked 36 finite left- and right-module cases and exhibited a Banach syzygy with nonclosed radical product. |
 | [0020 · Which compiler replayed the proof?](c1-0020.md) | 0392ca1 | Replayed against a conflicting toolchain and stale objects, detected a relative-path failure and retested the fix. |
 | [0021 · Growth of new relations](c1-0021.md) | 0392ca1 | Checked the tower multipliers and the new stage interval against a separate rational nullspace calculation. |
+| [0022 · The first third syzygy and higher bar cycles](c1-0022.md) | 258fe04 | Read all 151 pinned paths and the supplemental higher-syzygy draft. Derived the first third syzygy from the overlapping relation windows, separated the two growth questions, and showed that global periodicity discards a detected cycle. Checked the cochain signs in 540 and 1,666 cut patterns. |
+| [0023 · Release readiness of the version 0.6.0 tree](c1-0023.md) | 258fe04 + working tree | Re-ran the documented entry points. Found a failing suite caused by an unrecorded Lean 4.36.0 receipt and two stale receipt lookups, recorded the receipt by a kernel replay, and rebuilt all five papers byte for byte. |
+| [0024 · Does the archival evidence identify the released paper and code?](c1-0024.md) | 258fe04 | Compared all 150 index rows to the v0.5.0 tree, checked 24 DOI strings and the PDF link annotations, verified the Software Heritage visit, and tested the calendar receipt against two substitutions. |
 
 ## Disposition
 
@@ -36,4 +39,6 @@ The third group led to a Hermitian norm regression, explicit decimal-context set
 
 The fourth group exposed missing bindings between derived artifacts and their sources. CI now rebuilds both papers and checks all three historical Lean source digests. A second arithmetic route to the degree-4,094 interval uses the scalar boundary equation. [Root checker](../../tools/secular_root_check.py) · [Receipt checks](../../tests/test_lean_receipts.py)
 
-One [scoped mathematical review](sharpness.md) separately challenged the sharp bounds and examples. Additional kernel replays, finite cases and file hashes supply their own evidence. Twenty-one indexed whole-package passes have been recorded in cycle 1 (target 1,000). Cycles 2 and 3 have yet to begin. The paper remains open to independent specialist review.
+The fifth group reviewed the higher-syzygy argument, restored the failing v0.6.0 suite with a second kernel receipt, and fixed the archive identifiers of v0.5.0.
+
+One [scoped mathematical review](sharpness.md) separately challenged the sharp bounds and examples. Additional kernel replays, finite cases and file hashes supply their own evidence. Twenty-four indexed whole-package passes have been recorded in cycle 1 (target 1,000). Cycles 2 and 3 have yet to begin. The paper remains open to independent specialist review.
