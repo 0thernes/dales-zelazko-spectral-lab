@@ -2,6 +2,8 @@
 
 This 0thernes research package studies finite-dimensional tests for an infinite-dimensional complex Banach algebra. Its starting point is the exterior-tower counterexample submitted by faddat, OpenAI Astra, Gemini 4 Neon and the Hydrogen collaborators. The follow-up proves results about that tower, its graded word spaces, and a related class of algebras for which the positive Dales–Żelazko implication holds. [Working paper](paper/main.pdf) · [Original submission](https://github.com/lefttosolve2/open-math-agents/pull/227766)
 
+**Two generators and continuum many relations.** The unique maximal ideal of the submitted algebra needs just two generators on either side. The module of relations between them needs as many algebraic generators as there are real numbers. New homogeneous relations occur in unbounded degrees, and a quotient of the completed relation module retains an independent family of continuum size. In every matrix algebra over this example, each maximal left ideal still needs exactly two generators. Every finite choice of generators has a relation module requiring continuum many generators. The same holds on the right. [Working paper](paper/coherence.pdf) · [Proof source](paper/coherence.tex)
+
 **A disk with nilpotent matrix images.** For the binary lamplighter coefficient algebra, a tensor T has spectrum a closed disk of radius √2 ρ > 1. Every unital complex algebra homomorphism into d × d matrices sends T to a matrix whose dth power vanishes. Continuous finite-dimensional representations separate the entire completed tensor algebra. The paper exhibits periodic coefficient representations whose tensor-valued inverse norms grow at least exponentially with the period at each fixed point of the punctured open disk. For the submitted weight the inverse norms also diverge on the circle and are bounded uniformly in matrix size at each fixed point outside the closed disk. [Spectrum](paper/lamplighter.tex) · [Representations](paper/representations.tex)
 
 **A positive theorem.** Suppose A is infinite-dimensional and B is a closed complex subalgebra with the same identity. Assume right multiplication by each commutator in B is compact on A. If all character fibers A/(A ker χ) have finite complex dimension, some maximal left ideal of A fails finite generation. When r elements generate A as a right B-module the proof produces such an ideal with codimension at most r. Commutative B automatically satisfy the compactness hypothesis. [Character-fiber theorem](paper/nilpotence.tex)
@@ -22,6 +24,7 @@ The [companion paper](paper/secular-series.pdf) resolves two further corrections
 
 | Read or run | Purpose |
 | --- | --- |
+| [Two generators and continuum many relations](paper/coherence.pdf) | Failure of finite presentation in the submitted algebra and all its matrix amplifications |
 | [Paper](paper/main.pdf) · [LaTeX](paper/main.tex) | Lamplighter tensor spectrum, nilpotence tests and precise hypotheses |
 | [Referee report on the supplied manuscript](prior/audit/referee.md) | Page-by-page audit, correction to the claim about a free-word lift, and evidence for the submitted disproof |
 | [Earlier radius analysis](prior/paper/tower.pdf) · [source](prior/paper/tower.tex) | Previous derivation of the coordinate quotient radii for the same construction |

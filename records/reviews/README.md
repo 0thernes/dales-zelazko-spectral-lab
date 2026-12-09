@@ -19,6 +19,9 @@ Each numbered report below records an in-team inspection of the entire pinned re
 | [0013 · Uniformity and changing parameters](c1-0013.md) | e676aea | Read all 123 paths and 33 PDF pages. Constructed moving spectral points and moving fields that falsify stronger uniformity claims. |
 | [0014 · Signed eigenvalue comparisons](c1-0014.md) | e676aea | Audited the finite verifiers and discriminated the least Gram eigenvalue from higher roots, including threshold and normalization mutations. |
 | [0015 · Finite-chain antecedents and crossover](c1-0015.md) | e676aea | Traced the smooth crossover and field coordinate to prior work. Derived the exact moving-threshold gap and compared it with the fixed-field expansion. |
+| [0016 · Threshold spectral partners](c1-0016.md) | 3c08fb2 | Checked interleaved energy pairs and the distinction between pairing and adjacency. |
+| [0017 · Formal endpoints](c1-0017.md) | 3c08fb2 | Independently computed the minor signs and challenged the theorem with altered endpoints and index ranges. |
+| [0018 · Absolute spin energies](c1-0018.md) | 3c08fb2 | Found that incorrect absolute energies could pass the comparison. Added exact spin-parity inertia and malformed-report controls. |
 
 ## Disposition
 
@@ -30,4 +33,4 @@ The third group led to a Hermitian norm regression, explicit decimal-context set
 
 The fourth group exposed missing bindings between derived artifacts and their sources. CI now rebuilds both papers and checks all three historical Lean source digests. A second arithmetic route to the degree-4,094 interval uses the scalar boundary equation. [Root checker](../../tools/secular_root_check.py) · [Receipt checks](../../tests/test_lean_receipts.py)
 
-One [scoped mathematical review](sharpness.md) separately challenged the sharp bounds and examples. Additional kernel replays, finite cases and file hashes supply their own evidence. Fifteen indexed whole-package passes have been recorded in cycle 1 (target 1,000). Cycles 2 and 3 have yet to begin. The paper remains open to independent specialist review.
+One [scoped mathematical review](sharpness.md) separately challenged the sharp bounds and examples. Additional kernel replays, finite cases and file hashes supply their own evidence. Eighteen indexed whole-package passes have been recorded in cycle 1 (target 1,000). Cycles 2 and 3 have yet to begin. The paper remains open to independent specialist review.

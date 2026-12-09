@@ -11,7 +11,7 @@ from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parents[1] / "lean" / "RecoveryCutoffs.lean"
 REVISION = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
-THEOREM = "ExteriorTower.RecoveryCutoffs.initial_recovery_signs"
+THEOREMS = ("initial_threshold_meanings", "initial_recovery_signs")
 
 
 def timestamp():
@@ -51,6 +51,8 @@ def main():
         if revision != REVISION:
             parser.error(f"expected Lean revision {REVISION}, got {revision}")
         prefix = Path(run(lean, "--print-prefix"))
+        # leanchecker locates its child compiler through PATH even with an absolute invocation.
+        env["PATH"] = str(prefix / "bin") + os.pathsep + env.get("PATH", "")
         checker = (
             prefix / "bin" / ("leanchecker.exe" if os.name == "nt" else "leanchecker")
         )
@@ -61,7 +63,11 @@ def main():
         print(revision)
         print(f"{hashlib.sha256(copy.read_bytes()).hexdigest()}  {copy.name}")
         output = run(lean, "-j1", "-R", ".", "-o", "RecoveryCutoffs.olean", copy.name)
-        if output != f"'{THEOREM}' does not depend on any axioms":
+        expected = [
+            f"'ExteriorTower.RecoveryCutoffs.{name}' does not depend on any axioms"
+            for name in THEOREMS
+        ]
+        if output.splitlines() != expected:
             raise RuntimeError(f"unexpected axiom report:\n{output}")
         print(output, flush=True)
         replay = run(str(checker), "-v", "RecoveryCutoffs")

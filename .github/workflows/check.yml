@@ -26,7 +26,7 @@ jobs:
       - name: Compare address- and UB-checked C++ group enumeration to the formula
         if: runner.os == 'Linux'
         run: python tools/compare_languages.py --sanitize
-      - name: Compare the full spin Hamiltonian with the exact Gram matrix
+      - name: Check full spin energies by parity-block inertia and the gap by the Gram matrix
         if: runner.os == 'Linux'
         run: |
           cargo test --locked --release --manifest-path native/spin-gap/Cargo.toml
@@ -37,7 +37,10 @@ jobs:
         run: |
           cc -std=c17 -O2 -Wall -Wextra -Wpedantic -Werror -fsanitize=undefined -fno-sanitize-recover=all native/threshold_pairing.c -o "$RUNNER_TEMP/threshold_pairing"
           for n in {1..12}; do "$RUNNER_TEMP/threshold_pairing" "$n"; done
-          if "$RUNNER_TEMP/threshold_pairing" 8 --flip-v1; then exit 1; fi
+          status=0
+          "$RUNNER_TEMP/threshold_pairing" 8 --flip-v1 > "$RUNNER_TEMP/pairing-control.log" 2>&1 || status=$?
+          test "$status" -eq 1
+          grep -Fxq -- 'FAIL N=8 identity=[K,D]-2D source=0 target=1 residual=-28' "$RUNNER_TEMP/pairing-control.log"
       - name: Verify the release inventory against this checkout
         run: |
           python task.py inventory

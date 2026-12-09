@@ -112,7 +112,7 @@ cargo run --locked --release --manifest-path native/spin-gap/Cargo.toml -- 6 6 7
 python -B tools/compare_spin_gap.py native/spin-gap/target/release/spin-gap
 ~~~
 
-On Windows, use the executable name ending in .exe. The comparison requires both full-spin bounds to have the correct signs when independently tested against the Gram matrix, with a separate equality branch for exact roots.
+On Windows, use the executable name ending in .exe. The comparison checks absolute ground-state and first-excited energies by exact inertia on the two spin-parity blocks, including multiplicities and exact endpoints. It also checks the gap independently against the one-particle Gram matrix.
 
 The standalone C17 checker applies the integer spin Hamiltonian and the explicit threshold raising operator to every basis state at a chosen length through 12. It checks the commutator, the square of the raising operator, and the anticommutator with its transpose. A wrong sign in the first raising coefficient can be injected with the final argument `--flip-v1`; this must produce a nonzero residual and a failure exit.
 
@@ -125,6 +125,6 @@ The optional Matplotlib figure uses rational brackets at 603 finite-chain points
 
 ## Kernel replay of the finite recovery cutoffs
 
-Stock Lean 4.33.1 suffices for this declaration. Run `python -B tools/replay_cutoffs.py` with Lean or its elan proxy on PATH, or pass `--lean` with the compiler path. The program verifies the revision, elaborates the exact 252-endpoint proposition, checks its axiom report and invokes the matching standalone kernel checker. Changing the lower endpoint sign cutoff from 13 to 14, or from 21 to 20, made kernel reduction reject the corresponding altered statement in local negative controls. The hosted Linux job verifies the downloaded toolchain archive against its published SHA-256. [Source](lean/RecoveryCutoffs.lean) · [Windows replay](records/recovery-cutoffs-lean.log)
+Stock Lean 4.33.1 suffices for both declarations. Run `python -B tools/replay_cutoffs.py` with Lean or its elan proxy on PATH, or pass `--lean` with the compiler path. The program verifies the revision, checks the rational meanings and determinant signs of all 252 endpoints, verifies both axiom reports and invokes the matching standalone kernel checker. Changing the lower endpoint sign cutoff from 13 to 14, or from 21 to 20, made kernel reduction reject the corresponding altered statement in local negative controls. Widening the second endpoint numerators from ±3 to ±4 leaves the sign declaration true but makes the rational endpoint declaration false. The hosted Linux job verifies the downloaded toolchain archive against its published SHA-256. [Source](lean/RecoveryCutoffs.lean) · [Windows replay](records/recovery-cutoffs-lean.log)
 
-The three standalone papers can be rebuilt with `bash tools/check-paper.sh`. The script checks each published PDF against its typeset source, including the crossover paper. The tagged releases provide downloadable PDF assets.
+The four standalone papers can be rebuilt with `bash tools/check-paper.sh`. The script checks each published PDF against its typeset source, including the crossover and relation-module papers. The latter is a paper proof about infinitely many degrees and Banach completion. Its first nonzero relation dimension uses the result in the main paper. The tagged releases provide downloadable PDF assets.
