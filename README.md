@@ -52,3 +52,16 @@ python task.py check
 For a reader coming from the conjecture, the significant distinction is between algebraic generation of a left ideal and absolute summability of coefficients in a free-word expansion. The latter would require a stronger surjectivity statement. The quantitative correction depends on which norm is used in each homogeneous fiber.
 
 This is a research working paper. The ledger records the status of the paper proofs, upstream formal evidence and exact finite checks. External specialist review of the follow-up results is outstanding.
+
+## Verify the v0.6.0 prerelease
+
+On 20 December 2026, all 5 PDFs from the [GitHub prerelease](https://github.com/0thernes/dales-zelazko-spectral-lab/releases/tag/v0.6.0) matched the corresponding files at [the tagged commit](https://github.com/0thernes/dales-zelazko-spectral-lab/tree/e9c3c38e861718c1fa22f4007ef301a4164e37d5) byte for byte. The published inventory also matched the tagged table. It covers the sizes and SHA-256 digests of 161 files and omits itself.
+
+From a trusted checkout containing the [verification script](tools/verify_v0_6_0.py), use Git, the GitHub CLI and Python 3.12. Choose a new download directory. A full clone normally includes the tag. If it is missing, fetch it with `git fetch origin tag v0.6.0`.
+
+~~~sh
+gh release download v0.6.0 --repo 0thernes/dales-zelazko-spectral-lab --dir release-v0.6.0
+python -I -B tools/verify_v0_6_0.py release-v0.6.0
+~~~
+
+The script checks the tag target and every asset digest before comparing file contents in memory. It reports missing or altered files. The comparison covers this edition only. It does not rebuild papers, check formal proofs or establish independent review.
